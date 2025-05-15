@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "fluorescentthings:block/fluorescent_brick",
+    "particle": "fluorescentthings:block/fluorescent_brick"
+  },
+  "render_type": "solid"
+}

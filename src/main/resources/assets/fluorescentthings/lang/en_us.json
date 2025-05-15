@@ -1,0 +1,24 @@
+{
+  "itemGroup.fluorescentthings": "Fluorescent things",
+
+
+  "block.fluorescentthings.fluorescent_brick": "Fluorescent bricks",
+  "block.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
+  "block.fluorescentthings.fluorite_block": "Block of fluorite",
+  "block.fluorescentthings.deepslate_fluorite_ore": "Deepslate fluorite ore",
+  "block.fluorescentthings.fluorite_ore": "Fluorite ore",
+
+  "item.fluorescentthings.fluorescent_brick": "Fluorescent bricks",
+  "item.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
+  "item.fluorescentthings.fluorescent_steak": "Fluorescent steak",
+  "item.fluorescentthings.fluorescent_bread": "Fluorescent bread",
+  "item.fluorescentthings.fluorite_ore": "Fluorite ore",
+  "item.fluorescentthings.fluorite_gem": "Fluorite gem",
+  "item.fluorescentthings.fluorite_dust": "Fluorite dust",
+  "item.fluorescentthings.fluorite_block": "Block of fluorite",
+  "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate fluorite ore",
+
+
+  "advancements.fluorescent_world.title": "A Fluorescent World",
+  "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world"
+}
