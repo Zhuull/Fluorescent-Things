@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fluorescentthings:item/fluorite_ore"
+    "model": "fluorescentthings:block/fluorite_ore"
   }
 }

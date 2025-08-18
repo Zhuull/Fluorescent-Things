@@ -1,20 +1,24 @@
 package com.zhuul.fluorescentthings.blocks;
 
+import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
 
 public class FluorescentLampBlock extends Block {
 
     public FluorescentLampBlock(BlockBehaviour.Properties properties) {
         super(properties
-                .destroyTime(2.0f) // Stone has a destroy time of 1.5, dirt has 0.5, obsidian has 50, and bedrock has -1 (unbreakable).
-                .explosionResistance(10.0f) // Stone has an explosion resistance of 6.0, dirt has 0.5, obsidian has 1,200, and bedrock has 3,600,000.
-                .sound(SoundType.LANTERN) // The default value is SoundType.STONE
+                .sound(SoundType.GLASS) // The default value is SoundType.STONE
+                .strength(0.3f)
                 .lightLevel(state -> 15) // For example, glowstone uses state -> 15, and torches use state -> 14
-                .friction(0.6f) //Sets the friction (slipperiness) of the block. Default value is 0.6. Ice uses 0.98.
-                .requiresCorrectToolForDrops()
+                .mapColor(MapColor.TERRACOTTA_YELLOW)
+                .instrument(NoteBlockInstrument.HAT)
+                .isValidSpawn(ModBlocks::always)
+                .isRedstoneConductor(ModBlocks::never)
+//                .requiresCorrectToolForDrops()
         );
     }
-
 }

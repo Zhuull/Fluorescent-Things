@@ -1,14 +1,20 @@
 {
   "itemGroup.fluorescentthings": "Onglet du mod d'exemple",
 
-  "block.fluorescentthings.fluorescent_brick": "Briques fluorescentes",
+  "block.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
+  "block.fluorescentthings.fluorescent_bricks": "Briques de pierre fluorescentes",
+  "block.fluorescentthings.fluorescent_chiseled_bricks": "Briques de pierre taillées fluorescentes",
   "block.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
   "block.fluorescentthings.fluorite_block": "Bloc de fluorite",
   "block.fluorescentthings.deepslate_fluorite_ore": "Minerai de fluorite des abîmes",
   "block.fluorescentthings.fluorite_ore": "Minerai de fluorite",
+  "block.fluorescentthings.fluorescent_smooth_stone": "Pierre lisse fluorescente",
 
+  "item.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
   "item.fluorescentthings.fluorescent_steak": "Steak fluorescent",
-  "item.fluorescentthings.fluorescent_brick": "Briques fluorescentes",
+  "item.fluorescentthings.fluorescent_cooked_steak": "Steak fluorescent cuit",
+  "item.fluorescentthings.fluorescent_bricks": "Briques de pierre fluorescentes",
+  "item.fluorescentthings.fluorescent_chiseled_bricks": "Briques de pierre taillées fluorescentes",
   "item.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
   "item.fluorescentthings.fluorescent_bread": "Pain fluorescent",
   "item.fluorescentthings.fluorite_ore": "Minerai de fluorite",
@@ -16,6 +22,7 @@
   "item.fluorescentthings.fluorite_dust": "Poussière de fluorite",
   "item.fluorescentthings.fluorite_block": "Bloc de fluorite",
   "item.fluorescentthings.deepslate_fluorite_ore": "Minerai de fluorite des abîmes",
+  "item.fluorescentthings.fluorescent_smooth_stone": "Pierre lisse fluorescente",
 
   "advancements.fluorescent_world.title": "Un monde fluorescent",
   "advancements.fluorescent_world.descr": "Placer une lampe fluorescente dans le monde"
