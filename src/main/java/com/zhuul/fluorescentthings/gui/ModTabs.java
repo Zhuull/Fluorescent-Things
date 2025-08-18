@@ -30,6 +30,7 @@ public class ModTabs {
             .displayItems((parameters, output) -> {
                 output.accept(ModBlocks.FLUORESCENT_LAMP.get());
                 output.accept(ModBlocks.FLUORESCENT_STONE.get());
+                output.accept(ModBlocks.FLUORESCENT_COBBLESTONE.get());
                 output.accept(ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
                 output.accept(ModBlocks.FLUORESCENT_BRICKS.get());
                 output.accept(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
@@ -49,6 +50,7 @@ public class ModTabs {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.FLUORESCENT_LAMP);
             event.accept(ModBlocks.FLUORESCENT_STONE); //TODO: use a constant array of items
+            event.accept(ModBlocks.FLUORESCENT_COBBLESTONE);
             event.accept(ModBlocks.FLUORESCENT_SMOOTH_STONE);
             event.accept(ModBlocks.FLUORESCENT_BRICKS);
             event.accept(ModBlocks.FLUORESCENT_CHISELED_BRICKS);

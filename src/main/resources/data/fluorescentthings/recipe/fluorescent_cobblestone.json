@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fluorescentthings:fluorite_dust",
+    "minecraft:cobblestone"
+  ],
+  "result": {
+    "id": "fluorescentthings:fluorescent_cobblestone",
+    "count": 1
+  }
+}

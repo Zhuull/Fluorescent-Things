@@ -2,6 +2,7 @@
   "itemGroup.fluorescentthings": "Fluorescent things",
 
   "block.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
+  "block.fluorescentthings.fluorescent_cobblestone": "Fluorescent Cobblestone",
   "block.fluorescentthings.fluorescent_bricks": "Fluorescent Stone Bricks",
   "block.fluorescentthings.fluorescent_chiseled_bricks": "Fluorescent Chiseled Stone Bricks",
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
@@ -11,18 +12,20 @@
   "block.fluorescentthings.fluorescent_smooth_stone": "Fluorescent Smooth Stone",
 
   "item.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
+  "item.fluorescentthings.fluorescent_cobblestone": "Fluorescent Cobblestone",
   "item.fluorescentthings.fluorescent_bricks": "Fluorescent Stone Bricks",
   "item.fluorescentthings.fluorescent_chiseled_bricks": "Fluorescent Chiseled Stone Bricks",
   "item.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
-  "item.fluorescentthings.fluorescent_steak": "Fluorescent steak",
-  "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
-  "item.fluorescentthings.fluorescent_bread": "Fluorescent bread",
   "item.fluorescentthings.fluorite_ore": "Fluorite Ore",
-  "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
-  "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
   "item.fluorescentthings.fluorite_block": "Block of Fluorite",
   "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
   "item.fluorescentthings.fluorescent_smooth_stone": "Fluorescent Smooth Stone",
+
+  "item.fluorescentthings.fluorescent_steak": "Fluorescent steak",
+  "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
+  "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
+  "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
+  "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world"

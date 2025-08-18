@@ -1,7 +1,5 @@
 package com.zhuul.fluorescentthings.blocks;
 
-import javax.annotation.Nonnull;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
