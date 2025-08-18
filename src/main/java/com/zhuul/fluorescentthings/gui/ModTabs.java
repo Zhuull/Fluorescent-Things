@@ -22,6 +22,8 @@ public class ModTabs {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FluorescentThings.MOD_ID);
 
+    //TODO: use a constant array of items ?
+
     // Creates a creative tab with the id "fluorescentthings:fluorescentthings_tab" for the example items, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = REGISTRY.register("fluorescentthings_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fluorescentthings")) //The language key for the title of your CreativeModeTab
@@ -42,6 +44,8 @@ public class ModTabs {
                 output.accept(ModBlocks.FLUORITE_ORE.get());
                 output.accept(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
                 output.accept(ModBlocks.FLUORITE_BLOCK.get());
+                output.accept(ModItems.FLUORITE_CHISEL.get());
+                output.accept(ModItems.FLUORESCENT_WATER.get());
             }).build());
 
     // Add the example block items to the building blocks tab
@@ -49,7 +53,7 @@ public class ModTabs {
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.FLUORESCENT_LAMP);
-            event.accept(ModBlocks.FLUORESCENT_STONE); //TODO: use a constant array of items
+            event.accept(ModBlocks.FLUORESCENT_STONE);
             event.accept(ModBlocks.FLUORESCENT_COBBLESTONE);
             event.accept(ModBlocks.FLUORESCENT_SMOOTH_STONE);
             event.accept(ModBlocks.FLUORESCENT_BRICKS);
@@ -58,11 +62,18 @@ public class ModTabs {
             event.accept(ModBlocks.DEEPSLATE_FLUORITE_ORE);
             event.accept(ModBlocks.FLUORITE_BLOCK);
         }
+
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.FLUORITE_CHISEL);
+        }
+
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.FLUORESCENT_STEAK);
             event.accept(ModItems.FLUORESCENT_COOKED_STEAK);
             event.accept(ModItems.FLUORESCENT_BREAD);
+            event.accept(ModItems.FLUORESCENT_WATER);
         }
+
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.FLUORITE_DUST);
             event.accept(ModItems.FLUORITE_GEM);

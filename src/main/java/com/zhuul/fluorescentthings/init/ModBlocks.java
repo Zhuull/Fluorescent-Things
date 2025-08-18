@@ -3,8 +3,12 @@ package com.zhuul.fluorescentthings.init;
 import java.util.function.Function;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.blocks.*;
 
+import com.zhuul.fluorescentthings.blocks.building.*;
+import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateFluoriteOreBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteBlockBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteOreBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;

@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.items;
+package com.zhuul.fluorescentthings.items.ores;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;

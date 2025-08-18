@@ -21,11 +21,15 @@
   "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
   "item.fluorescentthings.fluorescent_smooth_stone": "Fluorescent Smooth Stone",
 
-  "item.fluorescentthings.fluorescent_steak": "Fluorescent steak",
+  "item.fluorescentthings.fluorescent_steak": "Fluorescent Steak",
+  "item.fluorescentthings.fluorescent_water": "Fluorescent Water Bottle",
+  "item.fluorescentthings.fluorescent_water.effect.empty": "Fluorescent Water Bottle",
   "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
   "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
   "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
   "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
+
+  "item.fluorescentthings.fluorite_chisel": "Fluorite Chisel",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world"

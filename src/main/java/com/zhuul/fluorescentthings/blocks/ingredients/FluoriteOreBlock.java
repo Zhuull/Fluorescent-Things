@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks;
+package com.zhuul.fluorescentthings.blocks.ingredients;
 
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;

@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks;
+package com.zhuul.fluorescentthings.blocks.building;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;

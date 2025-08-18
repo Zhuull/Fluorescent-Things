@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks;
+package com.zhuul.fluorescentthings.blocks.functional;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.world.level.block.Block;

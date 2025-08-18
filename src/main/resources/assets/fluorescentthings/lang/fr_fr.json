@@ -22,10 +22,14 @@
   "item.fluorescentthings.fluorescent_smooth_stone": "Roche lisse fluorescente",
   
   "item.fluorescentthings.fluorescent_steak": "Steak fluorescent",
+  "item.fluorescentthings.fluorescent_water": "Fiole d'eau fluorescente",
+  "item.fluorescentthings.fluorescent_water.effect.empty": "Fiole d'eau fluorescente",
   "item.fluorescentthings.fluorescent_cooked_steak": "Steak fluorescent cuit",
   "item.fluorescentthings.fluorescent_bread": "Pain fluorescent",
   "item.fluorescentthings.fluorite_gem": "Gemme de fluorite",
   "item.fluorescentthings.fluorite_dust": "Poussière de fluorite",
+
+  "item.fluorescentthings.fluorite_chisel": "Burin fluorescent",
 
   "advancements.fluorescent_world.title": "Un monde fluorescent",
   "advancements.fluorescent_world.descr": "Placer une lampe fluorescente dans le monde"
