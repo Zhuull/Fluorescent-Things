@@ -4,6 +4,7 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentWaterItem;
+import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
@@ -24,6 +25,7 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORITE_GEM = register("fluorite_gem", FluoriteGemItem::new);
     public static final DeferredItem<Item> FLUORITE_CHISEL = register("fluorite_chisel", ChiselItem::new);
     public static final DeferredItem<Item> FLUORESCENT_WATER = register("fluorescent_water", FluorescentWaterItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COAL = register("fluorescent_coal", FluorescentCoalItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "fluorescentthings:block/fluorescent_lamp",
-    "particle": "fluorescentthings:block/fluorescent_lamp"
-  },
-  "render_type": "solid"
-}

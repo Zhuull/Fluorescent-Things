@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "fluorescentthings:block/fluorescent_wall_torch"
+    },
+    "facing=north": {
+      "model": "fluorescentthings:block/fluorescent_wall_torch",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "fluorescentthings:block/fluorescent_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "fluorescentthings:block/fluorescent_wall_torch",
+      "y": 180
+    }
+  }
+}

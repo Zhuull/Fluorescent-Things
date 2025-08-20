@@ -1,0 +1,71 @@
+package com.zhuul.fluorescentthings.datagen.client;
+
+import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.init.ModItems;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.core.Holder;
+import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.stream.Stream;
+
+public class ModModelProvider extends ModelProvider {
+    public ModModelProvider(PackOutput output) {
+        super(output, FluorescentThings.MOD_ID);
+    }
+
+    @Override
+    protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {
+        registerItemsModels(itemModels);
+        registerBlocksModels(blockModels);
+    }
+
+    /* ITEMS */
+    private void registerItemsModels(@NotNull ItemModelGenerators itemModels) {
+        //food
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_STEAK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_STEAK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_BREAD.get(), ModelTemplates.FLAT_ITEM);
+
+        //ores
+        itemModels.generateFlatItem(ModItems.FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+
+        //tools
+        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_ITEM);
+
+        //misc
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COAL.get(), ModelTemplates.FLAT_ITEM);
+    }
+
+    /* BLOCKS */
+    private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_LAMP.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_STONE.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_COBBLESTONE.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORITE_BLOCK.get());
+        blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
+    }
+
+    @Override
+    protected @NotNull Stream<? extends Holder<Block>> getKnownBlocks() {
+        return ModBlocks.BLOCKS.getEntries().stream();
+    }
+
+    @Override
+    protected @NotNull Stream<? extends Holder<Item>> getKnownItems() {
+        return ModItems.ITEMS.getEntries().stream();
+    }
+}

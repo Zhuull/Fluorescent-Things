@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "minecraft:stick",
+    "D": "fluorescentthings:fluorescent_coal"
+  },
+  "pattern": [
+    "D",
+    "/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_torch"
+  }
+}

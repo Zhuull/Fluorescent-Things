@@ -1,0 +1,5 @@
+// 1.21.4	2025-08-20T02:02:26.2761491	Tags for minecraft:block mod id fluorescentthings
+afba31de918e4630f18831d81280ed400ded178a data/fluorescentthings/tags/block/transformable_blocks.json
+7e530ca7b60862282dff5b980727d6e6c9755950 data/minecraft/tags/block/mineable/pickaxe.json
+2d1511434dcd3ab8c75af3b8bd029d5938e793ef data/minecraft/tags/block/needs_iron_tool.json
+441b396787eb7e70c29be88ece10df7f5705d7a2 data/minecraft/tags/block/needs_stone_tool.json

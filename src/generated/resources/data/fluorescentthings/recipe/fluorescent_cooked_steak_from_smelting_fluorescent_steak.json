@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "fluorescent_steak",
+  "ingredient": "fluorescentthings:fluorescent_steak",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_cooked_steak"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "values": {
+    "fluorescentthings:fluorescent_coal": {
+      "burn_time": 3200
+    },
+    "fluorescentthings:fluorescent_torch": {
+      "burn_time": 200
+    }
+  }
+}

@@ -6,6 +6,8 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 
 import com.zhuul.fluorescentthings.blocks.building.*;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
+import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
+import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateFluoriteOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteOreBlock;
@@ -31,6 +33,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FLUORITE_ORE = register("fluorite_ore", FluoriteOreBlock::new);
     public static final DeferredBlock<Block> DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore", DeepslateFluoriteOreBlock::new);
     public static final DeferredBlock<Block> FLUORITE_BLOCK = register("fluorite_block", FluoriteBlockBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_TORCH = register("fluorescent_torch", FluorescentTorchBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_WALL_TORCH = register("fluorescent_wall_torch", FluorescentWallTorchBlock::new);
 
     // unique register function for all blocks
     private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {

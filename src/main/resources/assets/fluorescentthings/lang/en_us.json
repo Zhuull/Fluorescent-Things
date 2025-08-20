@@ -10,6 +10,7 @@
   "block.fluorescentthings.deepslate_fluorite_ore": "Deepslate fluorite ore",
   "block.fluorescentthings.fluorite_ore": "Fluorite ore",
   "block.fluorescentthings.fluorescent_smooth_stone": "Fluorescent Smooth Stone",
+  "block.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
   "item.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
   "item.fluorescentthings.fluorescent_cobblestone": "Fluorescent Cobblestone",
@@ -20,6 +21,7 @@
   "item.fluorescentthings.fluorite_block": "Block of Fluorite",
   "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
   "item.fluorescentthings.fluorescent_smooth_stone": "Fluorescent Smooth Stone",
+  "item.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
   "item.fluorescentthings.fluorescent_steak": "Fluorescent Steak",
   "item.fluorescentthings.fluorescent_water": "Fluorescent Water Bottle",
@@ -28,9 +30,13 @@
   "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
   "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
   "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
+  "item.fluorescentthings.fluorescent_coal": "Fluorite Coal",
 
   "item.fluorescentthings.fluorite_chisel": "Fluorite Chisel",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
-  "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world"
+  "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",
+  "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "This block is my §1favorite§r",
+  "tooltip.fluorescentthings.chisel.shift_down": "This item can chisel fluorescent blocks. Right click a bloc to see the magic append",
+  "tooltip.fluorescentthings.chisel.shift_up": "Press §eShift§r for more Information"
 }

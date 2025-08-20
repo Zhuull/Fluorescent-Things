@@ -1,11 +1,18 @@
 package com.zhuul.fluorescentthings.blocks.functional;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 public class FluorescentLampBlock extends Block {
 
@@ -18,7 +25,12 @@ public class FluorescentLampBlock extends Block {
                 .instrument(NoteBlockInstrument.HAT)
                 .isValidSpawn(ModBlocks::always)
                 .isRedstoneConductor(ModBlocks::never)
-//                .requiresCorrectToolForDrops()
         );
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+        tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.fluorescent_lamp.tooltip"));
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

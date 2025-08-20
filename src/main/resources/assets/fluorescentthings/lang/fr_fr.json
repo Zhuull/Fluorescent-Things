@@ -10,6 +10,7 @@
   "block.fluorescentthings.deepslate_fluorite_ore": "Minerai de fluorite des abîmes",
   "block.fluorescentthings.fluorite_ore": "Minerai de fluorite",
   "block.fluorescentthings.fluorescent_smooth_stone": "Roche lisse fluorescente",
+  "block.fluorescentthings.fluorescent_torch": "Torche fluorescente",
 
   "item.fluorescentthings.fluorescent_stone": "Roche fluorescente",
   "item.fluorescentthings.fluorescent_cobblestone": "Pierre fluorescente",
@@ -20,6 +21,7 @@
   "item.fluorescentthings.fluorite_block": "Bloc de fluorite",
   "item.fluorescentthings.deepslate_fluorite_ore": "Minerai de fluorite des abîmes",
   "item.fluorescentthings.fluorescent_smooth_stone": "Roche lisse fluorescente",
+  "item.fluorescentthings.fluorescent_torch": "Torche fluorescente",
   
   "item.fluorescentthings.fluorescent_steak": "Steak fluorescent",
   "item.fluorescentthings.fluorescent_water": "Fiole d'eau fluorescente",
@@ -28,9 +30,14 @@
   "item.fluorescentthings.fluorescent_bread": "Pain fluorescent",
   "item.fluorescentthings.fluorite_gem": "Gemme de fluorite",
   "item.fluorescentthings.fluorite_dust": "Poussière de fluorite",
+  "item.fluorescentthings.fluorescent_coal": "Charbon fluorescent",
 
   "item.fluorescentthings.fluorite_chisel": "Burin fluorescent",
 
   "advancements.fluorescent_world.title": "Un monde fluorescent",
-  "advancements.fluorescent_world.descr": "Placer une lampe fluorescente dans le monde"
+  "advancements.fluorescent_world.descr": "Placer une lampe fluorescente dans le monde",
+
+  "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "Ce bloc est mon §1favori§r !",
+  "tooltip.fluorescentthings.chisel.shift_down": "Cet objet peut tailler les pierres fluorescentes. Faites un clic droit pour voir la magie opérer",
+  "tooltip.fluorescentthings.chisel.shift_up": "Appuyer sur §eMajuscule§r pour plus d'informations"
 }

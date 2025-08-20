@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
-@EventBusSubscriber(modid = FluorescentThings.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
 public class ModTabs {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FluorescentThings.MOD_ID);
@@ -46,6 +46,8 @@ public class ModTabs {
                 output.accept(ModBlocks.FLUORITE_BLOCK.get());
                 output.accept(ModItems.FLUORITE_CHISEL.get());
                 output.accept(ModItems.FLUORESCENT_WATER.get());
+                output.accept(ModItems.FLUORESCENT_COAL.get());
+                output.accept(ModBlocks.FLUORESCENT_TORCH.get());
             }).build());
 
     // Add the example block items to the building blocks tab
@@ -65,6 +67,7 @@ public class ModTabs {
 
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.FLUORITE_CHISEL);
+            event.accept(ModBlocks.FLUORESCENT_TORCH);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
@@ -77,6 +80,7 @@ public class ModTabs {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.FLUORITE_DUST);
             event.accept(ModItems.FLUORITE_GEM);
+            event.accept(ModItems.FLUORESCENT_COAL);
         }
     }
 

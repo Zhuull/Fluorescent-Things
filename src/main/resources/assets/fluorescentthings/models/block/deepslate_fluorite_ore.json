@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "fluorescentthings:block/deepslate_fluorite_ore",
-    "particle": "fluorescentthings:block/deepslate_fluorite_ore"
-  },
-  "render_type": "solid"
-}
