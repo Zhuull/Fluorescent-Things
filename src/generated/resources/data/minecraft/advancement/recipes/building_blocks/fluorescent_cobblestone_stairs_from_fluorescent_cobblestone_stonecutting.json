@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fluorescent_cobblestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:fluorescent_cobblestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:fluorescent_cobblestone_stairs_from_fluorescent_cobblestone_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fluorescent_cobblestone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:fluorescent_cobblestone_stairs_from_fluorescent_cobblestone_stonecutting"
+    ]
+  }
+}

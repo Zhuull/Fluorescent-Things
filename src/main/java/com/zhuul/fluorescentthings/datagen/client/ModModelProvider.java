@@ -48,16 +48,40 @@ public class ModModelProvider extends ModelProvider {
     /* BLOCKS */
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_LAMP.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_STONE.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_COBBLESTONE.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORITE_BLOCK.get());
+
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
+
+        blockModels.family(ModBlocks.FLUORESCENT_SMOOTH_STONE.get())
+                .stairs(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get())
+                .slab(ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get())
+                .wall(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
+        blockModels.family(ModBlocks.FLUORESCENT_COBBLESTONE.get())
+                .stairs(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get())
+                .slab(ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get())
+                .wall(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
+        blockModels.family(ModBlocks.FLUORESCENT_STONE.get())
+                .stairs(ModBlocks.FLUORESCENT_STAIRS.get())
+                .slab(ModBlocks.FLUORESCENT_SLAB.get())
+                .button(ModBlocks.FLUORESCENT_STONE_BUTTON.get())
+                .pressurePlate(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get());
+        blockModels.family(ModBlocks.FLUORESCENT_BRICKS.get())
+                .stairs(ModBlocks.FLUORESCENT_BRICK_STAIRS.get())
+                .slab(ModBlocks.FLUORESCENT_BRICK_SLAB.get())
+                .wall(ModBlocks.FLUORESCENT_BRICK_WALL.get());
+        blockModels.family(ModBlocks.FLUORITE_BLOCK.get())
+                .door(ModBlocks.FLUORESCENT_DOOR.get())
+                .trapdoor(ModBlocks.FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.FLUORESCENT_WOOD.get())
+                .fence(ModBlocks.FLUORESCENT_WOODEN_FENCE.get())
+                .fenceGate(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get())
+                .stairs(ModBlocks.FLUORESCENT_WOOD_STAIRS.get())
+                .slab(ModBlocks.FLUORESCENT_WOOD_SLAB.get());
     }
+
+
 
     @Override
     protected @NotNull Stream<? extends Holder<Block>> getKnownBlocks() {

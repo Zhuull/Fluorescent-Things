@@ -19,7 +19,12 @@ public class ModDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.@NotNull Provider provider) {
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(ModBlocks.FLUORESCENT_TORCH.getId(), new FurnaceFuel(200), false)
-                .add(ModItems.FLUORESCENT_COAL.getId(), new FurnaceFuel(3200), false);
+                .add(ModBlocks.FLUORESCENT_TORCH.getId(), new FurnaceFuel(300), false)
+                .add(ModItems.FLUORESCENT_COAL.getId(), new FurnaceFuel(2400), false)
+                .add(ModBlocks.FLUORESCENT_WOOD.getId(), new FurnaceFuel(400), false)
+                .add(ModBlocks.FLUORESCENT_WOODEN_FENCE.getId(), new FurnaceFuel(400), false)
+                .add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.getId(), new FurnaceFuel(400), false)
+                .add(ModBlocks.FLUORESCENT_WOOD_STAIRS.getId(), new FurnaceFuel(400), false)
+                .add(ModBlocks.FLUORESCENT_WOOD_SLAB.getId(), new FurnaceFuel(400), false);
     }
 }

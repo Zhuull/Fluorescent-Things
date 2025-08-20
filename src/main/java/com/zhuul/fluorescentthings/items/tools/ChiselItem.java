@@ -1,7 +1,13 @@
 package com.zhuul.fluorescentthings.items.tools;
 
+import java.util.List;
+import java.util.Map;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.zhuul.fluorescentthings.blocks.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
+
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -16,19 +22,16 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-import java.util.Map;
 
 public class ChiselItem extends Item {
 
-    private static final Map<Block, Block> CHISEL_MAP =
-            Map.of(
-                    ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
-                    ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
-                    ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_BRICKS.get()
-            );
+    private static Map<Block, Block> getChiselMap() {
+        return Map.of(
+                ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
+                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
+                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_BRICKS.get()
+        );
+    }
 
     public ChiselItem(Properties properties) {
         super(properties
@@ -42,10 +45,11 @@ public class ChiselItem extends Item {
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
+        Map<Block, Block> chiselMap = getChiselMap();
 
-        if (CHISEL_MAP.containsKey(clickedBlock) && isValidBlock(clickedBlock)) {
+        if (chiselMap.containsKey(clickedBlock) && isValidBlock(clickedBlock)) {
             if (!level.isClientSide()) { //ONLY ON SERVER!
-                level.setBlockAndUpdate(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState());
+                level.setBlockAndUpdate(context.getClickedPos(), chiselMap.get(clickedBlock).defaultBlockState());
 
                 //hurt and break used item
                 context.getItemInHand().hurtAndBreak(

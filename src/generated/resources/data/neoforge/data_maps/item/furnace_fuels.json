@@ -1,10 +1,25 @@
 {
   "values": {
     "fluorescentthings:fluorescent_coal": {
-      "burn_time": 3200
+      "burn_time": 2400
     },
     "fluorescentthings:fluorescent_torch": {
-      "burn_time": 200
+      "burn_time": 300
+    },
+    "fluorescentthings:fluorescent_wood": {
+      "burn_time": 400
+    },
+    "fluorescentthings:fluorescent_wood_slab": {
+      "burn_time": 400
+    },
+    "fluorescentthings:fluorescent_wood_stairs": {
+      "burn_time": 400
+    },
+    "fluorescentthings:fluorescent_wooden_fence": {
+      "burn_time": 400
+    },
+    "fluorescentthings:fluorescent_wooden_fence_gate": {
+      "burn_time": 400
     }
   }
 }

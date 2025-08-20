@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fluorescent_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:fluorescent_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorescent_stone_button"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fluorescent_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorescent_stone_button"
+    ]
+  }
+}

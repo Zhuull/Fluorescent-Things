@@ -1,18 +1,14 @@
 package com.zhuul.fluorescentthings.blocks.functional;
 
-import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.blocks.functional.custom.CustomTorchBlock;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.TorchBlock;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-public class FluorescentTorchBlock extends TorchBlock {
+public class FluorescentTorchBlock extends CustomTorchBlock {
 
     public FluorescentTorchBlock(Properties properties) {
-        super(ParticleTypes.SOUL_FIRE_FLAME,
+        super(ParticleTypes.GLOW, false,
                 properties
                         .noCollission()
                         .instabreak()
@@ -20,6 +16,5 @@ public class FluorescentTorchBlock extends TorchBlock {
                         .sound(SoundType.WOOD)
                         .pushReaction(PushReaction.DESTROY)
         );
-
     }
 }

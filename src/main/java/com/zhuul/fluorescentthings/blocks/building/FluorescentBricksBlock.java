@@ -13,7 +13,7 @@ public class FluorescentBricksBlock extends Block {
                 .strength(1.5f, 6.0f) // default values for bricks
                 .lightLevel(state -> 15) // For example, glowstone uses state -> 15, and torches use state -> 14
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .mapColor(MapColor.STONE)
+                .mapColor(MapColor.COLOR_GREEN)
                 .requiresCorrectToolForDrops()
         );
     }

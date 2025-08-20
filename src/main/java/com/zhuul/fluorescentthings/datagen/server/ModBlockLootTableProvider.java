@@ -34,15 +34,41 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
         dropSelf(ModBlocks.FLUORESCENT_BRICKS.get());
         dropSelf(ModBlocks.FLUORITE_BLOCK.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOOD.get());
         dropSelf(ModBlocks.FLUORESCENT_TORCH.get());
+
+        dropSelf(ModBlocks.FLUORESCENT_STAIRS.get());
+        dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get());
+        dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get());
+        dropSelf(ModBlocks.FLUORESCENT_BRICK_STAIRS.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOOD_STAIRS.get());
+
+        dropSelf(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get());
+        dropSelf(ModBlocks.FLUORESCENT_STONE_BUTTON.get());
+
+        dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());
+
+        dropSelf(ModBlocks.FLUORESCENT_BRICK_WALL.get());
+        dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
+        dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
+
+        dropSelf(ModBlocks.FLUORESCENT_TRAPDOOR.get());
 
         add(ModBlocks.FLUORESCENT_WALL_TORCH.get(), block -> createOreDrop(block, ModBlocks.FLUORESCENT_TORCH.asItem()));
 
-//        add(ModBlocks.FLUORESCENT_STONE.get(), block -> createOreDrop(ModBlocks.FLUORESCENT_STONE.get(), ModBlocks.FLUORESCENT_COBBLESTONE.asItem()));
         add(ModBlocks.FLUORESCENT_STONE.get(), block -> createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,LootItem.lootTableItem(ModBlocks.FLUORESCENT_COBBLESTONE.get()))));
 
         add(ModBlocks.FLUORITE_ORE.get(), block -> createOreDrop(block, ModItems.FLUORITE_GEM.get()));
         add(ModBlocks.DEEPSLATE_FLUORITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.FLUORITE_GEM.get(), 1, 3));
+
+        add(ModBlocks.FLUORESCENT_DOOR.get(), this::createDoorTable);
+
+        add(ModBlocks.FLUORESCENT_SLAB.get(), this::createSlabItemTable);
+        add(ModBlocks.FLUORESCENT_BRICK_SLAB.get(), this::createSlabItemTable);
+        add(ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), this::createSlabItemTable);
+        add(ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(), this::createSlabItemTable);
+        add(ModBlocks.FLUORESCENT_WOOD_SLAB.get(), this::createSlabItemTable);
     }
 
     protected LootTable.Builder createMultipleOreDrops(Block pBlock, Item item, float minDrops, float maxDrops) {

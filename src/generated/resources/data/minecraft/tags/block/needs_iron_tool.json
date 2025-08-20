@@ -2,6 +2,8 @@
   "values": [
     "fluorescentthings:fluorite_ore",
     "fluorescentthings:deepslate_fluorite_ore",
-    "fluorescentthings:fluorite_block"
+    "fluorescentthings:fluorite_block",
+    "fluorescentthings:fluorescent_door",
+    "fluorescentthings:fluorescent_trapdoor"
   ]
 }

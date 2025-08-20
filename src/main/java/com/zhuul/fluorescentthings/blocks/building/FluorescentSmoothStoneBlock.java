@@ -13,7 +13,7 @@ public class FluorescentSmoothStoneBlock extends Block {
                 .strength(2.0f, 6.0f) // Valeurs par défaut pour la smooth stone
                 .lightLevel(state -> 15) // Bloc lumineux
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .mapColor(MapColor.STONE)
+                .mapColor(MapColor.COLOR_GREEN)
                 .requiresCorrectToolForDrops()
         );
     }

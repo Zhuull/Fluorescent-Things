@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "fluorescentthings:block/fluorescent_stone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "fluorescentthings:block/fluorescent_stone_pressure_plate_down"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "fluorescent_wood",
+  "key": {
+    "#": "fluorescentthings:fluorescent_wood"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fluorescentthings:fluorescent_wood_stairs"
+  }
+}

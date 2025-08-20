@@ -2,6 +2,8 @@
   "itemGroup.fluorescentthings": "Onglet du mod d'exemple",
 
   "block.fluorescentthings.fluorescent_stone": "Roche fluorescente",
+  "block.fluorescentthings.fluorescent_stairs": "Excaliers fluorescents",
+  "block.fluorescentthings.fluorescent_slab": "Dalle de pierre fluorescentes",
   "block.fluorescentthings.fluorescent_cobblestone": "Pierre fluorescente",
   "block.fluorescentthings.fluorescent_bricks": "Pierre taillée fluorescente",
   "block.fluorescentthings.fluorescent_chiseled_bricks": "Pierre sculptée fluorescente",
@@ -11,6 +13,16 @@
   "block.fluorescentthings.fluorite_ore": "Minerai de fluorite",
   "block.fluorescentthings.fluorescent_smooth_stone": "Roche lisse fluorescente",
   "block.fluorescentthings.fluorescent_torch": "Torche fluorescente",
+
+  "block.fluorescentthings.fluorescent_brick_stairs": "Escaliers de briques fluorescentes",
+  "block.fluorescentthings.fluorescent_brick_slab": "Dalle de briques fluorescentes",
+  "block.fluorescentthings.fluorescent_stone_pressure_plate": "Plaque de pression en pierre fluorescente",
+  "block.fluorescentthings.fluorescent_stone_button": "Bouton en pierre fluorescente",
+  "block.fluorescentthings.fluorescent_wooden_fence": "Barrière en bois fluorescent",
+  "block.fluorescentthings.fluorescent_wooden_fence_gate": "Portique en bois fluorescent",
+  "block.fluorescentthings.fluorescent_brick_wall": "Mur de briques fluorescentes",
+  "block.fluorescentthings.fluorescent_door": "Porte fluorescente",
+  "block.fluorescentthings.fluorescent_trapdoor": "Trappe fluorescente",
 
   "item.fluorescentthings.fluorescent_stone": "Roche fluorescente",
   "item.fluorescentthings.fluorescent_cobblestone": "Pierre fluorescente",

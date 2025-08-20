@@ -38,9 +38,23 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
-        // --- SHAPED CRAFTING
+        buildShapelessRecipes();
+        buildShapedRecipes();
+        buildSlabRecipes();
+        buildWallRecipes();
+        buildStairsRecipes();
+        buildButtonRecipes();
+        buildPressurePlateRecipes();
+        buildFenceRecipes();
+        buildFenceGateRecipes();
+        buildDoorRecipes();
+        buildTrapDoorRecipes();
+        buildOreSmeltingRecipes();
+        buildCookRecipes();
+        buildStoneCuttingRecipes();
+    }
 
-        //fluorite_block
+    private void buildShapedRecipes() {
         shaped(RecipeCategory.MISC, ModBlocks.FLUORITE_BLOCK.get())
                 .pattern("ggg")
                 .pattern("ggg")
@@ -72,8 +86,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_fluorescent_coal", has(ModItems.FLUORESCENT_COAL)).save(output);
 
-        // --- SHAPELESS CRAFTING
+        //fluorescent_chiseled_bricks
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_CHISELED_BRICKS.get())
+                .pattern("S")
+                .pattern("S")
+                .define('S', ModBlocks.FLUORESCENT_BRICK_SLAB.get())
+                .unlockedBy("has_fluorescent_brick_slab", has(ModBlocks.FLUORESCENT_BRICK_SLAB)).save(output, "fluorescentthings:fluorescent_chiseled_bricks_crafting");
+    }
 
+    private void buildShapelessRecipes() {
         //fluorite_gem_from_block
         shapeless(RecipeCategory.MISC, ModItems.FLUORITE_GEM.get(), 9)
                 .requires(ModBlocks.FLUORITE_BLOCK)
@@ -144,9 +165,63 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.FLUORITE_DUST, 1)
                 .requires(Items.POTION, 1)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
+    }
 
-        // --- SMELTING
+    private void buildSlabRecipes() {
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SLAB.get(), ModBlocks.FLUORESCENT_STONE.get());
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_SLAB.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD_SLAB.get(), ModBlocks.FLUORESCENT_WOOD.get());
+    }
 
+    private void buildWallRecipes() {
+        wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_WALL.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+        wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+        wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+    }
+
+    private void buildStairsRecipes() {
+        stairBuilder(ModBlocks.FLUORESCENT_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_STONE)).group("fluorescent_stone").unlockedBy("has_fluorescent_stone", has(ModBlocks.FLUORESCENT_STONE)).save(output);
+        stairBuilder(ModBlocks.FLUORESCENT_BRICK_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_BRICKS)).group("fluorescent_bricks").unlockedBy("has_fluorescent_bricks", has(ModBlocks.FLUORESCENT_BRICKS)).save(output);
+        stairBuilder(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_COBBLESTONE)).group("fluorescent_cobblestone").unlockedBy("has_fluorescent_cobblestone", has(ModBlocks.FLUORESCENT_COBBLESTONE)).save(output);
+        stairBuilder(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_SMOOTH_STONE)).group("fluorescent_smooth_stone").unlockedBy("has_fluorescent_smooth_stone", has(ModBlocks.FLUORESCENT_SMOOTH_STONE)).save(output);
+        stairBuilder(ModBlocks.FLUORESCENT_WOOD_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD)).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+    }
+
+    private void buildButtonRecipes() {
+        buttonBuilder(ModBlocks.FLUORESCENT_STONE_BUTTON.get(), Ingredient.of(ModBlocks.FLUORESCENT_STONE.get())).group("fluorescent_stone").unlockedBy("has_fluorescent_stone", has(ModBlocks.FLUORESCENT_STONE)).save(output);
+    }
+
+    private void buildPressurePlateRecipes() {
+        pressurePlate(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get(), ModBlocks.FLUORESCENT_STONE.get());
+    }
+
+    private void buildFenceRecipes() {
+        fenceBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD.get())).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+    }
+
+    private void buildFenceGateRecipes() {
+        fenceGateBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD.get())).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+    }
+
+    private void buildDoorRecipes() {
+        doorBuilder(ModBlocks.FLUORESCENT_DOOR.get(), Ingredient.of(ModItems.FLUORITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModItems.FLUORITE_GEM)).save(output);
+    }
+
+    private void buildTrapDoorRecipes() {
+        trapdoorBuilder(ModBlocks.FLUORESCENT_TRAPDOOR.get(), Ingredient.of(ModItems.FLUORITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModItems.FLUORITE_GEM)).save(output);
+    }
+
+    private void buildCookRecipes() {
+        //fluorescent_steak
+        List<ItemLike> STEAK = List.of(ModItems.FLUORESCENT_STEAK);
+        oreSmelting(output, STEAK, RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 200, "fluorescent_steak");
+        campfireCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 600, "fluorescent_steak");
+        smokerCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 100, "fluorescent_steak");
+    }
+
+    private void buildOreSmeltingRecipes() {
         //fluorite_gem
         List<ItemLike> FLUORITE_SMELTABLES = List.of(ModBlocks.FLUORITE_ORE, ModBlocks.DEEPSLATE_FLUORITE_ORE);
         oreSmelting(output, FLUORITE_SMELTABLES, RecipeCategory.MISC, ModItems.FLUORITE_GEM.get(), 0.4f, 200, "fluorite_gem");
@@ -154,20 +229,35 @@ public class ModRecipeProvider extends RecipeProvider {
 
         //fluorescent_stone
         oreSmelting(output, List.of(ModBlocks.FLUORESCENT_COBBLESTONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STONE.get(), 0.1f, 200, "fluorescent_stone");
-
-        //fluorescent_steak
-        List<ItemLike> STEAK = List.of(ModItems.FLUORESCENT_STEAK);
-        oreSmelting(output, STEAK, RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 200, "fluorescent_steak");
-        campfireCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 600, "fluorescent_steak");
-        smokerCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 100, "fluorescent_steak");
-
-        // --- STONE CUTTING
-
-        // fluorescent_bricks_stonecutting
-        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get(), 4);
-        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get(), 4);
-
+        oreSmelting(output, List.of(ModBlocks.FLUORESCENT_STONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), 0.1f, 200, "fluorescent_stone");
     }
+
+    private void buildStoneCuttingRecipes() {
+
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STAIRS.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SLAB.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_STAIRS.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_SLAB.get(), ModBlocks.FLUORESCENT_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_WALL.get(), ModBlocks.FLUORESCENT_STONE.get());
+
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_SLAB.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_STAIRS.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_WALL.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_BRICKS.get());
+
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
+
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+    }
+
+    /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
 
     protected void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {
         oreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, pIngredients, pCategory, pResult, pExperience, pCookingTIme, pGroup, "_from_smelting");
