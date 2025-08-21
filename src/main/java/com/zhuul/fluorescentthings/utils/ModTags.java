@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks.utils;
+package com.zhuul.fluorescentthings.utils;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import net.minecraft.resources.ResourceLocation;
@@ -12,6 +12,8 @@ public class ModTags {
 
     public static class Blocks {
         public static final TagKey<Block> TRANSFORMABLE_BLOCKS = createTag("transformable_blocks");
+        public static final TagKey<Block> NEEDS_FLUORESCENT_TOOL = createTag("needs_fluorescent_tool");
+        public static final TagKey<Block> INCORRECT_FOR_FLUORESCENT_TOOL = createTag("incorrect_for_fluorescent_tool");
 
         private static TagKey<Block> createTag(String name) {
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
@@ -20,6 +22,7 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> TRANSFORMABLE_ITEMS = createTag("transformable_items");
+        public static final TagKey<Item> FLUORESCENT_REPAIRABLE = createTag("fluorescent_repairable");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));

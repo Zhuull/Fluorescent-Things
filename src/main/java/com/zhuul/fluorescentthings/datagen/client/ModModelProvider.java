@@ -38,11 +38,18 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
 
         //tools
-        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         //misc
         itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COAL.get(), ModelTemplates.FLAT_ITEM);
+
+        // combat
+        itemModels.generateFlatItem(ModItems.FLUORITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 
     /* BLOCKS */

@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.init;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentWaterItem;
@@ -8,7 +9,7 @@ import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -28,6 +29,12 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORESCENT_COOKED_STEAK = register("fluorescent_cooked_steak", FluorescentSteakItem::new);
     public static final DeferredItem<Item> FLUORESCENT_BREAD = register("fluorescent_bread", FluorescentBreadItem::new);
     public static final DeferredItem<Item> FLUORESCENT_WATER = register("fluorescent_water", FluorescentWaterItem::new);
+
+    public static final DeferredItem<SwordItem> FLUORITE_SWORD = register("fluorite_sword", FluoriteSwordItem::new);
+    public static final DeferredItem<PickaxeItem> FLUORITE_PICKAXE = register("fluorite_pickaxe", FluoritePickaxeItem::new);
+    public static final DeferredItem<ShovelItem> FLUORITE_SHOVEL = register("fluorite_shovel", FluoriteShovelItem::new);
+    public static final DeferredItem<AxeItem> FLUORITE_AXE = register("fluorite_axe", FluoriteAxeItem::new);
+    public static final DeferredItem<HoeItem> FLUORITE_HOE = register("fluorite_hoe", FluoriteHoeItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

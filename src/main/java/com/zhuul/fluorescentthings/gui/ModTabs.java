@@ -69,10 +69,16 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> TOOLS_BLOCKS_LIST = List.of(
-            ModItems.FLUORITE_CHISEL
+            ModItems.FLUORITE_CHISEL,
+            ModItems.FLUORITE_PICKAXE,
+            ModItems.FLUORITE_SHOVEL,
+            ModItems.FLUORITE_HOE,
+            ModItems.FLUORITE_AXE
     );
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(
+            ModItems.FLUORITE_SWORD,
+            ModItems.FLUORITE_AXE
     );
 
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(

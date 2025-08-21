@@ -86,6 +86,11 @@
   "item.fluorescentthings.fluorescent_coal": "Fluorite Coal",
 
   "item.fluorescentthings.fluorite_chisel": "Fluorite Chisel",
+  "item.fluorescentthings.fluorite_sword": "Fluorite Sword",
+  "item.fluorescentthings.fluorite_pickaxe": "Fluorite Pickaxe",
+  "item.fluorescentthings.fluorite_shovel": "Fluorite Shovel",
+  "item.fluorescentthings.fluorite_axe": "Fluorite Axe",
+  "item.fluorescentthings.fluorite_hoe": "Fluorite Hoe",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",

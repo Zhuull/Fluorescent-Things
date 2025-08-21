@@ -1,7 +1,7 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.blocks.utils.ModTags;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -95,5 +95,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
                 ModBlocks.FLUORESCENT_BRICKS.get()
         );
+        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL).addTag(BlockTags.NEEDS_IRON_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL)
+                .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
+                .remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL);
     }
 }

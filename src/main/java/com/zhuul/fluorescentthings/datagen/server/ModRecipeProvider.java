@@ -73,6 +73,51 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
 
+        //fluorite_sword
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_SWORD.get())
+                .pattern("g")
+                .pattern("g")
+                .pattern("/")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_axe
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_AXE.get())
+                .pattern("gg")
+                .pattern("g/")
+                .pattern(" /")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_axe
+        shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_PICKAXE.get())
+                .pattern("ggg")
+                .pattern(" / ")
+                .pattern(" / ")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_shovel
+        shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_SHOVEL.get())
+                .pattern("g")
+                .pattern("/")
+                .pattern("/")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_hoe
+        shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_HOE.get())
+                .pattern("gg")
+                .pattern(" /")
+                .pattern(" /")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
         //fluorescent_bricks_crafting
         shaped(RecipeCategory.TOOLS, ModBlocks.FLUORESCENT_BRICKS.get(), 4)
                 .pattern("##")

@@ -1,4 +1,6 @@
-// 1.21.4	2025-08-21T01:01:08.5836614	Tags for minecraft:block mod id fluorescentthings
+// 1.21.4	2025-08-21T12:51:53.9072271	Tags for minecraft:block mod id fluorescentthings
+91b8d7058c0dfe8f619d349fa37cf4f3154ba21d data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool.json
+32b13946c4cd1f944b029659ccce5fcb2adad4ff data/fluorescentthings/tags/block/needs_fluorescent_tool.json
 afba31de918e4630f18831d81280ed400ded178a data/fluorescentthings/tags/block/transformable_blocks.json
 340c3afcc4e88f56a438a5907a5518727995441d data/minecraft/tags/block/fences.json
 6749e37bd192d191dbc03b51a21176f6abeda0ad data/minecraft/tags/block/fence_gates.json

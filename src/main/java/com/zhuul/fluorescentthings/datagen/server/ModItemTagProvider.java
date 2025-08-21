@@ -1,7 +1,7 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.blocks.utils.ModTags;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -69,6 +69,21 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(ItemTags.WOODEN_PRESSURE_PLATES).add(
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.asItem()
+        );
+        tag(ItemTags.SWORDS).add(
+                ModItems.FLUORITE_SWORD.get()
+        );
+        tag(ItemTags.PICKAXES).add(
+                ModItems.FLUORITE_PICKAXE.get()
+        );
+        tag(ItemTags.SHOVELS).add(
+                ModItems.FLUORITE_SHOVEL.get()
+        );
+        tag(ItemTags.AXES).add(
+                ModItems.FLUORITE_AXE.get()
+        );
+        tag(ItemTags.HOES).add(
+                ModItems.FLUORITE_HOE.get()
         );
     }
 }

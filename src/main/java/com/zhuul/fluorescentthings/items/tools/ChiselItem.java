@@ -3,10 +3,9 @@ package com.zhuul.fluorescentthings.items.tools;
 import java.util.List;
 import java.util.Map;
 
-import net.minecraft.network.chat.ClickEvent;
 import org.jetbrains.annotations.NotNull;
 
-import com.zhuul.fluorescentthings.blocks.utils.ModTags;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 
