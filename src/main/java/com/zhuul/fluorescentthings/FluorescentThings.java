@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings;
 
+import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.gui.ModTabs;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
@@ -34,6 +35,7 @@ public class FluorescentThings {
         ModTabs.REGISTRY.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModDataComponents.register(modEventBus);
 
 
         // Register ourselves for server and other game events we are interested in.

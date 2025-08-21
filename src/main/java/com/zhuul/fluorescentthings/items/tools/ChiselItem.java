@@ -3,9 +3,11 @@ package com.zhuul.fluorescentthings.items.tools;
 import java.util.List;
 import java.util.Map;
 
+import net.minecraft.network.chat.ClickEvent;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.blocks.utils.ModTags;
+import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 
 import net.minecraft.client.gui.screens.Screen;
@@ -50,6 +52,11 @@ public class ChiselItem extends Item {
         if (chiselMap.containsKey(clickedBlock) && isValidBlock(clickedBlock)) {
             if (!level.isClientSide()) { //ONLY ON SERVER!
                 level.setBlockAndUpdate(context.getClickedPos(), chiselMap.get(clickedBlock).defaultBlockState());
+                level.playSound(null, context.getClickedPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS);
+
+                // save coordinates in a component - Use context.getItemInHand to apply one this specificly used item
+                context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
+                context.getItemInHand().set(ModDataComponents.BLOCK_INTERACT, chiselMap.get(clickedBlock).defaultBlockState());
 
                 //hurt and break used item
                 context.getItemInHand().hurtAndBreak(
@@ -58,8 +65,6 @@ public class ChiselItem extends Item {
                         context.getPlayer(),
                         item -> context.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND)
                 );
-
-                level.playSound(null, context.getClickedPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS);
             }
         }
         return InteractionResult.SUCCESS;
@@ -76,6 +81,18 @@ public class ChiselItem extends Item {
         } else {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.shift_up"));
         }
+
+        if (stack.get(ModDataComponents.BLOCK_INTERACT) != null && stack.get(ModDataComponents.COORDINATES) != null) {
+            tooltipComponents.add(Component.translatable(
+                            "tooltip.fluorescentthings.chisel.lastchange",
+                            Component.literal(stack.get(ModDataComponents.BLOCK_INTERACT).toString())
+                                    .withStyle(style -> style.withColor(0x55FFFF).withItalic(true)),
+                            Component.literal(stack.get(ModDataComponents.COORDINATES).toString())
+                                    .withStyle(style -> style.withColor(0x55FFFF).withItalic(true))
+                    )
+            );
+        }
+
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

@@ -51,5 +51,6 @@
 
   "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "Ce bloc est mon §1favori§r !",
   "tooltip.fluorescentthings.chisel.shift_down": "Cet objet peut tailler les pierres fluorescentes. Faites un clic droit pour voir la magie opérer",
-  "tooltip.fluorescentthings.chisel.shift_up": "Appuyer sur §eMajuscule§r pour plus d'informations"
+  "tooltip.fluorescentthings.chisel.shift_up": "Appuyer sur §eMajuscule§r pour plus d'informations",
+  "tooltip.fluorescentthings.chisel.lastchange": "Dernier bloc modifié aux coordonnées §b %s §r"
 }
