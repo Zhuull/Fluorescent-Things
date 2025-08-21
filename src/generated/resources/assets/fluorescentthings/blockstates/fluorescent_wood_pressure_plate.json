@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "fluorescentthings:block/fluorescent_wood_pressure_plate"
+    },
+    "powered=true": {
+      "model": "fluorescentthings:block/fluorescent_wood_pressure_plate_down"
+    }
+  }
+}

@@ -1,9 +1,12 @@
 {
   "values": [
     "fluorescentthings:fluorescent_wood",
+    "fluorescentthings:fluorescent_planks",
     "fluorescentthings:fluorescent_wooden_fence",
     "fluorescentthings:fluorescent_wooden_fence_gate",
     "fluorescentthings:fluorescent_wood_stairs",
-    "fluorescentthings:fluorescent_wood_slab"
+    "fluorescentthings:fluorescent_wood_slab",
+    "fluorescentthings:fluorescent_wood_button",
+    "fluorescentthings:fluorescent_wood_pressure_plate"
   ]
 }

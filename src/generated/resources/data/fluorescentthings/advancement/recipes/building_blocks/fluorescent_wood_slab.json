@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fluorescent_wood": {
+    "has_fluorescent_planks": {
       "conditions": {
         "items": [
           {
-            "items": "fluorescentthings:fluorescent_wood"
+            "items": "fluorescentthings:fluorescent_planks"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fluorescent_wood"
+      "has_fluorescent_planks"
     ]
   ],
   "rewards": {

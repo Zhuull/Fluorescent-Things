@@ -1,2 +1,14 @@
-// 1.21.4	2025-08-20T02:02:26.2761491	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2025-08-21T00:47:58.226187	Tags for minecraft:item mod id fluorescentthings
 47f97ef1395097ff4a0b18b56a000d1e9455d0c7 data/fluorescentthings/tags/item/transformable_items.json
+d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
+43d3a5db7e89b2698a11aa93c31677a2d0db20f5 data/minecraft/tags/item/doors.json
+b1e18f50505a8877462338793604f1cce5a0498c data/minecraft/tags/item/logs.json
+22f55b552fcfea192bffcff874fdfab87e1545bc data/minecraft/tags/item/planks.json
+411a24b7e1675e81ea647568103c636470e4c4c1 data/minecraft/tags/item/slabs.json
+14c86ff19bf6cae1c5e6574521e9a4b488f5cd74 data/minecraft/tags/item/stairs.json
+49f89b6b8ee12bc31822a32b8b12899d711249b9 data/minecraft/tags/item/stone_buttons.json
+246b02cca67146a6546f105581966a5135009287 data/minecraft/tags/item/trapdoors.json
+898de35e71a1961f0b56fe306c58101faaa6bb49 data/minecraft/tags/item/wooden_buttons.json
+d23655effe4a455ab9826eea0cc3eb3425c95823 data/minecraft/tags/item/wooden_pressure_plates.json
+05312d9ae6b55fa87b7f944dae6fde9b6a5dbe86 data/minecraft/tags/item/wooden_slabs.json
+e834c60f5510affb2277ed22b2c85fc28e17a2a4 data/minecraft/tags/item/wooden_stairs.json

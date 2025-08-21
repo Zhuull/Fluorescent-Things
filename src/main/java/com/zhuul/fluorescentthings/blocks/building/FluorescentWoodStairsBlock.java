@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings.blocks.building;
 
+import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -10,7 +11,7 @@ public class FluorescentWoodStairsBlock extends StairBlock {
         super(ModBlocks.FLUORESCENT_WOOD.get().defaultBlockState(), properties
                 .sound(SoundType.WOOD)
                 .strength(1.5f, 6.0f)
-                .lightLevel(state -> 15) // For example, glowstone uses state -> 15, and torches use state -> 14
+                .lightLevel(state -> FluorescentThings.DEFAULT_LIGHT_LEVEL) // For example, glowstone uses state -> 15, and torches use state -> 14
                 .mapColor(MapColor.COLOR_GREEN)
                 .ignitedByLava()
                 .requiresCorrectToolForDrops()

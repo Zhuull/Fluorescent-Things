@@ -51,6 +51,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
 
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
 
@@ -74,11 +75,13 @@ public class ModModelProvider extends ModelProvider {
         blockModels.family(ModBlocks.FLUORITE_BLOCK.get())
                 .door(ModBlocks.FLUORESCENT_DOOR.get())
                 .trapdoor(ModBlocks.FLUORESCENT_TRAPDOOR.get());
-        blockModels.family(ModBlocks.FLUORESCENT_WOOD.get())
+        blockModels.family(ModBlocks.FLUORESCENT_PLANKS.get())
                 .fence(ModBlocks.FLUORESCENT_WOODEN_FENCE.get())
                 .fenceGate(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get())
                 .stairs(ModBlocks.FLUORESCENT_WOOD_STAIRS.get())
-                .slab(ModBlocks.FLUORESCENT_WOOD_SLAB.get());
+                .slab(ModBlocks.FLUORESCENT_WOOD_SLAB.get())
+                .button(ModBlocks.FLUORESCENT_WOOD_BUTTON.get())
+                .pressurePlate(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
     }
 
 

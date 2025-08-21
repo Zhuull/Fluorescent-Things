@@ -22,6 +22,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModBlocks.FLUORESCENT_TORCH.getId(), new FurnaceFuel(300), false)
                 .add(ModItems.FLUORESCENT_COAL.getId(), new FurnaceFuel(2400), false)
                 .add(ModBlocks.FLUORESCENT_WOOD.getId(), new FurnaceFuel(400), false)
+                .add(ModBlocks.FLUORESCENT_PLANKS.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOODEN_FENCE.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOOD_STAIRS.getId(), new FurnaceFuel(400), false)

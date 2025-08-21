@@ -35,6 +35,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_BRICKS.get());
         dropSelf(ModBlocks.FLUORITE_BLOCK.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD.get());
+        dropSelf(ModBlocks.FLUORESCENT_PLANKS.get());
         dropSelf(ModBlocks.FLUORESCENT_TORCH.get());
 
         dropSelf(ModBlocks.FLUORESCENT_STAIRS.get());
@@ -44,7 +45,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_WOOD_STAIRS.get());
 
         dropSelf(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
         dropSelf(ModBlocks.FLUORESCENT_STONE_BUTTON.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOOD_BUTTON.get());
 
         dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());

@@ -6,6 +6,8 @@ import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.*;
@@ -165,6 +167,23 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.FLUORITE_DUST, 1)
                 .requires(Items.POTION, 1)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
+
+        //fluorescent_wood
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get())
+                .requires(ModItems.FLUORITE_DUST, 1)
+                .requires(ItemTags.LOGS)
+                .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
+
+        //fluorescent_planks
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get())
+                .requires(ModItems.FLUORITE_DUST, 1)
+                .requires(ItemTags.PLANKS)
+                .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
+
+        //fluorescent_planks
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get(), 4)
+                .requires(ModBlocks.FLUORESCENT_WOOD, 1)
+                .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
     }
 
     private void buildSlabRecipes() {
@@ -172,7 +191,7 @@ public class ModRecipeProvider extends RecipeProvider {
         slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICK_SLAB.get(), ModBlocks.FLUORESCENT_BRICKS.get());
         slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
         slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
-        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD_SLAB.get(), ModBlocks.FLUORESCENT_WOOD.get());
+        slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD_SLAB.get(), ModBlocks.FLUORESCENT_PLANKS.get());
     }
 
     private void buildWallRecipes() {
@@ -186,7 +205,7 @@ public class ModRecipeProvider extends RecipeProvider {
         stairBuilder(ModBlocks.FLUORESCENT_BRICK_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_BRICKS)).group("fluorescent_bricks").unlockedBy("has_fluorescent_bricks", has(ModBlocks.FLUORESCENT_BRICKS)).save(output);
         stairBuilder(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_COBBLESTONE)).group("fluorescent_cobblestone").unlockedBy("has_fluorescent_cobblestone", has(ModBlocks.FLUORESCENT_COBBLESTONE)).save(output);
         stairBuilder(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_SMOOTH_STONE)).group("fluorescent_smooth_stone").unlockedBy("has_fluorescent_smooth_stone", has(ModBlocks.FLUORESCENT_SMOOTH_STONE)).save(output);
-        stairBuilder(ModBlocks.FLUORESCENT_WOOD_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD)).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+        stairBuilder(ModBlocks.FLUORESCENT_WOOD_STAIRS.get(), Ingredient.of(ModBlocks.FLUORESCENT_PLANKS)).group("fluorescent_planks").unlockedBy("has_fluorescent_planks", has(ModBlocks.FLUORESCENT_PLANKS)).save(output);
     }
 
     private void buildButtonRecipes() {
@@ -198,11 +217,11 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void buildFenceRecipes() {
-        fenceBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD.get())).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+        fenceBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE.get(), Ingredient.of(ModBlocks.FLUORESCENT_PLANKS.get())).group("fluorescent_planks").unlockedBy("has_fluorescent_planks", has(ModBlocks.FLUORESCENT_PLANKS)).save(output);
     }
 
     private void buildFenceGateRecipes() {
-        fenceGateBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get(), Ingredient.of(ModBlocks.FLUORESCENT_WOOD.get())).group("fluorescent_wood").unlockedBy("has_fluorescent_wood", has(ModBlocks.FLUORESCENT_WOOD)).save(output);
+        fenceGateBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get(), Ingredient.of(ModBlocks.FLUORESCENT_PLANKS.get())).group("fluorescent_planks").unlockedBy("has_fluorescent_planks", has(ModBlocks.FLUORESCENT_PLANKS)).save(output);
     }
 
     private void buildDoorRecipes() {

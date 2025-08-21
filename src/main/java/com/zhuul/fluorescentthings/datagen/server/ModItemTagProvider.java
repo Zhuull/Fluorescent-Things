@@ -2,10 +2,12 @@ package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.blocks.utils.ModTags;
+import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,8 +21,54 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
-        tag(ModTags.Items.TRANSFORMABLE_ITEMS)
-                .add(ModItems.FLUORITE_DUST.get())
-                .add(ModItems.FLUORITE_GEM.get());
+        tag(ModTags.Items.TRANSFORMABLE_ITEMS).add(
+                ModItems.FLUORITE_DUST.get(),
+                ModItems.FLUORITE_GEM.get()
+        );
+        tag(ItemTags.LOGS).add(
+                ModBlocks.FLUORESCENT_WOOD.asItem()
+        );
+        tag(ItemTags.PLANKS).add(
+                ModBlocks.FLUORESCENT_PLANKS.asItem()
+        );
+        tag(ItemTags.SLABS).add(
+                ModBlocks.FLUORESCENT_SLAB.asItem(),
+                ModBlocks.FLUORESCENT_BRICK_SLAB.asItem(),
+                ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.asItem(),
+                ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.asItem(),
+                ModBlocks.FLUORESCENT_WOOD_SLAB.asItem()
+        );
+        tag(ItemTags.WOODEN_SLABS).add(
+                ModBlocks.FLUORESCENT_WOOD_SLAB.asItem()
+        );
+        tag(ItemTags.WOODEN_STAIRS).add(
+                ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
+        );
+        tag(ItemTags.STAIRS).add(
+                ModBlocks.FLUORESCENT_STAIRS.asItem(),
+                ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.asItem(),
+                ModBlocks.FLUORESCENT_BRICK_STAIRS.asItem(),
+                ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.asItem(),
+                ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
+        );
+        tag(ItemTags.DOORS).add(
+                ModBlocks.FLUORESCENT_DOOR.asItem()
+        );
+        tag(ItemTags.TRAPDOORS).add(
+                ModBlocks.FLUORESCENT_TRAPDOOR.asItem()
+        );
+        tag(ItemTags.BUTTONS).add(
+                ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem(),
+                ModBlocks.FLUORESCENT_STONE_BUTTON.asItem()
+        );
+        tag(ItemTags.STONE_BUTTONS).add(
+                ModBlocks.FLUORESCENT_STONE_BUTTON.asItem()
+        );
+        tag(ItemTags.WOODEN_BUTTONS).add(
+                ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem()
+        );
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(
+                ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.asItem()
+        );
     }
 }

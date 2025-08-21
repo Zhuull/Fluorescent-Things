@@ -20,10 +20,13 @@
   "block.fluorescentthings.fluorescent_brick_slab": "Fluorescent Brick Slab",
   "block.fluorescentthings.fluorescent_brick_wall": "Fluorescent Brick Wall",
   "block.fluorescentthings.fluorescent_wood": "Fluorescent Wood",
+  "block.fluorescentthings.fluorescent_planks": "Fluorescent Planks",
   "block.fluorescentthings.fluorescent_wood_stairs": "Fluorescent Wood Stairs",
   "block.fluorescentthings.fluorescent_wood_slab": "Fluorescent Wood Slab",
   "block.fluorescentthings.fluorescent_wooden_fence": "Fluorescent Wooden Fence",
   "block.fluorescentthings.fluorescent_wooden_fence_gate": "Fluorescent Fence gate",
+  "block.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
+  "block.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
 
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
 
@@ -55,6 +58,9 @@
   "item.fluorescentthings.fluorescent_brick_slab": "Fluorescent Brick Slab",
   "item.fluorescentthings.fluorescent_brick_wall": "Fluorescent Brick Wall",
   "item.fluorescentthings.fluorescent_wood": "Fluorescent Wood",
+  "item.fluorescentthings.fluorescent_planks": "Fluorescent Planks",
+  "item.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
+  "item.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
   "item.fluorescentthings.fluorescent_wood_stairs": "Fluorescent Wood Stairs",
   "item.fluorescentthings.fluorescent_wood_slab": "Fluorescent Wood Slab",
   "item.fluorescentthings.fluorescent_wooden_fence": "Fluorescent Wooden Fence",

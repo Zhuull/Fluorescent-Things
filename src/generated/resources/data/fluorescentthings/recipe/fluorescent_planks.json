@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fluorescentthings:fluorite_dust",
+    "#minecraft:planks"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_planks"
+  }
+}

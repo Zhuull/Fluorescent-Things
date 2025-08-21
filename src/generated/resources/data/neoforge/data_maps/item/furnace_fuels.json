@@ -3,6 +3,9 @@
     "fluorescentthings:fluorescent_coal": {
       "burn_time": 2400
     },
+    "fluorescentthings:fluorescent_planks": {
+      "burn_time": 400
+    },
     "fluorescentthings:fluorescent_torch": {
       "burn_time": 300
     },

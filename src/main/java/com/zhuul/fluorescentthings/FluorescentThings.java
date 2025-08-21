@@ -21,6 +21,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public class FluorescentThings {
 
     public static final String MOD_ID = "fluorescentthings"; // Define mod id in a common place for everything to reference
+    public static final int DEFAULT_LIGHT_LEVEL = 10;
     private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.

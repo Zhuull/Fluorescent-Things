@@ -53,6 +53,9 @@ public class ModBlocks {
 
     // WOOD
     public static final DeferredBlock<Block> FLUORESCENT_WOOD = register("fluorescent_wood", FluorescentWoodBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_PLANKS = register("fluorescent_planks", FluorescentPlanksBlock::new);
+    public static final DeferredBlock<PressurePlateBlock> FLUORESCENT_WOOD_PRESSURE_PLATE = register("fluorescent_wood_pressure_plate", FluorescentWoodPressurePlateBlock::new);
+    public static final DeferredBlock<ButtonBlock> FLUORESCENT_WOOD_BUTTON = register("fluorescent_wood_button", FluorescentWoodButtonBlock::new);
     public static final DeferredBlock<FenceBlock> FLUORESCENT_WOODEN_FENCE = register("fluorescent_wooden_fence", FluorescentWoodenFenceBlock::new);
     public static final DeferredBlock<FenceGateBlock> FLUORESCENT_WOODEN_FENCE_GATE = register("fluorescent_wooden_fence_gate", FluorescentWoodenFenceGateBlock::new);
     public static final DeferredBlock<StairBlock> FLUORESCENT_WOOD_STAIRS = register("fluorescent_wood_stairs", FluorescentWoodStairsBlock::new);
