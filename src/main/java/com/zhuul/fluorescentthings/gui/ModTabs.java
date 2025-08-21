@@ -73,7 +73,9 @@ public class ModTabs {
             ModItems.FLUORITE_PICKAXE,
             ModItems.FLUORITE_SHOVEL,
             ModItems.FLUORITE_HOE,
-            ModItems.FLUORITE_AXE
+            ModItems.FLUORITE_AXE,
+            ModItems.FLUORITE_HAMER,
+            ModItems.FLUORITE_NETHERITE_HAMER
     );
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(

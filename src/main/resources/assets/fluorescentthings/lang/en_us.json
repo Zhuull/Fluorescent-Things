@@ -91,6 +91,8 @@
   "item.fluorescentthings.fluorite_shovel": "Fluorite Shovel",
   "item.fluorescentthings.fluorite_axe": "Fluorite Axe",
   "item.fluorescentthings.fluorite_hoe": "Fluorite Hoe",
+  "item.fluorescentthings.fluorite_hammer": "Fluorite Hammer",
+  "item.fluorescentthings.fluorite_netherite_hammer": "Fluorite Netherite Hammer",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",

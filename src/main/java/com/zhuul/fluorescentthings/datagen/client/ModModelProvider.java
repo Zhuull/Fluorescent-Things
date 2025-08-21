@@ -50,6 +50,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_NETHERITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 
     /* BLOCKS */

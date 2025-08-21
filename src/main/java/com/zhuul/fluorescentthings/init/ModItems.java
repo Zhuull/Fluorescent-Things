@@ -8,7 +8,7 @@ import com.zhuul.fluorescentthings.items.food.FluorescentWaterItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
-import com.zhuul.fluorescentthings.items.tools.ChiselItem;
+import com.zhuul.fluorescentthings.items.tools.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -35,6 +35,8 @@ public class ModItems {
     public static final DeferredItem<ShovelItem> FLUORITE_SHOVEL = register("fluorite_shovel", FluoriteShovelItem::new);
     public static final DeferredItem<AxeItem> FLUORITE_AXE = register("fluorite_axe", FluoriteAxeItem::new);
     public static final DeferredItem<HoeItem> FLUORITE_HOE = register("fluorite_hoe", FluoriteHoeItem::new);
+    public static final DeferredItem<HammerItem> FLUORITE_HAMER = register("fluorite_hammer", FluoriteHammerItem::new);
+    public static final DeferredItem<HammerItem> FLUORITE_NETHERITE_HAMER = register("fluorite_netherite_hammer", FluoriteNetheriteHammerItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

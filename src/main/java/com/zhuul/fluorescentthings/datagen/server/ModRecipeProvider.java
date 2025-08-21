@@ -118,6 +118,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
 
+        //fluorite_hammer
+        shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_HAMER.get())
+                .pattern("ggg")
+                .pattern("ggg")
+                .pattern(" / ")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_netherite_hammer
+        shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_NETHERITE_HAMER.get())
+                .pattern("ggg")
+                .pattern("gng")
+                .pattern(" / ")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('n', Items.NETHERITE_INGOT)
+                .define('/', Items.STICK)
+                .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
         //fluorescent_bricks_crafting
         shaped(RecipeCategory.TOOLS, ModBlocks.FLUORESCENT_BRICKS.get(), 4)
                 .pattern("##")
@@ -229,6 +249,13 @@ public class ModRecipeProvider extends RecipeProvider {
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get(), 4)
                 .requires(ModBlocks.FLUORESCENT_WOOD, 1)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
+
+        //fluorite_netherite_hammer
+        shapeless(RecipeCategory.TOOLS, ModItems.FLUORITE_NETHERITE_HAMER.get())
+                .requires(ModItems.FLUORITE_HAMER.get())
+                .requires(Items.NETHERITE_INGOT)
+                .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output, "fluorescentthings:fluorite_netherite_hammer_upgrade");
     }
 
     private void buildSlabRecipes() {
