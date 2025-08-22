@@ -1,9 +1,14 @@
-// 1.21.4	2025-08-21T12:51:53.9082259	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2025-08-22T01:31:48.3477087	Tags for minecraft:item mod id fluorescentthings
 47f97ef1395097ff4a0b18b56a000d1e9455d0c7 data/fluorescentthings/tags/item/transformable_items.json
 c5bd2e109aa386cc1c39dd8387edcce0a8962bf3 data/minecraft/tags/item/axes.json
 d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
+fd47033216138cb6a091f8a46ca0eff8b946314d data/minecraft/tags/item/chest_armor.json
 43d3a5db7e89b2698a11aa93c31677a2d0db20f5 data/minecraft/tags/item/doors.json
+4df73a82305b9eb61d960534e2d78f7ac75cabf0 data/minecraft/tags/item/enchantable/armor.json
+3c9f8abe7c56ae40af7cccb0b421bcc295d8dc3e data/minecraft/tags/item/foot_armor.json
+ef3a172028f091bde4007e3571c7d75293a7fbf8 data/minecraft/tags/item/head_armor.json
 9506d750f23af514b198fc92f567b0dc1a96650c data/minecraft/tags/item/hoes.json
+7562d4ec6056c0dfaf6403b2d52f7150c91cde9e data/minecraft/tags/item/leg_armor.json
 b1e18f50505a8877462338793604f1cce5a0498c data/minecraft/tags/item/logs.json
 b029fce21eb0075a21902ed8f228cfdb67f9f548 data/minecraft/tags/item/pickaxes.json
 22f55b552fcfea192bffcff874fdfab87e1545bc data/minecraft/tags/item/planks.json
@@ -13,6 +18,7 @@ b029fce21eb0075a21902ed8f228cfdb67f9f548 data/minecraft/tags/item/pickaxes.json
 49f89b6b8ee12bc31822a32b8b12899d711249b9 data/minecraft/tags/item/stone_buttons.json
 388949eb628375314c4ef585eda45b437e2208bc data/minecraft/tags/item/swords.json
 246b02cca67146a6546f105581966a5135009287 data/minecraft/tags/item/trapdoors.json
+4df73a82305b9eb61d960534e2d78f7ac75cabf0 data/minecraft/tags/item/trimmable_armor.json
 898de35e71a1961f0b56fe306c58101faaa6bb49 data/minecraft/tags/item/wooden_buttons.json
 d23655effe4a455ab9826eea0cc3eb3425c95823 data/minecraft/tags/item/wooden_pressure_plates.json
 05312d9ae6b55fa87b7f944dae6fde9b6a5dbe86 data/minecraft/tags/item/wooden_slabs.json

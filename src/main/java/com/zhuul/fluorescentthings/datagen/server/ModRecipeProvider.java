@@ -159,6 +159,36 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("S")
                 .define('S', ModBlocks.FLUORESCENT_BRICK_SLAB.get())
                 .unlockedBy("has_fluorescent_brick_slab", has(ModBlocks.FLUORESCENT_BRICK_SLAB)).save(output, "fluorescentthings:fluorescent_chiseled_bricks_crafting");
+
+        //fluorite_helmet
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_HELMET.get())
+                .pattern("ggg")
+                .pattern("g g")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_chestplate
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_CHESTPLATE.get())
+                .pattern("g g")
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_leggings
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_LEGGINGS.get())
+                .pattern("ggg")
+                .pattern("g g")
+                .pattern("g g")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        //fluorite_boots
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOOTS.get())
+                .pattern("g g")
+                .pattern("g g")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
     }
 
     private void buildShapelessRecipes() {

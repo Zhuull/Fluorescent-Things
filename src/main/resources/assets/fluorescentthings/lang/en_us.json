@@ -94,6 +94,11 @@
   "item.fluorescentthings.fluorite_hammer": "Fluorite Hammer",
   "item.fluorescentthings.fluorite_netherite_hammer": "Fluorite Netherite Hammer",
 
+  "item.fluorescentthings.fluorite_helmet": "Fluorite Helmet",
+  "item.fluorescentthings.fluorite_chestplate": "Fluorite Chestplate",
+  "item.fluorescentthings.fluorite_leggings": "Fluorite Leggings",
+  "item.fluorescentthings.fluorite_boots": "Fluorite Boots",
+
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",
   "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "This block is my §1favorite§r",

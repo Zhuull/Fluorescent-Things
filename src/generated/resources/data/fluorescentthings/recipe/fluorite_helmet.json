@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "fluorescentthings:fluorite_gem"
+  },
+  "pattern": [
+    "ggg",
+    "g g"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorite_helmet"
+  }
+}

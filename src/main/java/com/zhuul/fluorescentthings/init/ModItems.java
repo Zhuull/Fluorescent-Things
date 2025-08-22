@@ -1,6 +1,10 @@
 package com.zhuul.fluorescentthings.init;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.items.armor.FluoriteBootsItem;
+import com.zhuul.fluorescentthings.items.armor.FluoriteChestplateItem;
+import com.zhuul.fluorescentthings.items.armor.FluoriteHelmetItem;
+import com.zhuul.fluorescentthings.items.armor.FluoriteLeggingsItem;
 import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
@@ -37,6 +41,11 @@ public class ModItems {
     public static final DeferredItem<HoeItem> FLUORITE_HOE = register("fluorite_hoe", FluoriteHoeItem::new);
     public static final DeferredItem<HammerItem> FLUORITE_HAMER = register("fluorite_hammer", FluoriteHammerItem::new);
     public static final DeferredItem<HammerItem> FLUORITE_NETHERITE_HAMER = register("fluorite_netherite_hammer", FluoriteNetheriteHammerItem::new);
+
+    public static final DeferredItem<ArmorItem> FLUORITE_HELMET = register("fluorite_helmet", FluoriteHelmetItem::new);
+    public static final DeferredItem<ArmorItem> FLUORITE_CHESTPLATE = register("fluorite_chestplate", FluoriteChestplateItem::new);
+    public static final DeferredItem<ArmorItem> FLUORITE_LEGGINGS = register("fluorite_leggings", FluoriteLeggingsItem::new);
+    public static final DeferredItem<ArmorItem> FLUORITE_BOOTS = register("fluorite_boots", FluoriteBootsItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

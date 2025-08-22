@@ -80,7 +80,11 @@ public class ModTabs {
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(
             ModItems.FLUORITE_SWORD,
-            ModItems.FLUORITE_AXE
+            ModItems.FLUORITE_AXE,
+            ModItems.FLUORITE_HELMET,
+            ModItems.FLUORITE_CHESTPLATE,
+            ModItems.FLUORITE_LEGGINGS,
+            ModItems.FLUORITE_BOOTS
     );
 
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(
