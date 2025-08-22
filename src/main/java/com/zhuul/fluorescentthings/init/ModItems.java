@@ -1,15 +1,13 @@
 package com.zhuul.fluorescentthings.init;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.items.armor.FluoriteBootsItem;
-import com.zhuul.fluorescentthings.items.armor.FluoriteChestplateItem;
-import com.zhuul.fluorescentthings.items.armor.FluoriteHelmetItem;
-import com.zhuul.fluorescentthings.items.armor.FluoriteLeggingsItem;
+import com.zhuul.fluorescentthings.items.armor.*;
 import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentWaterItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
+import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
 import com.zhuul.fluorescentthings.items.tools.*;
@@ -26,6 +24,7 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORITE_DUST = register("fluorite_dust", FluoriteDustItem::new);
     public static final DeferredItem<Item> FLUORITE_GEM = register("fluorite_gem", FluoriteGemItem::new);
     public static final DeferredItem<Item> FLUORESCENT_COAL = register("fluorescent_coal", FluorescentCoalItem::new);
+    public static final DeferredItem<Item> FLUONETHERITE_INGOT = register("fluonetherite_ingot", FluonetheriteIngotItem::new);
 
     public static final DeferredItem<Item> FLUORITE_CHISEL = register("fluorite_chisel", ChiselItem::new);
 
@@ -42,10 +41,16 @@ public class ModItems {
     public static final DeferredItem<HammerItem> FLUORITE_HAMER = register("fluorite_hammer", FluoriteHammerItem::new);
     public static final DeferredItem<HammerItem> FLUORITE_NETHERITE_HAMER = register("fluorite_netherite_hammer", FluoriteNetheriteHammerItem::new);
 
-    public static final DeferredItem<ArmorItem> FLUORITE_HELMET = register("fluorite_helmet", FluoriteHelmetItem::new);
+    // note : only helmet have "ModArmorItem" type because it is not necessary to check if the player has the full suit if he doesn't have at least a helmet on
+    public static final DeferredItem<ModArmorItem> FLUORITE_HELMET = register("fluorite_helmet", FluoriteHelmetItem::new);
     public static final DeferredItem<ArmorItem> FLUORITE_CHESTPLATE = register("fluorite_chestplate", FluoriteChestplateItem::new);
     public static final DeferredItem<ArmorItem> FLUORITE_LEGGINGS = register("fluorite_leggings", FluoriteLeggingsItem::new);
     public static final DeferredItem<ArmorItem> FLUORITE_BOOTS = register("fluorite_boots", FluoriteBootsItem::new);
+
+    public static final DeferredItem<ModArmorItem> FLUONETHERITE_HELMET = register("fluonetherite_helmet", FluonetheriteHelmetItem::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_CHESTPLATE = register("fluonetherite_chestplate", FluonetheriteChestplateItem::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_LEGGINGS = register("fluonetherite_leggings", FluonetheriteLeggingsItem::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_BOOTS = register("fluonetherite_boots", FluonetheriteBootsItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

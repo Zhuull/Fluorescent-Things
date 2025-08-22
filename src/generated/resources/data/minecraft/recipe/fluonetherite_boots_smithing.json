@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "fluorescentthings:fluonetherite_ingot",
+  "base": "minecraft:netherite_boots",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluonetherite_boots"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

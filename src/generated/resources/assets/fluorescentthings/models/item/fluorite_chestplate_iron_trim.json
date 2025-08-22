@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fluorescentthings:item/fluorite_chestplate",
+    "layer1": "minecraft:trims/items/fluorite_trim_iron"
+  }
+}

@@ -14,7 +14,7 @@ public class DeepslateFluoriteOreBlock extends DropExperienceBlock {
                 .strength(4.5f,3.0f) // equivalent to gold or iron ore
                 .lightLevel(state -> 7) // For example, glowstone uses state -> 15, and torches use state -> 14
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .mapColor(MapColor.DEEPSLATE)
+                .mapColor(MapColor.COLOR_GREEN)
                 .requiresCorrectToolForDrops()
         );
     }

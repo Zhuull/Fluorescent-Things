@@ -13,7 +13,7 @@ public class FluoriteBlockBlock extends Block {
                 .sound(SoundType.METAL) // The default value is SoundType.STONE
                 .strength(5.0f, 6.0f) // default values for iron block
                 .lightLevel(state -> FluorescentThings.DEFAULT_LIGHT_LEVEL) // For example, glowstone uses state -> 15, and torches use state -> 14
-                .mapColor(MapColor.COLOR_YELLOW)
+                .mapColor(MapColor.COLOR_GREEN)
                 .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                 .requiresCorrectToolForDrops()
         );

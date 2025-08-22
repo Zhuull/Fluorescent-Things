@@ -9,7 +9,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 public class FluoriteLeggingsItem extends ArmorItem {
     public FluoriteLeggingsItem(Properties properties) {
         super(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.LEGGINGS, properties
-                .durability(ArmorType.LEGGINGS.getDurability(30))
                 .repairable(ModItems.FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );

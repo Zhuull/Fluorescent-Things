@@ -14,7 +14,7 @@ public class FluoriteOreBlock extends DropExperienceBlock {
                 .strength(3.0f,3.0f) // equivalent to gold or iron ore,000.
                 .lightLevel(state -> 7) // For example, glowstone uses state -> 15, and torches use state -> 14
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .mapColor(MapColor.STONE)
+                .mapColor(MapColor.COLOR_GREEN)
                 .requiresCorrectToolForDrops()
         );
     }

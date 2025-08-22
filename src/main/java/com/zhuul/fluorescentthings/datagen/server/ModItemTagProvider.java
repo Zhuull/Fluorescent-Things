@@ -89,25 +89,37 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORITE_HELMET.get(),
                 ModItems.FLUORITE_CHESTPLATE.get(),
                 ModItems.FLUORITE_LEGGINGS.get(),
-                ModItems.FLUORITE_BOOTS.get()
+                ModItems.FLUORITE_BOOTS.get(),
+                ModItems.FLUONETHERITE_HELMET.get(),
+                ModItems.FLUONETHERITE_CHESTPLATE.get(),
+                ModItems.FLUONETHERITE_LEGGINGS.get(),
+                ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.HEAD_ARMOR).add(
-                ModItems.FLUORITE_HELMET.get()
+                ModItems.FLUORITE_HELMET.get(),
+                ModItems.FLUONETHERITE_HELMET.get()
         );
         tag(ItemTags.CHEST_ARMOR).add(
-                ModItems.FLUORITE_CHESTPLATE.get()
+                ModItems.FLUORITE_CHESTPLATE.get(),
+                ModItems.FLUONETHERITE_CHESTPLATE.get()
         );
         tag(ItemTags.LEG_ARMOR).add(
-                ModItems.FLUORITE_LEGGINGS.get()
+                ModItems.FLUORITE_LEGGINGS.get(),
+                ModItems.FLUONETHERITE_LEGGINGS.get()
         );
         tag(ItemTags.FOOT_ARMOR).add(
-                ModItems.FLUORITE_BOOTS.get()
+                ModItems.FLUORITE_BOOTS.get(),
+                ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.TRIMMABLE_ARMOR).add(
                 ModItems.FLUORITE_HELMET.get(),
                 ModItems.FLUORITE_CHESTPLATE.get(),
                 ModItems.FLUORITE_LEGGINGS.get(),
-                ModItems.FLUORITE_BOOTS.get()
+                ModItems.FLUORITE_BOOTS.get(),
+                ModItems.FLUONETHERITE_HELMET.get(),
+                ModItems.FLUONETHERITE_CHESTPLATE.get(),
+                ModItems.FLUONETHERITE_LEGGINGS.get(),
+                ModItems.FLUONETHERITE_BOOTS.get()
         );
     }
 }

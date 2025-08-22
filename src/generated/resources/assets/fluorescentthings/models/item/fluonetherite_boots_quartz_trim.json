@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fluorescentthings:item/fluonetherite_boots",
+    "layer1": "minecraft:trims/items/fluonetherite_trim_quartz"
+  }
+}

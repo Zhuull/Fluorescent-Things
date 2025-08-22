@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:netherite_ingot",
+    "fluorescentthings:fluorite_gem",
+    "fluorescentthings:fluorite_gem",
+    "fluorescentthings:fluorite_gem",
+    "fluorescentthings:fluorite_gem"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluonetherite_ingot"
+  }
+}

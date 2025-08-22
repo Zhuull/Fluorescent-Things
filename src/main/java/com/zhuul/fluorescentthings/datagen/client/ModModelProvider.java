@@ -37,6 +37,7 @@ public class ModModelProvider extends ModelProvider {
         //ores
         itemModels.generateFlatItem(ModItems.FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
 
         //tools
         itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -58,6 +59,10 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_BOOTS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
+        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_HELMET.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_LEGGINGS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
     }
 
     /* BLOCKS */
@@ -67,6 +72,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
+        blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
 
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
 

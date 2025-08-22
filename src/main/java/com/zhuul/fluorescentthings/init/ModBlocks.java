@@ -9,6 +9,7 @@ import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateFluoriteOreBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteOreBlock;
 import net.minecraft.core.BlockPos;
@@ -71,6 +72,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FLUORITE_ORE = register("fluorite_ore", FluoriteOreBlock::new);
     public static final DeferredBlock<Block> DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore", DeepslateFluoriteOreBlock::new);
     public static final DeferredBlock<Block> FLUORITE_BLOCK = register("fluorite_block", FluoriteBlockBlock::new);
+    public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new);
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_TORCH = register("fluorescent_torch", FluorescentTorchBlock::new);

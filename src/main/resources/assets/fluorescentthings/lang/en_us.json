@@ -28,14 +28,15 @@
   "block.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
   "block.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
 
-  "block.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
+  "block.fluorescentthings.fluorescent_lamp": "Fluorescent Lamp",
 
   "block.fluorescentthings.fluorescent_door": "Fluorescent Door",
   "block.fluorescentthings.fluorescent_trapdoor": "Fluorescent Trapdoor",
   
-  "block.fluorescentthings.fluorite_ore": "Fluorite ore",
-  "block.fluorescentthings.deepslate_fluorite_ore": "Deepslate fluorite ore",
-  "block.fluorescentthings.fluorite_block": "Block of fluorite",
+  "block.fluorescentthings.fluorite_ore": "Fluorite Ore",
+  "block.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
+  "block.fluorescentthings.fluorite_block": "Block of Fluorite",
+  "block.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
 
   "block.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
@@ -73,6 +74,7 @@
 
   "item.fluorescentthings.fluorite_ore": "Fluorite Ore",
   "item.fluorescentthings.fluorite_block": "Block of Fluorite",
+  "item.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
   "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
   "item.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
@@ -84,6 +86,7 @@
   "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
   "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
   "item.fluorescentthings.fluorescent_coal": "Fluorite Coal",
+  "item.fluorescentthings.fluonetherite_ingot": "Fluonetherite Ingot",
 
   "item.fluorescentthings.fluorite_chisel": "Fluorite Chisel",
   "item.fluorescentthings.fluorite_sword": "Fluorite Sword",
@@ -98,6 +101,10 @@
   "item.fluorescentthings.fluorite_chestplate": "Fluorite Chestplate",
   "item.fluorescentthings.fluorite_leggings": "Fluorite Leggings",
   "item.fluorescentthings.fluorite_boots": "Fluorite Boots",
+  "item.fluorescentthings.fluonetherite_helmet": "Fluonetherite Helmet",
+  "item.fluorescentthings.fluonetherite_chestplate": "Fluonetherite Chestplate",
+  "item.fluorescentthings.fluonetherite_leggings": "Fluonetherite Leggings",
+  "item.fluorescentthings.fluonetherite_boots": "Fluonetherite Boots",
 
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",

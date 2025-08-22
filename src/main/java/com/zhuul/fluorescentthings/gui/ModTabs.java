@@ -33,6 +33,7 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_BRICKS,
             ModBlocks.FLUORESCENT_CHISELED_BRICKS,
             ModBlocks.FLUORITE_BLOCK,
+            ModBlocks.FLUONETHERITE_BLOCK,
             ModBlocks.FLUORESCENT_STAIRS,
             ModBlocks.FLUORESCENT_BRICK_SLAB,
             ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE,
@@ -84,7 +85,11 @@ public class ModTabs {
             ModItems.FLUORITE_HELMET,
             ModItems.FLUORITE_CHESTPLATE,
             ModItems.FLUORITE_LEGGINGS,
-            ModItems.FLUORITE_BOOTS
+            ModItems.FLUORITE_BOOTS,
+            ModItems.FLUONETHERITE_HELMET,
+            ModItems.FLUONETHERITE_CHESTPLATE,
+            ModItems.FLUONETHERITE_LEGGINGS,
+            ModItems.FLUONETHERITE_BOOTS
     );
 
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(
@@ -97,7 +102,8 @@ public class ModTabs {
     private static final List<ItemLike> INGREDIENTS_BLOCKS_LIST = List.of(
             ModItems.FLUORITE_DUST,
             ModItems.FLUORITE_GEM,
-            ModItems.FLUORESCENT_COAL
+            ModItems.FLUORESCENT_COAL,
+            ModItems.FLUONETHERITE_INGOT
     );
 
     private static final List<ItemLike> SPAWN_EGGS_BLOCKS_LIST = List.of(

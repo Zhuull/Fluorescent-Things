@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.*;
@@ -52,6 +53,7 @@ public class ModRecipeProvider extends RecipeProvider {
         buildDoorRecipes();
         buildTrapDoorRecipes();
         buildOreSmeltingRecipes();
+        buildSmithingRecipes();
         buildCookRecipes();
         buildStoneCuttingRecipes();
     }
@@ -63,6 +65,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("ggg")
                 .define('g', ModItems.FLUORITE_GEM.get())
                 .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.FLUONETHERITE_BLOCK.get())
+                .pattern("III")
+                .pattern("III")
+                .pattern("III")
+                .define('I', ModItems.FLUONETHERITE_INGOT.get())
+                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output);
 
         //fluorite_chisel
         shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_CHISEL.get())
@@ -196,6 +205,19 @@ public class ModRecipeProvider extends RecipeProvider {
         shapeless(RecipeCategory.MISC, ModItems.FLUORITE_GEM.get(), 9)
                 .requires(ModBlocks.FLUORITE_BLOCK)
                 .unlockedBy("has_fluorite_block", has(ModBlocks.FLUORITE_BLOCK)).save(output);
+
+        //fluonetherite_gem_from_block
+        shapeless(RecipeCategory.MISC, ModItems.FLUONETHERITE_INGOT.get(), 9)
+                .requires(ModBlocks.FLUONETHERITE_BLOCK)
+                .unlockedBy("has_fluonetherite_block", has(ModBlocks.FLUONETHERITE_BLOCK)).save(output);
+
+        //fluonetherite_gem_from_block
+        shapeless(RecipeCategory.MISC, ModItems.FLUONETHERITE_INGOT.get())
+                .requires(Items.NETHERITE_INGOT, 1)
+                .requires(ModItems.FLUORITE_GEM, 4)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM))
+                .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+                .save(output, "fluorescentthings:fluonetherite_ingot_crafting");
 
         //fluorescent_coal
         shapeless(RecipeCategory.MISC, ModItems.FLUORESCENT_COAL.get())
@@ -334,6 +356,13 @@ public class ModRecipeProvider extends RecipeProvider {
         trapdoorBuilder(ModBlocks.FLUORESCENT_TRAPDOOR.get(), Ingredient.of(ModItems.FLUORITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModItems.FLUORITE_GEM)).save(output);
     }
 
+    private void buildSmithingRecipes() {
+        smithing(Items.NETHERITE_HELMET, ModItems.FLUONETHERITE_INGOT.get(), RecipeCategory.COMBAT, ModItems.FLUONETHERITE_HELMET.get());
+        smithing(Items.NETHERITE_CHESTPLATE, ModItems.FLUONETHERITE_INGOT.get(), RecipeCategory.COMBAT, ModItems.FLUONETHERITE_CHESTPLATE.get());
+        smithing(Items.NETHERITE_LEGGINGS, ModItems.FLUONETHERITE_INGOT.get(), RecipeCategory.COMBAT, ModItems.FLUONETHERITE_LEGGINGS.get());
+        smithing(Items.NETHERITE_BOOTS, ModItems.FLUONETHERITE_INGOT.get(), RecipeCategory.COMBAT, ModItems.FLUONETHERITE_BOOTS.get());
+    }
+
     private void buildCookRecipes() {
         //fluorescent_steak
         List<ItemLike> STEAK = List.of(ModItems.FLUORESCENT_STEAK);
@@ -402,5 +431,11 @@ public class ModRecipeProvider extends RecipeProvider {
             SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), pCategory, pResult, pExperience, pCookingTime, pCookingSerializer, factory).group(pGroup).unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(recipeOutput, FluorescentThings.MOD_ID + ":" + getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike));
         }
+    }
+
+    protected void smithing(@NotNull Item ingredientItem, @NotNull Item upgradeItem, @NotNull RecipeCategory category, @NotNull Item resultItem) {
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ingredientItem), Ingredient.of(upgradeItem), category, resultItem)
+                .unlocks("has_netherite_ingot", this.has(ItemTags.NETHERITE_TOOL_MATERIALS))
+                .save(this.output, getItemName(resultItem) + "_smithing");
     }
 }

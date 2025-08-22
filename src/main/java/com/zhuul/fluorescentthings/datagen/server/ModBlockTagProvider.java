@@ -41,7 +41,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_TRAPDOOR.get(),
                 ModBlocks.FLUORITE_ORE.get(),
                 ModBlocks.DEEPSLATE_FLUORITE_ORE.get(),
-                ModBlocks.FLUORITE_BLOCK.get()
+                ModBlocks.FLUORITE_BLOCK.get(),
+                ModBlocks.FLUONETHERITE_BLOCK.get()
         );
         tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ModBlocks.FLUORESCENT_WOOD.get(),
@@ -80,6 +81,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_DOOR.get(),
                 ModBlocks.FLUORESCENT_TRAPDOOR.get()
         );
+        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
+                ModBlocks.FLUONETHERITE_BLOCK.get()
+        );
         tag(BlockTags.FENCE_GATES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());
         tag(BlockTags.FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.WOODEN_FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
@@ -95,7 +99,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
                 ModBlocks.FLUORESCENT_BRICKS.get()
         );
-        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL).addTag(BlockTags.NEEDS_IRON_TOOL);
+        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL)
+                .addTag(BlockTags.NEEDS_IRON_TOOL)
+                .add(
+                        ModBlocks.FLUONETHERITE_BLOCK.get()
+                );
         tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL)
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
                 .remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL);

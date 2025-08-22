@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "fluorescentthings:fluonetherite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fluorescentthings:fluonetherite"
+      }
+    ]
+  }
+}

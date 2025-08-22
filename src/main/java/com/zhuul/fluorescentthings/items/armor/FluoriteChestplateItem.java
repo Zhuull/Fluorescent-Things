@@ -9,7 +9,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 public class FluoriteChestplateItem extends ArmorItem {
     public FluoriteChestplateItem(Properties properties) {
         super(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.CHESTPLATE, properties
-                .durability(ArmorType.CHESTPLATE.getDurability(30))
                 .repairable(ModItems.FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );

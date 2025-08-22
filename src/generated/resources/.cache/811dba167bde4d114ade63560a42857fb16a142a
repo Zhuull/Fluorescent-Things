@@ -1,12 +1,13 @@
-// 1.21.4	2025-08-21T12:51:53.9072271	Tags for minecraft:block mod id fluorescentthings
+// 1.21.4	2025-08-22T17:48:40.3568589	Tags for minecraft:block mod id fluorescentthings
 91b8d7058c0dfe8f619d349fa37cf4f3154ba21d data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool.json
-32b13946c4cd1f944b029659ccce5fcb2adad4ff data/fluorescentthings/tags/block/needs_fluorescent_tool.json
+b5863aaeb48850dc078bf0de4bf541d0ba71e502 data/fluorescentthings/tags/block/needs_fluorescent_tool.json
 afba31de918e4630f18831d81280ed400ded178a data/fluorescentthings/tags/block/transformable_blocks.json
 340c3afcc4e88f56a438a5907a5518727995441d data/minecraft/tags/block/fences.json
 6749e37bd192d191dbc03b51a21176f6abeda0ad data/minecraft/tags/block/fence_gates.json
 b1e18f50505a8877462338793604f1cce5a0498c data/minecraft/tags/block/logs.json
 985bbdcb34937c630aa568992fcc824b67cd3372 data/minecraft/tags/block/mineable/axe.json
-3c12a6698f7ddfa2f66df497d2bc324dc4e93f0c data/minecraft/tags/block/mineable/pickaxe.json
+73794fc57909efaa57664473a8f19bf55d4e656f data/minecraft/tags/block/mineable/pickaxe.json
+2029587aff79ae5906985636ceae60f2d6b13706 data/minecraft/tags/block/needs_diamond_tool.json
 a6a26271bd723e2ddb5ca0ded5556db47eb2b31d data/minecraft/tags/block/needs_iron_tool.json
 66d50d6d1e70eed23cbeb2f44b0318d646026be4 data/minecraft/tags/block/needs_stone_tool.json
 22f55b552fcfea192bffcff874fdfab87e1545bc data/minecraft/tags/block/planks.json
