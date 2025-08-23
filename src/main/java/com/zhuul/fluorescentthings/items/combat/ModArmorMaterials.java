@@ -28,7 +28,7 @@ public class ModArmorMaterials {
                 attribute.put(ArmorType.HELMET, 3);
                 attribute.put(ArmorType.BODY, 11);
             }), 28, SoundEvents.ARMOR_EQUIP_DIAMOND,
-            2f, 0.1f, ModTags.Items.FLUORESCENT_REPAIRABLE, FLUORITE);
+            2f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE, FLUORITE);
 
     // ---------- FLUONETHERITE ----------
 
@@ -45,5 +45,5 @@ public class ModArmorMaterials {
                 attribute.put(ArmorType.HELMET, 3);
                 attribute.put(ArmorType.BODY, 11);
             }), 28, SoundEvents.ARMOR_EQUIP_NETHERITE,
-            3f, 0.1f, ModTags.Items.FLUORESCENT_REPAIRABLE, FLUONETHERITE);
+            3f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE, FLUONETHERITE);
 }

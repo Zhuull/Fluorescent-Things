@@ -22,7 +22,7 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> TRANSFORMABLE_ITEMS = createTag("transformable_items");
-        public static final TagKey<Item> FLUORESCENT_REPAIRABLE = createTag("fluorescent_repairable");
+        public static final TagKey<Item> FLUORITE_REPAIRABLE = createTag("fluorite_repairable");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));

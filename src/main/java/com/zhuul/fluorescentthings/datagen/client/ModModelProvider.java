@@ -1,9 +1,14 @@
 package com.zhuul.fluorescentthings.datagen.client;
 
+import java.util.stream.Stream;
+
+import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
+import org.jetbrains.annotations.NotNull;
+
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
+
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -12,9 +17,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.stream.Stream;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -34,10 +36,11 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_STEAK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_BREAD.get(), ModelTemplates.FLAT_ITEM);
 
-        //ores
+        //ingredients
         itemModels.generateFlatItem(ModItems.FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORITE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
 
         //tools
         itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -61,10 +64,15 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_BOOTS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_HELMET.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_LEGGINGS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+//        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_HELMET.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+//        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+//        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_LEGGINGS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+//        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
     }
 
     /* BLOCKS */
@@ -106,7 +114,6 @@ public class ModModelProvider extends ModelProvider {
                 .button(ModBlocks.FLUORESCENT_WOOD_BUTTON.get())
                 .pressurePlate(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
     }
-
 
 
     @Override

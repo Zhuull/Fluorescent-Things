@@ -107,6 +107,10 @@
   "item.fluorescentthings.fluonetherite_leggings": "Fluonetherite Leggings",
   "item.fluorescentthings.fluonetherite_boots": "Fluonetherite Boots",
 
+  "item.fluorescentthings.fluorite_smithing_template": "Fluorite Trim Template",
+  "trim_pattern.fluorescentthings.fluorite": "Fluorite Armor Trim",
+  "trim_material.fluorescentthings.fluorite": "Fluorite Material",
+
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",
   "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "This block is my §1favorite§r",

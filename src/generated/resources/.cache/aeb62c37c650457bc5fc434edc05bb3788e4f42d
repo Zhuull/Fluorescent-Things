@@ -1,4 +1,5 @@
-// 1.21.4	2025-08-22T17:48:40.3568589	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2025-08-23T18:07:00.9183247	Tags for minecraft:item mod id fluorescentthings
+b76498e4c66e3750408b95832a8f1be74502dd07 data/fluorescentthings/tags/item/fluorite_repairable.json
 47f97ef1395097ff4a0b18b56a000d1e9455d0c7 data/fluorescentthings/tags/item/transformable_items.json
 c5bd2e109aa386cc1c39dd8387edcce0a8962bf3 data/minecraft/tags/item/axes.json
 d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
@@ -18,7 +19,8 @@ b029fce21eb0075a21902ed8f228cfdb67f9f548 data/minecraft/tags/item/pickaxes.json
 49f89b6b8ee12bc31822a32b8b12899d711249b9 data/minecraft/tags/item/stone_buttons.json
 388949eb628375314c4ef585eda45b437e2208bc data/minecraft/tags/item/swords.json
 246b02cca67146a6546f105581966a5135009287 data/minecraft/tags/item/trapdoors.json
-8b40732445b3da1f6527ed161430b303977d0089 data/minecraft/tags/item/trimmable_armor.json
+4df73a82305b9eb61d960534e2d78f7ac75cabf0 data/minecraft/tags/item/trimmable_armor.json
+b76498e4c66e3750408b95832a8f1be74502dd07 data/minecraft/tags/item/trim_materials.json
 898de35e71a1961f0b56fe306c58101faaa6bb49 data/minecraft/tags/item/wooden_buttons.json
 d23655effe4a455ab9826eea0cc3eb3425c95823 data/minecraft/tags/item/wooden_pressure_plates.json
 05312d9ae6b55fa87b7f944dae6fde9b6a5dbe86 data/minecraft/tags/item/wooden_slabs.json

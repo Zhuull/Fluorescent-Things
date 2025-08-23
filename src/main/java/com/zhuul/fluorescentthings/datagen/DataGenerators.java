@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.datagen;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.datagen.client.ModDatapackProvider;
 import com.zhuul.fluorescentthings.datagen.client.ModModelProvider;
 import com.zhuul.fluorescentthings.datagen.server.*;
 import net.minecraft.core.HolderLookup;
@@ -27,7 +28,6 @@ public class DataGenerators {
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         // --- SERVER providers (loot tables / recipes / tags...)
-
         generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)),
                 lookupProvider
@@ -43,8 +43,35 @@ public class DataGenerators {
         generator.addProvider(true, blockTagsProvider);
         generator.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter()));
 
+        // --- CLIENT providers (models / blockstates / item models...)
+        generator.addProvider(true, new ModModelProvider(packOutput));
+        generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
+    }
+
+    @SubscribeEvent
+    public static void gatherServerData(GatherDataEvent.Server event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput packOutput = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+
+        // --- SERVER providers (loot tables / recipes / tags...)
+        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
+                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)),
+                lookupProvider
+        ));
+
+        // Recipes
+        generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
+        // Maps (fuel)
+        generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
+
+        // Tags
+        BlockTagsProvider blockTagsProvider = new ModBlockTagProvider(packOutput, lookupProvider);
+        generator.addProvider(true, blockTagsProvider);
+        generator.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter()));
 
         // --- CLIENT providers (models / blockstates / item models...)
         generator.addProvider(true, new ModModelProvider(packOutput));
+        generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
     }
 }

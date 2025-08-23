@@ -104,7 +104,8 @@ public class ModTabs {
             ModItems.FLUORITE_DUST,
             ModItems.FLUORITE_GEM,
             ModItems.FLUORESCENT_COAL,
-            ModItems.FLUONETHERITE_INGOT
+            ModItems.FLUONETHERITE_INGOT,
+            ModItems.FLUORITE_SMITHING_TEMPLATE
     );
 
     private static final List<ItemLike> SPAWN_EGGS_BLOCKS_LIST = List.of(

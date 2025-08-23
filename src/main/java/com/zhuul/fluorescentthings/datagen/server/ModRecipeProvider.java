@@ -4,8 +4,11 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -56,6 +59,7 @@ public class ModRecipeProvider extends RecipeProvider {
         buildSmithingRecipes();
         buildCookRecipes();
         buildStoneCuttingRecipes();
+        buildTrimRecipes();
     }
 
     private void buildShapedRecipes() {
@@ -405,6 +409,10 @@ public class ModRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(), ModBlocks.FLUORESCENT_COBBLESTONE.get());
+    }
+
+    protected void buildTrimRecipes() {
+        trimSmithing(ModItems.FLUORITE_SMITHING_TEMPLATE.get(), ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "fluorite")));
     }
 
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/

@@ -25,6 +25,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORITE_DUST.get(),
                 ModItems.FLUORITE_GEM.get()
         );
+        tag(ModTags.Items.FLUORITE_REPAIRABLE).add(
+                ModItems.FLUORITE_GEM.get()
+        );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_WOOD.asItem()
         );
@@ -115,11 +118,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORITE_HELMET.get(),
                 ModItems.FLUORITE_CHESTPLATE.get(),
                 ModItems.FLUORITE_LEGGINGS.get(),
-                ModItems.FLUORITE_BOOTS.get(),
-                ModItems.FLUONETHERITE_HELMET.get(),
-                ModItems.FLUONETHERITE_CHESTPLATE.get(),
-                ModItems.FLUONETHERITE_LEGGINGS.get(),
-                ModItems.FLUONETHERITE_BOOTS.get()
+                ModItems.FLUORITE_BOOTS.get()
+        );
+        tag(ItemTags.TRIM_MATERIALS).add(
+                ModItems.FLUORITE_GEM.get()
         );
     }
 }
