@@ -22,12 +22,12 @@ public class ModArmorItem extends ArmorItem {
     public static final Map<ArmorMaterial, List<MobEffectInstance>> MATERIAL_TO_EFFECT =
             (new ImmutableMap.Builder<ArmorMaterial, List<MobEffectInstance>>())
                     .put(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false)
+                            new MobEffectInstance(MobEffects.GLOWING, 400, 0, false, false)
                     ))
                     .put(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false),
-                            new MobEffectInstance(MobEffects.LUCK, 200, 0, false, false),
-                            new MobEffectInstance(MobEffects.NIGHT_VISION, 200, 0, false, false)
+                            new MobEffectInstance(MobEffects.GLOWING, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
                     ))
                     .build();
 
@@ -54,7 +54,13 @@ public class ModArmorItem extends ArmorItem {
     }
 
     private void addEffectToPlayer(Player p, List<MobEffectInstance> mapEffect) {
-        boolean hasPlayerEffect = mapEffect.stream().allMatch(e -> p.hasEffect(e.getEffect()));
+        boolean hasPlayerEffect = mapEffect.stream().allMatch(e -> {
+            // refresh effect before they disapears (<11s) to avoid night vision bliking effect
+            if (p.hasEffect(e.getEffect())) {
+                return !p.getEffect(e.getEffect()).endsWithin(220);
+            }
+            return false;
+        });
 
         // Ignore if player already have effects
         if (!hasPlayerEffect) {
