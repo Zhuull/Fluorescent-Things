@@ -220,7 +220,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, "fluorescentthings:fluonetherite_ingot_crafting");
 
         //fluorescent_coal
-        shapeless(RecipeCategory.MISC, ModItems.FLUORESCENT_COAL.get())
+        shapeless(RecipeCategory.MISC, ModItems.FLUORESCENT_COAL.get(), 4)
                 .requires(ModItems.FLUORITE_DUST, 1)
                 .requires(Items.COAL, 3)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);

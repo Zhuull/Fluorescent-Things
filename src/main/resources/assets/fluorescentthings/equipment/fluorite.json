@@ -1,5 +1,10 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "fluorescentthings:fluorite"
+      }
+    ],
     "humanoid": [
       {
         "texture": "fluorescentthings:fluorite"

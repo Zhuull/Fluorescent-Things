@@ -55,6 +55,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_NETHERITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
+        itemModels.generateFlatItem(ModItems.FLUORITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+
         itemModels.generateTrimmableItem(ModItems.FLUORITE_HELMET.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
         itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);

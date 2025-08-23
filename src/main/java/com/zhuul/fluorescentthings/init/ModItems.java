@@ -52,6 +52,8 @@ public class ModItems {
     public static final DeferredItem<ArmorItem> FLUONETHERITE_LEGGINGS = register("fluonetherite_leggings", FluonetheriteLeggingsItem::new);
     public static final DeferredItem<ArmorItem> FLUONETHERITE_BOOTS = register("fluonetherite_boots", FluonetheriteBootsItem::new);
 
+    public static final DeferredItem<Item> FLUORITE_HORSE_ARMOR = register("fluorite_horse_armor", FluoriteHorsArmorItem::new);
+
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());
     }
