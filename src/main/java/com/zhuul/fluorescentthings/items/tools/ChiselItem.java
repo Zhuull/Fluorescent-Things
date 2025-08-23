@@ -3,6 +3,16 @@ package com.zhuul.fluorescentthings.items.tools;
 import java.util.List;
 import java.util.Map;
 
+import com.zhuul.fluorescentthings.Config;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.AirBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.utils.ModTags;
@@ -43,6 +53,32 @@ public class ChiselItem extends Item {
     }
 
     @Override
+    public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+        if (!level.isClientSide()) { //ONLY ON SERVER!
+
+            BlockHitResult traceResult = player.level().clip(
+                    new ClipContext(
+                            player.getEyePosition(1f),
+                            (player.getEyePosition(1f).add(player.getViewVector(1f).scale(6f))),
+                            ClipContext.Block.COLLIDER,
+                            ClipContext.Fluid.NONE,
+                            player
+                    )
+            );
+
+            // No bloc found ( == clicked in the air)
+            if (traceResult.getType() == HitResult.Type.MISS) { // clear Component by pressing sneak+right click in air
+                if(level.getBlockState(traceResult.getBlockPos()).is(Blocks.AIR) && player.isCrouching()){
+                    player.getItemInHand(hand).set(ModDataComponents.COORDINATES, null);
+                    player.getItemInHand(hand).set(ModDataComponents.BLOCK_INTERACT, null);
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.FAIL;
+    }
+
+    @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
@@ -57,6 +93,21 @@ public class ChiselItem extends Item {
                 context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
                 context.getItemInHand().set(ModDataComponents.BLOCK_INTERACT, chiselMap.get(clickedBlock).defaultBlockState());
 
+                //Particles of the block
+                ((ServerLevel) level).sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, clickedBlock.defaultBlockState()),
+                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
+                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 1);
+
+                // Dolphin Particles
+                ((ServerLevel) level).sendParticles(ParticleTypes.DOLPHIN,
+                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.5,
+                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 3);
+
+                // Custom Particles
+//                ((ServerLevel) level).sendParticles(ModParticles.FLUORITE_PARTICLES.get(),
+//                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
+//                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 3);
+
                 //hurt and break used item
                 context.getItemInHand().hurtAndBreak(
                         1,
@@ -66,6 +117,7 @@ public class ChiselItem extends Item {
                 );
             }
         }
+
         return InteractionResult.SUCCESS;
     }
 
@@ -77,6 +129,7 @@ public class ChiselItem extends Item {
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
         if (Screen.hasShiftDown()) {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.shift_down"));
+            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.help"));
         } else {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.shift_up"));
         }
@@ -84,9 +137,9 @@ public class ChiselItem extends Item {
         if (stack.get(ModDataComponents.BLOCK_INTERACT) != null && stack.get(ModDataComponents.COORDINATES) != null) {
             tooltipComponents.add(Component.translatable(
                             "tooltip.fluorescentthings.chisel.lastchange",
-                            Component.literal(stack.get(ModDataComponents.BLOCK_INTERACT).toString())
+                            stack.get(ModDataComponents.BLOCK_INTERACT).getBlock().getName()
                                     .withStyle(style -> style.withColor(0x55FFFF).withItalic(true)),
-                            Component.literal(stack.get(ModDataComponents.COORDINATES).toString())
+                            Component.literal(stack.get(ModDataComponents.COORDINATES).toShortString())
                                     .withStyle(style -> style.withColor(0x55FFFF).withItalic(true))
                     )
             );

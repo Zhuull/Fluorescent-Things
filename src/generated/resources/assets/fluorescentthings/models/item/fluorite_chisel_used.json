@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fluorescentthings:item/fluorite_chisel_used"
+  }
+}

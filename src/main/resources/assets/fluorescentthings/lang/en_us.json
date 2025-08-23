@@ -114,7 +114,8 @@
   "advancements.fluorescent_world.title": "A Fluorescent World",
   "advancements.fluorescent_world.descr": "Place a fluorescent lamp in the world",
   "tooltip.fluorescentthings.fluorescent_lamp.tooltip": "This block is my §1favorite§r",
-  "tooltip.fluorescentthings.chisel.shift_down": "This item can chisel fluorescent blocks. Right click a bloc to see the magic append",
-  "tooltip.fluorescentthings.chisel.shift_up": "Press §eShift§r for more Information",
+  "tooltip.fluorescentthings.chisel.shift_down": "§7This item can chisel fluorescent blocks. Right click a bloc to see the magic append§r",
+  "tooltip.fluorescentthings.chisel.help": "§eSneak + Right click§r §7in the air to clear data§r",
+  "tooltip.fluorescentthings.chisel.shift_up": "§7Press§r §eShift§r§7 for more Information§r",
   "tooltip.fluorescentthings.chisel.lastchange": "§7Last block changed§r %s §7at§r %s §r"
 }

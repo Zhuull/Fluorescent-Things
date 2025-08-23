@@ -2,17 +2,23 @@ package com.zhuul.fluorescentthings.datagen.client;
 
 import java.util.stream.Stream;
 
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
+import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.ConditionalItemModel;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -43,9 +49,16 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORITE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
 
         //tools
-        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+//        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        ItemModel.Unbaked unbakedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked unbakedUsedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.FLUORITE_CHISEL.get(), "_used", ModelTemplates.FLAT_ITEM));
+        itemModels.itemModelOutput.register(ModItems.FLUORITE_CHISEL.get(),
+                new ClientItem(
+                        new ConditionalItemModel.Unbaked(new HasComponent(ModDataComponents.COORDINATES.get(), false), unbakedUsedChisel, unbakedChisel),
+                        new ClientItem.Properties(false)
+                )
+        );
 
-        //misc
         itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COAL.get(), ModelTemplates.FLAT_ITEM);
 
