@@ -73,10 +73,13 @@ public class ModModelProvider extends ModelProvider {
 
         itemModels.generateFlatItem(ModItems.FLUORITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
 
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_HELMET.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_BOOTS.get(), ModArmorMaterials.FLUORITE, "fluorite", false);
+        itemModels.createFlatItemModel(ModItems.FLUORITE_BOW.get(), ModelTemplates.BOW);
+        itemModels.generateBow(ModItems.FLUORITE_BOW.get());
+
+        itemModels.generateTrimmableItem(ModItems.FLUORITE_HELMET.get(), ModArmorMaterials.FLUORITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.FLUORITE_BOOTS.get(), ModArmorMaterials.FLUORITE, "boots", false);
 
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);

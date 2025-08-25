@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "/": "minecraft:stick",
+    "g": "fluorescentthings:fluorite_gem",
+    "s": "minecraft:string"
+  },
+  "pattern": [
+    " /s",
+    "g s",
+    " /s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorite_bow"
+  }
+}

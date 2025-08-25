@@ -88,6 +88,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.HOES).add(
                 ModItems.FLUORITE_HOE.get()
         );
+        tag(ItemTags.BOW_ENCHANTABLE).add(
+                ModItems.FLUORITE_BOW.get()
+        );
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
                 ModItems.FLUORITE_HELMET.get(),
                 ModItems.FLUORITE_CHESTPLATE.get(),

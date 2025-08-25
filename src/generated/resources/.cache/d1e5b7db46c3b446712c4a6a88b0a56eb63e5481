@@ -1,4 +1,4 @@
-// 1.21.4	2025-08-23T18:07:00.9098132	My Recipes
+// 1.21.4	2025-08-23T23:16:25.6650183	My Recipes
 623d2d8aa73706f9df763c6b05877fc135d3cd13 data/fluorescentthings/advancement/recipes/brewing/fluorescent_water.json
 1f670d7b2213c2038f558b022b82429191fd6af1 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks.json
 06d982f6dbcedfef6a2c1f968d0c92c652c500c6 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_brick_slab.json
@@ -26,6 +26,7 @@ fd40dbba60bf0cc9286380fd75453bc95368d4df data/fluorescentthings/advancement/reci
 2d994de04ecd7f23728757efd3bffdcbb6d53df5 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_wood_stairs.json
 ac772923d2543644f29abc7c4fc1a0cf8fd28ae5 data/fluorescentthings/advancement/recipes/combat/fluorite_axe.json
 595de5a07af30c4996a631c2cb9c2d4cca54c72e data/fluorescentthings/advancement/recipes/combat/fluorite_boots.json
+f0996e630df0990e151fc52bc89d39c26ddf2b93 data/fluorescentthings/advancement/recipes/combat/fluorite_bow.json
 7a475d3d039690c5da5427de07f82e4d23f4f6db data/fluorescentthings/advancement/recipes/combat/fluorite_chestplate.json
 5f2d639e1dca41e0cd53851513d279f56d1a0807 data/fluorescentthings/advancement/recipes/combat/fluorite_helmet.json
 3714da5f04376d87f72f8039d567c0abc0f5623b data/fluorescentthings/advancement/recipes/combat/fluorite_leggings.json
@@ -111,6 +112,7 @@ f5a5b047182d049c2dcf31462a5866c613c7a0d1 data/fluorescentthings/recipe/fluoresce
 c9510fa97ed70da92c3e2c8252aa9b827e13cfc3 data/fluorescentthings/recipe/fluorite_axe.json
 f75f24e286317a1560e975fbd1a4b5dabbc1c3df data/fluorescentthings/recipe/fluorite_block.json
 fb03c03c922126b95c50e105dd5f48273226a4db data/fluorescentthings/recipe/fluorite_boots.json
+f0b685a3c95671f4a4574636aee4c7a76e9f2003 data/fluorescentthings/recipe/fluorite_bow.json
 0eb51fab9d74b943ce790bccfa441b5f3bb3f6ab data/fluorescentthings/recipe/fluorite_chestplate.json
 aca54013b235e81a7e3f965fdcb105709bbaed68 data/fluorescentthings/recipe/fluorite_chisel.json
 cab7ada9710c7e6878848a208b665d01f0c93581 data/fluorescentthings/recipe/fluorite_gem.json

@@ -1,4 +1,4 @@
-// 1.21.4	2025-08-23T18:07:00.9183247	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2025-08-23T23:16:25.6703325	Tags for minecraft:item mod id fluorescentthings
 b76498e4c66e3750408b95832a8f1be74502dd07 data/fluorescentthings/tags/item/fluorite_repairable.json
 47f97ef1395097ff4a0b18b56a000d1e9455d0c7 data/fluorescentthings/tags/item/transformable_items.json
 c5bd2e109aa386cc1c39dd8387edcce0a8962bf3 data/minecraft/tags/item/axes.json
@@ -6,6 +6,7 @@ d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
 30c822fd25e24e24df91abf2ffae150324346f9f data/minecraft/tags/item/chest_armor.json
 43d3a5db7e89b2698a11aa93c31677a2d0db20f5 data/minecraft/tags/item/doors.json
 8b40732445b3da1f6527ed161430b303977d0089 data/minecraft/tags/item/enchantable/armor.json
+260a2556016437b5fedd8a38274bcbe06121e5c0 data/minecraft/tags/item/enchantable/bow.json
 ee1c7d9e01a4da1c7f7346cd594879104d3e9731 data/minecraft/tags/item/foot_armor.json
 42875a57ff01f0a6d6ef39ff6874726ca871f8e7 data/minecraft/tags/item/head_armor.json
 9506d750f23af514b198fc92f567b0dc1a96650c data/minecraft/tags/item/hoes.json

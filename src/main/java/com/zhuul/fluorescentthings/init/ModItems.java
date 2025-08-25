@@ -41,6 +41,8 @@ public class ModItems {
     public static final DeferredItem<HammerItem> FLUORITE_HAMER = register("fluorite_hammer", FluoriteHammerItem::new);
     public static final DeferredItem<HammerItem> FLUORITE_NETHERITE_HAMER = register("fluorite_netherite_hammer", FluoriteNetheriteHammerItem::new);
 
+    public static final DeferredItem<BowItem> FLUORITE_BOW = register("fluorite_bow", FluoriteBowItem::new);
+
     // note : only helmet have "ModArmorItem" type because it is not necessary to check if the player has the full suit if he doesn't have at least a helmet on
     public static final DeferredItem<ModArmorItem> FLUORITE_HELMET = register("fluorite_helmet", FluoriteHelmetItem::new);
     public static final DeferredItem<ArmorItem> FLUORITE_CHESTPLATE = register("fluorite_chestplate", FluoriteChestplateItem::new);

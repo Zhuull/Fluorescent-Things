@@ -104,6 +104,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
 
+        //fluorite_bow
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOW.get())
+                .pattern(" /s")
+                .pattern("g s")
+                .pattern(" /s")
+                .define('g', ModItems.FLUORITE_GEM.get())
+                .define('/', Items.STICK)
+                .define('s', Items.STRING)
+                .unlockedBy("has_fluorite_gem", has(ModItems.FLUORITE_GEM)).save(output);
+
         //fluorite_axe
         shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_PICKAXE.get())
                 .pattern("ggg")

@@ -90,7 +90,8 @@ public class ModTabs {
             ModItems.FLUONETHERITE_CHESTPLATE,
             ModItems.FLUONETHERITE_LEGGINGS,
             ModItems.FLUONETHERITE_BOOTS,
-            ModItems.FLUORITE_HORSE_ARMOR
+            ModItems.FLUORITE_HORSE_ARMOR,
+            ModItems.FLUORITE_BOW
     );
 
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(
