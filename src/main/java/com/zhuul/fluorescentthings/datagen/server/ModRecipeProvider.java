@@ -10,10 +10,8 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
@@ -106,9 +104,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
         //fluorite_bow
         shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOW.get())
-                .pattern(" /s")
-                .pattern("g s")
-                .pattern(" /s")
+                .pattern(" gs")
+                .pattern("/ s")
+                .pattern(" gs")
                 .define('g', ModItems.FLUORITE_GEM.get())
                 .define('/', Items.STICK)
                 .define('s', Items.STRING)

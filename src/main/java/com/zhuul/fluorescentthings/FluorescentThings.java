@@ -1,20 +1,16 @@
 package com.zhuul.fluorescentthings;
 
+import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.gui.ModTabs;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.slf4j.Logger;
 
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -22,12 +18,14 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public class FluorescentThings {
 
     public static final String MOD_ID = "fluorescentthings"; // Define mod id in a common place for everything to reference
-    public static final int DEFAULT_LIGHT_LEVEL = 10;
     private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public FluorescentThings(IEventBus modEventBus, ModContainer modContainer) {
+        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -37,7 +35,6 @@ public class FluorescentThings {
         ModItems.ITEMS.register(modEventBus);
         ModDataComponents.register(modEventBus);
 
-
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
 //        NeoForge.EVENT_BUS.register(this);
@@ -45,20 +42,15 @@ public class FluorescentThings {
         //If you want to specifically register an event handler class, you can do so like this:
         //NeoForge.EVENT_BUS.register(new EventHandler());
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        // Some common setup code
-        LOGGER.info("HELLO FROM COMMON SETUP");
+        LOGGER.info(">> Fluorescent Things SETUP <<");
 
-        if (Config.logDirtBlock)
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
+        if (Config.FLUORITE_BOW_APPLIES_GLOWING_EFFECT.get())
+            LOGGER.info("Fluorite Bow applies glowing effect");
 
-        LOGGER.info(Config.magicNumberIntroduction + Config.magicNumber);
-
-//        Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
+        LOGGER.info("Default light level for fluorescent blocks set to "+ Config.DEFAULT_LIGHT_LEVEL.get());
     }
 
 }

@@ -12,7 +12,7 @@ public class FluorescentWallTorchBlock extends CustomWallTorchBlock {
                 properties
                         .noCollission()
                         .instabreak()
-                        .lightLevel(state -> 15)
+                        .lightLevel(state -> 14)
                         .sound(SoundType.WOOD)
                         .pushReaction(PushReaction.DESTROY)
         );

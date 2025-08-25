@@ -1,13 +1,13 @@
 package com.zhuul.fluorescentthings.items.combat;
 
+import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.tools.ModToolTiers;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+import org.jetbrains.annotations.NotNull;
 
-import javax.management.Attribute;
+import java.util.List;
 
 public class FluoriteBowItem extends BowItem {
 
@@ -18,5 +18,15 @@ public class FluoriteBowItem extends BowItem {
                 .repairable(ModItems.FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+        //Only if the config is enabled
+        if (Config.FLUORITE_BOW_APPLIES_GLOWING_EFFECT.get()) {
+            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.fluorite_bow.description")
+                    .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(true)));
+        }
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

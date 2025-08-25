@@ -1,38 +1,35 @@
 package com.zhuul.fluorescentthings.items.tools;
 
-import java.util.List;
-import java.util.Map;
-
-import com.zhuul.fluorescentthings.Config;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.block.AirBlock;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import org.jetbrains.annotations.NotNull;
-
-import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
-
+import com.zhuul.fluorescentthings.utils.ModTags;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+import java.util.Map;
 
 public class ChiselItem extends Item {
 
@@ -138,9 +135,9 @@ public class ChiselItem extends Item {
             tooltipComponents.add(Component.translatable(
                             "tooltip.fluorescentthings.chisel.lastchange",
                             stack.get(ModDataComponents.BLOCK_INTERACT).getBlock().getName()
-                                    .withStyle(style -> style.withColor(0x55FFFF).withItalic(true)),
+                                    .withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true)),
                             Component.literal(stack.get(ModDataComponents.COORDINATES).toShortString())
-                                    .withStyle(style -> style.withColor(0x55FFFF).withItalic(true))
+                                    .withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true))
                     )
             );
         }

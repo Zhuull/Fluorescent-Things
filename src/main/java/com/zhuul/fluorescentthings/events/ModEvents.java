@@ -1,13 +1,25 @@
 package com.zhuul.fluorescentthings.events;
 
+import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.items.combat.FluoriteBowItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.HashSet;
@@ -16,6 +28,8 @@ import java.util.Set;
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID) //, bus = EventBusSubscriber.Bus.GAME)
 public class ModEvents {
     private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
+    protected static final String PLAYER_BOW_TAG = "fired_fluorite_arrow";
+    protected static final String ARROW_TAG = "is_fluorite_arrow";
 
     // Done with the help of https://github.com/CoFH/CoFHCore/blob/1.19.x/src/main/java/cofh/core/event/AreaEffectEvents.java
     // Don't be a jerk License
@@ -45,6 +59,45 @@ public class ModEvents {
                 serverPlayer.gameMode.destroyBlock(pos);
                 HARVESTED_BLOCKS.remove(pos);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void fluoriteBowProjectileHit(ProjectileImpactEvent e) {
+        //check if projectile were thrown by a player
+        if (e.getProjectile().getOwner() instanceof Player) {
+            CompoundTag persistentData = e.getProjectile().getPersistentData();
+            if (persistentData.contains(ARROW_TAG) && persistentData.getBoolean(ARROW_TAG)) {
+                if (e.getRayTraceResult().getType() == HitResult.Type.ENTITY) {
+                    // If the target hit is a living entity : give effect glowing for 3 sec
+                    EntityHitResult entityHitResult = (EntityHitResult) e.getRayTraceResult();
+                    if (entityHitResult.getEntity() instanceof LivingEntity livingEntity) {
+                        //Only if the config is enabled
+                        if (Config.FLUORITE_BOW_APPLIES_GLOWING_EFFECT.get()) {
+                            livingEntity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onArrowSummoned(EntityJoinLevelEvent e) {
+        if (e.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Player player) {
+            // Player used fluorite bow to launch an arrow ?
+            if (player.getPersistentData().contains(PLAYER_BOW_TAG) && player.getPersistentData().getBoolean(PLAYER_BOW_TAG)) {
+                arrow.getPersistentData().putBoolean(ARROW_TAG, true);
+                player.getPersistentData().remove(PLAYER_BOW_TAG); // doesn't need the tag anymore from here
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBowShoot(ArrowLooseEvent e) {
+        // Add a component to "tag" if a player is using a fluorite bow
+        if (e.getBow().getItem() instanceof FluoriteBowItem && e.getEntity() instanceof Player && e.hasAmmo()) {
+            e.getEntity().getPersistentData().putBoolean(PLAYER_BOW_TAG, true);
         }
     }
 

@@ -7,9 +7,9 @@
     "s": "minecraft:string"
   },
   "pattern": [
-    " /s",
-    "g s",
-    " /s"
+    " gs",
+    "/ s",
+    " gs"
   ],
   "result": {
     "count": 1,
