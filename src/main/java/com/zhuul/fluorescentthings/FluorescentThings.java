@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings;
 
 import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
+import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.gui.ModTabs;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
@@ -36,6 +37,7 @@ public class FluorescentThings {
         ModItems.ITEMS.register(modEventBus);
         ModDataComponents.register(modEventBus);
         ModSounds.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.

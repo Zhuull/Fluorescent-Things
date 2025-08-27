@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.items.combat;
 
 import com.google.common.collect.ImmutableMap;
+import com.zhuul.fluorescentthings.effect.ModEffects;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -22,12 +23,12 @@ public class ModArmorItem extends ArmorItem {
     public static final Map<ArmorMaterial, List<MobEffectInstance>> MATERIAL_TO_EFFECT =
             (new ImmutableMap.Builder<ArmorMaterial, List<MobEffectInstance>>())
                     .put(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(MobEffects.GLOWING, 400, 0, false, false)
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false)
                     ))
                     .put(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(MobEffects.GLOWING, 400, 0, false, false),
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
                             new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false),
-                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
+//                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
                     ))
                     .build();
 

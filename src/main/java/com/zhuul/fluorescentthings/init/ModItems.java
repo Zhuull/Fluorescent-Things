@@ -11,6 +11,7 @@ import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
 import com.zhuul.fluorescentthings.items.tools.*;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -57,6 +58,9 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORITE_HORSE_ARMOR = register("fluorite_horse_armor", FluoriteHorsArmorItem::new);
 
     public static final DeferredItem<Item> FLUORITE_SMITHING_TEMPLATE = register("fluorite_smithing_template", SmithingTemplateItem::createArmorTrimTemplate);
+
+    // Example music disc
+//    public static final DeferredItem<Item> BAR_BRAWL_MUSIC_DISC = register("bar_brawl_music_disc", properties -> new Item(properties.jukeboxPlayable(ModSounds.BAR_BRAWL_KEY).stacksTo(1)));
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

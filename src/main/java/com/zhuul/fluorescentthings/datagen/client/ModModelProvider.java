@@ -89,6 +89,9 @@ public class ModModelProvider extends ModelProvider {
 //        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
 //        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_LEGGINGS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
 //        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
+
+//Example music disc
+//        itemModels.generateFlatItem(ModItems.BAR_BRAWL_MUSIC_DISC.get(), ModelTemplates.FLAT_ITEM);
     }
 
     /* BLOCKS */

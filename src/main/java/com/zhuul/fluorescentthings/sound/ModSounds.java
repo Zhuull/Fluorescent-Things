@@ -2,8 +2,11 @@ package com.zhuul.fluorescentthings.sound;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.JukeboxSong;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,6 +17,7 @@ public class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, FluorescentThings.MOD_ID);
 
     public static final Supplier<SoundEvent> CHISEL_USE = registerSoundEvent("chisel_use");
+
     public static final Supplier<SoundEvent> FLUORITE_BLOCK_BREAK = registerSoundEvent("fluorite_block_break");
     public static final Supplier<SoundEvent> FLUORITE_BLOCK_STEP = registerSoundEvent("fluorite_block_step");
     public static final Supplier<SoundEvent> FLUORITE_BLOCK_PLACE = registerSoundEvent("fluorite_block_place");
@@ -21,6 +25,14 @@ public class ModSounds {
     public static final Supplier<SoundEvent> FLUORITE_BLOCK_FALL = registerSoundEvent("fluorite_block_fall");
 
     public static final DeferredSoundType FLUORITE_BLOCK_SOUNDS = new DeferredSoundType(1f, 1f, FLUORITE_BLOCK_BREAK, FLUORITE_BLOCK_STEP, FLUORITE_BLOCK_PLACE, FLUORITE_BLOCK_HIT, FLUORITE_BLOCK_FALL);
+
+    //Example music disc
+    public static final Supplier<SoundEvent> BAR_BRAWL = registerSoundEvent("bar_brawl");
+    public static final ResourceKey<JukeboxSong> BAR_BRAWL_KEY = createSong("bar_brawl");
+
+    private static ResourceKey<JukeboxSong> createSong(String name) {
+        return ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
+    }
 
     private static Supplier<SoundEvent> registerSoundEvent(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name);

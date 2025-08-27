@@ -18,7 +18,7 @@ public class FluoriteBlockBlock extends Block {
                 .strength(5.0f, 6.0f) // default values for iron block
                 .mapColor(MapColor.COLOR_GREEN)
                 .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
-                .sound(ModSounds.FLUORITE_BLOCK_SOUNDS) // custom sounds
+//                .sound(ModSounds.FLUORITE_BLOCK_SOUNDS) // custom sounds
                 .requiresCorrectToolForDrops()
         );
     }

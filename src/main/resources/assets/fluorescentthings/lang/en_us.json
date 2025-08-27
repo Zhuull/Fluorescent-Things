@@ -126,5 +126,10 @@
   "sounds.fluorescentthings.fluorite_block_step" : "footsteps",
   "sounds.fluorescentthings.fluorite_block_place" : "Block Placed",
   "sounds.fluorescentthings.fluorite_block_hit" : "Block Hit",
-  "sounds.fluorescentthings.fluorite_block_fall" : "Fall damage"
+  "sounds.fluorescentthings.fluorite_block_fall" : "Fall damage",
+
+  "item.fluorescentthings.bar_brawl_music_disc": "Bar Brawl Music Disc",
+  "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bar Brawl (CC0)",
+
+  "effect.fluorescentthings.fluo": "Fluo"
 }
