@@ -2,10 +2,13 @@ package com.zhuul.fluorescentthings.events;
 
 import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.effect.FluoEffect;
+import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.items.combat.FluoriteBowItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -19,6 +22,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -98,6 +102,33 @@ public class ModEvents {
         // Add a component to "tag" if a player is using a fluorite bow
         if (e.getBow().getItem() instanceof FluoriteBowItem && e.getEntity() instanceof Player && e.hasAmmo()) {
             e.getEntity().getPersistentData().putBoolean(PLAYER_BOW_TAG, true);
+        }
+    }
+
+
+    /**
+     * Clean FluoEffect on effect removal
+     */
+    @SubscribeEvent
+    public static void onMobEffectRemoved(MobEffectEvent.Remove e) {
+        if (e.getEffect().value().equals(ModEffects.FLUO_EFFECT.value()) && e.getEntity() instanceof LivingEntity livingEntity) {
+            if (e.getEntity().level() instanceof ServerLevel serverLevel) {
+                livingEntity.setGlowingTag(false);
+                FluoEffect.cleanupLightBlock(serverLevel, livingEntity);
+            }
+        }
+    }
+    
+    /**
+     * Clean FluoEffect on Expire
+     */
+    @SubscribeEvent
+    public static void onMobEffectExpired(MobEffectEvent.Expired e) {
+        if (e.getEffectInstance().getEffect().value().equals(ModEffects.FLUO_EFFECT.value()) && e.getEntity() instanceof LivingEntity livingEntity) {
+            if (e.getEntity().level() instanceof ServerLevel serverLevel) {
+                livingEntity.setGlowingTag(false);
+                FluoEffect.cleanupLightBlock(serverLevel, livingEntity);
+            }
         }
     }
 

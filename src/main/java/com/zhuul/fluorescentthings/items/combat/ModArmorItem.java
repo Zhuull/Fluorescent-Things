@@ -26,7 +26,7 @@ public class ModArmorItem extends ArmorItem {
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false)
                     ))
                     .put(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 1, false, false),
                             new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false)
 //                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
                     ))
