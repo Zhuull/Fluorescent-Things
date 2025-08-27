@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.items.tools;
 
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -84,7 +85,8 @@ public class ChiselItem extends Item {
         if (chiselMap.containsKey(clickedBlock) && isValidBlock(clickedBlock)) {
             if (!level.isClientSide()) { //ONLY ON SERVER!
                 level.setBlockAndUpdate(context.getClickedPos(), chiselMap.get(clickedBlock).defaultBlockState());
-                level.playSound(null, context.getClickedPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS);
+//                level.playSound(null, context.getClickedPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS);
+                level.playSound(null, context.getClickedPos(), ModSounds.CHISEL_USE.get(), SoundSource.BLOCKS);
 
                 // save coordinates in a component - Use context.getItemInHand to apply one this specificly used item
                 context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());

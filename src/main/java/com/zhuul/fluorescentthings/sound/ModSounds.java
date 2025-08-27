@@ -1,0 +1,33 @@
+package com.zhuul.fluorescentthings.sound;
+
+import com.zhuul.fluorescentthings.FluorescentThings;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.util.DeferredSoundType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class ModSounds {
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, FluorescentThings.MOD_ID);
+
+    public static final Supplier<SoundEvent> CHISEL_USE = registerSoundEvent("chisel_use");
+    public static final Supplier<SoundEvent> FLUORITE_BLOCK_BREAK = registerSoundEvent("fluorite_block_break");
+    public static final Supplier<SoundEvent> FLUORITE_BLOCK_STEP = registerSoundEvent("fluorite_block_step");
+    public static final Supplier<SoundEvent> FLUORITE_BLOCK_PLACE = registerSoundEvent("fluorite_block_place");
+    public static final Supplier<SoundEvent> FLUORITE_BLOCK_HIT = registerSoundEvent("fluorite_block_hit");
+    public static final Supplier<SoundEvent> FLUORITE_BLOCK_FALL = registerSoundEvent("fluorite_block_fall");
+
+    public static final DeferredSoundType FLUORITE_BLOCK_SOUNDS = new DeferredSoundType(1f, 1f, FLUORITE_BLOCK_BREAK, FLUORITE_BLOCK_STEP, FLUORITE_BLOCK_PLACE, FLUORITE_BLOCK_HIT, FLUORITE_BLOCK_FALL);
+
+    private static Supplier<SoundEvent> registerSoundEvent(String name) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name);
+        return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
+    }
+
+    public static void register(IEventBus eventBus) {
+        SOUND_EVENTS.register(eventBus);
+    }
+}

@@ -119,5 +119,12 @@
   "tooltip.fluorescentthings.chisel.help": "§eSneak + Right click§r §7in the air to clear data§r",
   "tooltip.fluorescentthings.chisel.shift_up": "§7Press§r §eShift§r§7 for more Information§r",
   "tooltip.fluorescentthings.chisel.lastchange": "§7Last block changed§r %s §7at§r %s §r",
-  "tooltip.fluorescentthings.fluorite_bow.description": "§7Arrows fired from this bow apply a glowing effect for 3 seconds to the targets they hit§r"
+  "tooltip.fluorescentthings.fluorite_bow.description": "§7Arrows fired from this bow apply a glowing effect for 3 seconds to the targets they hit§r",
+
+  "sounds.fluorescentthings.chisel_use" : "Chisel Used",
+  "sounds.fluorescentthings.fluorite_block_break" : "Block break",
+  "sounds.fluorescentthings.fluorite_block_step" : "footsteps",
+  "sounds.fluorescentthings.fluorite_block_place" : "Block Placed",
+  "sounds.fluorescentthings.fluorite_block_hit" : "Block Hit",
+  "sounds.fluorescentthings.fluorite_block_fall" : "Fall damage"
 }

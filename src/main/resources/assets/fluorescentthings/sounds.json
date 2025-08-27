@@ -1,0 +1,46 @@
+{
+  "chisel_use": {
+    "subtitle": "sounds.fluorescentthings.chisel_use",
+    "sounds": [
+      "fluorescentthings:chisel_use"
+    ]
+  },
+  "fluorite_block_break": {
+    "subtitle": "sounds.fluorescentthings.fluorite_block_break",
+    "sounds": [
+      "fluorescentthings:fluorite_block_break"
+    ]
+  },
+  "fluorite_block_step": {
+    "subtitle": "sounds.fluorescentthings.fluorite_block_step",
+    "sounds": [
+      "fluorescentthings:fluorite_block_step"
+    ]
+  },
+  "fluorite_block_place": {
+    "subtitle": "sounds.fluorescentthings.fluorite_block_place",
+    "sounds": [
+      "fluorescentthings:fluorite_block_place"
+    ]
+  },
+  "fluorite_block_hit": {
+    "subtitle": "sounds.fluorescentthings.fluorite_block_hit",
+    "sounds": [
+      "fluorescentthings:fluorite_block_hit"
+    ]
+  },
+  "fluorite_block_fall": {
+    "subtitle": "sounds.fluorescentthings.fluorite_block_fall",
+    "sounds": [
+      "fluorescentthings:fluorite_block_fall"
+    ]
+  },
+  "bar_brawl": {
+    "sounds": [
+      {
+        "name": "fluorescentthings:bar_brawl",
+        "stream": true
+      }
+    ]
+  }
+}

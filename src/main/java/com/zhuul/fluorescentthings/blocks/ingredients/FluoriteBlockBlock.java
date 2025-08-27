@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.blocks.ingredients;
 
 import com.zhuul.fluorescentthings.Config;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,7 @@ public class FluoriteBlockBlock extends Block {
                 .strength(5.0f, 6.0f) // default values for iron block
                 .mapColor(MapColor.COLOR_GREEN)
                 .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                .sound(ModSounds.FLUORITE_BLOCK_SOUNDS) // custom sounds
                 .requiresCorrectToolForDrops()
         );
     }
