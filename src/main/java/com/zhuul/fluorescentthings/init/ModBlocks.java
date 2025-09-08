@@ -5,6 +5,9 @@ import java.util.function.Function;
 import com.zhuul.fluorescentthings.FluorescentThings;
 
 import com.zhuul.fluorescentthings.blocks.building.*;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentAttachedMelonStemBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonStemBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
@@ -64,6 +67,9 @@ public class ModBlocks {
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_LAMP = register("fluorescent_lamp", FluorescentLampBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_MELON = register("fluorescent_melon", FluorescentMelonBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_MELON_STEM = register("fluorescent_melon_stem", FluorescentMelonStemBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_ATTACHED_MELON_STEM = register("fluorescent_attached_melon_stem", FluorescentAttachedMelonStemBlock::new);
 
     public static final DeferredBlock<DoorBlock> FLUORESCENT_DOOR = register("fluorescent_door", FluorescentDoorBlock::new);
     public static final DeferredBlock<TrapDoorBlock> FLUORESCENT_TRAPDOOR = register("fluorescent_trapdoor", FluorescentTrapDoorBlock::new);

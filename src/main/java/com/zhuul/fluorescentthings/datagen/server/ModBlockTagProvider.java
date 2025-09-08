@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -52,7 +53,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_STAIRS.get(),
                 ModBlocks.FLUORESCENT_WOOD_SLAB.get(),
                 ModBlocks.FLUORESCENT_WOOD_BUTTON.get(),
-                ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get()
+                ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get(),
+                ModBlocks.FLUORESCENT_MELON.get()
         );
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ModBlocks.FLUORESCENT_STONE.get(),
@@ -107,5 +109,12 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL)
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
                 .remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL);
+
+        tag(BlockTags.ENDERMAN_HOLDABLE).add(
+                ModBlocks.FLUORESCENT_MELON.get()
+        );
+        tag(BlockTags.SWORD_EFFICIENT).add(
+                ModBlocks.FLUORESCENT_MELON.get()
+        );
     }
 }

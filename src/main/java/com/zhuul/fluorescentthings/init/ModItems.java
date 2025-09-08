@@ -3,15 +3,12 @@ package com.zhuul.fluorescentthings.init;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.items.armor.*;
 import com.zhuul.fluorescentthings.items.combat.*;
-import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
-import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
-import com.zhuul.fluorescentthings.items.food.FluorescentWaterItem;
+import com.zhuul.fluorescentthings.items.food.*;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
 import com.zhuul.fluorescentthings.items.tools.*;
-import com.zhuul.fluorescentthings.sound.ModSounds;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -32,6 +29,8 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORESCENT_STEAK = register("fluorescent_steak", FluorescentSteakItem::new);
     public static final DeferredItem<Item> FLUORESCENT_COOKED_STEAK = register("fluorescent_cooked_steak", FluorescentSteakItem::new);
     public static final DeferredItem<Item> FLUORESCENT_BREAD = register("fluorescent_bread", FluorescentBreadItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_MELON_SLICE = register("fluorescent_melon_slice", FluorescentMelonSliceItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_MELON_SEEDS = register("fluorescent_melon_seeds", FluorescentMelonSeedsBlockItem::new);
     public static final DeferredItem<Item> FLUORESCENT_WATER = register("fluorescent_water", FluorescentWaterItem::new);
 
     public static final DeferredItem<SwordItem> FLUORITE_SWORD = register("fluorite_sword", FluoriteSwordItem::new);

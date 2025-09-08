@@ -279,6 +279,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BREAD, 1)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
 
+        //fluorescent_melon_slice
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_MELON_SLICE.get())
+                .requires(ModItems.FLUORITE_DUST, 1)
+                .requires(Items.MELON_SLICE, 1)
+                .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
+
+        //fluorescent_melon_slice_seeds
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_MELON_SEEDS.get())
+                .requires(ModItems.FLUORESCENT_MELON_SLICE, 1)
+                .unlockedBy("has_melon_seeds", has(ModItems.FLUORESCENT_MELON_SEEDS)).save(output);
+
+        //fluorescent_melon
+        shapeless(RecipeCategory.FOOD, ModBlocks.FLUORESCENT_MELON.get())
+                .requires(ModItems.FLUORESCENT_MELON_SLICE, 9)
+                .unlockedBy("has_melon_slice", has(ModItems.FLUORESCENT_MELON_SLICE)).save(output);
+
         //fluorescent_steak
         shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_STEAK.get())
                 .requires(ModItems.FLUORITE_DUST, 1)

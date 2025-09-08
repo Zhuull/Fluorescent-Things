@@ -5,6 +5,7 @@ import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DataMapProvider;
+import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import org.jetbrains.annotations.NotNull;
@@ -27,5 +28,10 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOOD_STAIRS.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOOD_SLAB.getId(), new FurnaceFuel(400), false);
+
+        this.builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(ModItems.FLUORESCENT_MELON_SEEDS.getId(), new Compostable(0.4f),false)
+                .add(ModItems.FLUORESCENT_MELON_SLICE.getId(), new Compostable(0.6f),false)
+                .add(ModBlocks.FLUORESCENT_MELON.getId(), new Compostable(0.7f),false);
     }
 }

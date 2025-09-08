@@ -1,0 +1,13 @@
+{
+  "values": {
+    "fluorescentthings:fluorescent_melon": {
+      "chance": 0.7
+    },
+    "fluorescentthings:fluorescent_melon_seeds": {
+      "chance": 0.4
+    },
+    "fluorescentthings:fluorescent_melon_slice": {
+      "chance": 0.6
+    }
+  }
+}

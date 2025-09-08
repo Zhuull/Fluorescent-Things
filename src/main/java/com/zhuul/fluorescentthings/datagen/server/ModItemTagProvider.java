@@ -9,6 +9,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -125,6 +126,12 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(ItemTags.TRIM_MATERIALS).add(
                 ModItems.FLUORITE_GEM.get()
+        );
+        tag(ItemTags.PARROT_FOOD).add(
+                ModItems.FLUORESCENT_MELON_SEEDS.get()
+        );
+        tag(ItemTags.CHICKEN_FOOD).add(
+                ModItems.FLUORESCENT_MELON_SEEDS.get()
         );
     }
 }

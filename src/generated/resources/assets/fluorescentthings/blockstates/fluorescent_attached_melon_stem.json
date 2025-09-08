@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "fluorescentthings:block/fluorescent_attached_melon_stem",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "fluorescentthings:block/fluorescent_attached_melon_stem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fluorescentthings:block/fluorescent_attached_melon_stem",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "fluorescentthings:block/fluorescent_attached_melon_stem"
+    }
+  }
+}

@@ -28,6 +28,10 @@
   "block.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
   "block.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
 
+  "block.fluorescentthings.fluorescent_melon": "Fluorescent Melon",
+  "block.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
+  "block.fluorescentthings.fluorescent_melon_stem": "Fluorescent Melon Stem",
+
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent Lamp",
 
   "block.fluorescentthings.fluorescent_door": "Fluorescent Door",
@@ -83,6 +87,12 @@
   "item.fluorescentthings.fluorescent_water.effect.empty": "Fluorescent Water Bottle",
   "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
   "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
+  "item.fluorescentthings.fluorescent_melon": "Fluorescent Melon",
+  "item.fluorescentthings.fluorescent_melon_slice": "Fluorescent Melon Slice",
+  "item.fluorescentthings.fluorescent_melon_seeds": "Fluorescent Melon Seeds",
+  "item.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
+  "item.fluorescentthings.fluorescent_melon_stem": "Fluorescent Melon Stem",
+
   "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
   "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
   "item.fluorescentthings.fluorescent_coal": "Fluorite Coal",

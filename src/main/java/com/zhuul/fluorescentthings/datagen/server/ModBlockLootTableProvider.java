@@ -15,6 +15,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.jetbrains.annotations.NotNull;
 
@@ -58,6 +59,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
 
         dropSelf(ModBlocks.FLUORESCENT_TRAPDOOR.get());
+
+        add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block,ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
+        add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
+        add(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), block -> createAttachedStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
 
         add(ModBlocks.FLUORESCENT_WALL_TORCH.get(), block -> createOreDrop(block, ModBlocks.FLUORESCENT_TORCH.asItem()));
 

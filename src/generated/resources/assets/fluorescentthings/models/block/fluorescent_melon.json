@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fluorescentthings:block/fluorescent_melon_top",
+    "side": "fluorescentthings:block/fluorescent_melon_side"
+  }
+}

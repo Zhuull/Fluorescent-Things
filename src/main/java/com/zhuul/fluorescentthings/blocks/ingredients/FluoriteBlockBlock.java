@@ -1,7 +1,6 @@
 package com.zhuul.fluorescentthings.blocks.ingredients;
 
 import com.zhuul.fluorescentthings.Config;
-import com.zhuul.fluorescentthings.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;

@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.datagen.client;
 
 import java.util.stream.Stream;
 
+import net.minecraft.client.data.models.model.TexturedModel;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -41,6 +42,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_STEAK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_STEAK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_BREAD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SLICE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SEEDS.get(), ModelTemplates.FLAT_ITEM);
 
         //ingredients
         itemModels.generateFlatItem(ModItems.FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
@@ -102,6 +105,9 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
+
+        blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
+        blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
 
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
 

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stem_growth1",
+  "textures": {
+    "stem": "fluorescentthings:block/fluorescent_melon_stem"
+  }
+}

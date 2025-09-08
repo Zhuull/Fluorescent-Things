@@ -20,10 +20,14 @@ import java.util.List;
 
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
 public class ModTabs {
-//    private static final Logger LOGGER = LogUtils.getLogger();
+    //    private static final Logger LOGGER = LogUtils.getLogger();
     public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FluorescentThings.MOD_ID);
 
-    private static final List<String> EXCLUDED_BLOCKS = List.of(ModBlocks.FLUORESCENT_WALL_TORCH.getRegisteredName());
+    private static final List<String> EXCLUDED_BLOCKS = List.of(
+            ModBlocks.FLUORESCENT_WALL_TORCH.getRegisteredName(),
+            ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.getRegisteredName(),
+            ModBlocks.FLUORESCENT_MELON_STEM.getRegisteredName()
+    );
 
     private static final List<ItemLike> buildingBlocks = List.of(
             ModBlocks.FLUORESCENT_LAMP,
@@ -59,7 +63,9 @@ public class ModTabs {
 
     private static final List<ItemLike> NATURAL_BLOCKS_LIST = List.of(
             ModBlocks.FLUORITE_ORE,
-            ModBlocks.DEEPSLATE_FLUORITE_ORE
+            ModBlocks.DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.FLUORESCENT_MELON,
+            ModItems.FLUORESCENT_MELON_SEEDS
     );
 
     private static final List<ItemLike> FUNCTIONAL_BLOCKS_LIST = List.of(
@@ -98,6 +104,7 @@ public class ModTabs {
             ModItems.FLUORESCENT_STEAK,
             ModItems.FLUORESCENT_COOKED_STEAK,
             ModItems.FLUORESCENT_BREAD,
+            ModItems.FLUORESCENT_MELON_SLICE,
             ModItems.FLUORESCENT_WATER
     );
 

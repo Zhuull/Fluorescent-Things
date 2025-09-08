@@ -1,5 +1,7 @@
 package com.zhuul.fluorescentthings.events;
 
+import org.slf4j.Logger;
+
 import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
@@ -7,12 +9,13 @@ import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import org.slf4j.Logger;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
@@ -51,6 +54,46 @@ public class ClientEventHandler {
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_DOOR.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_MELON_STEM.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), RenderType.cutout());
         });
+    }
+    
+    @SubscribeEvent
+    public static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
+        // Register color handlers for fluorescent melon stems
+        // This mimics the vanilla melon stem coloration behavior
+        event.register((state, level, pos, tintIndex) -> {
+            // Get the age property from the block state (0-7)
+            int age = state.getValue(BlockStateProperties.AGE_7);
+            
+            // Calculate color based on age - transition from fluorescent light green to mature fluorescent green
+            // Age 0: Fluorescent light green (#a2fea8)
+            // Age 7: Mature fluorescent green (more saturated)
+            
+            // RGB values for interpolation
+            int startR = 0xa2; // Fluorescent light green red component
+            int startG = 0xfe; // Fluorescent light green green component  
+            int startB = 0xa8; // Fluorescent light green blue component
+            
+            int endR = 0x4a; // Mature fluorescent green red component
+            int endG = 0xff; // Mature fluorescent green green component
+            int endB = 0x52; // Mature fluorescent green blue component
+            
+            // Interpolate between start and end colors based on age
+            float progress = age / 7.0f;
+            
+            int r = (int) (startR + (endR - startR) * progress);
+            int g = (int) (startG + (endG - startG) * progress);
+            int b = (int) (startB + (endB - startB) * progress);
+            
+            return (r << 16) | (g << 8) | b;
+        }, ModBlocks.FLUORESCENT_MELON_STEM.get());
+        
+        // Register the same color handler for attached melon stems
+        event.register((state, level, pos, tintIndex) -> {
+            // Attached stems are always fully mature (bright fluorescent cyan-green color)
+            return 0x00ff88; // Bright fluorescent cyan-green color for mature stems - more vibrant!
+        }, ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
     }
 }
