@@ -59,7 +59,10 @@
         "gold_darker": "trims/color_palettes/gold_darker",
         "diamond_darker": "trims/color_palettes/diamond_darker",
         "netherite_darker": "trims/color_palettes/netherite_darker",
-        "fluorite": "fluorescentthings:trims/color_palettes/fluorite"
+        "green_fluorite": "fluorescentthings:trims/color_palettes/green_fluorite",
+        "blue_fluorite": "fluorescentthings:trims/color_palettes/blue_fluorite",
+        "pink_fluorite": "fluorescentthings:trims/color_palettes/pink_fluorite",
+        "yellow_fluorite": "fluorescentthings:trims/color_palettes/yellow_fluorite"
       }
     }
   ]

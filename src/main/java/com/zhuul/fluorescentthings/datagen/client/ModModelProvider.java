@@ -84,10 +84,29 @@ public class ModModelProvider extends ModelProvider {
         itemModels.createFlatItemModel(ModItems.FLUORITE_BOW.get(), ModelTemplates.BOW);
         itemModels.generateBow(ModItems.FLUORITE_BOW.get());
 
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_HELMET.get(), ModArmorMaterials.FLUORITE, "helmet", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_CHESTPLATE.get(), ModArmorMaterials.FLUORITE, "chestplate", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_LEGGINGS.get(), ModArmorMaterials.FLUORITE, "leggings", false);
-        itemModels.generateTrimmableItem(ModItems.FLUORITE_BOOTS.get(), ModArmorMaterials.FLUORITE, "boots", false);
+        // GREEN FLUORITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_HELMET.get(), ModArmorMaterials.GREEN_FLUORITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.GREEN_FLUORITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_LEGGINGS.get(), ModArmorMaterials.GREEN_FLUORITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_BOOTS.get(), ModArmorMaterials.GREEN_FLUORITE, "boots", false);
+
+        // BLUE FLUORITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_HELMET.get(), ModArmorMaterials.BLUE_FLUORITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.BLUE_FLUORITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_LEGGINGS.get(), ModArmorMaterials.BLUE_FLUORITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_BOOTS.get(), ModArmorMaterials.BLUE_FLUORITE, "boots", false);
+
+        // PINK FLUORITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_HELMET.get(), ModArmorMaterials.PINK_FLUORITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.PINK_FLUORITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_LEGGINGS.get(), ModArmorMaterials.PINK_FLUORITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_BOOTS.get(), ModArmorMaterials.PINK_FLUORITE, "boots", false);
+
+        // YELLOW FLUORITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_HELMET.get(), ModArmorMaterials.YELLOW_FLUORITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.YELLOW_FLUORITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_LEGGINGS.get(), ModArmorMaterials.YELLOW_FLUORITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_BOOTS.get(), ModArmorMaterials.YELLOW_FLUORITE, "boots", false);
 
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);

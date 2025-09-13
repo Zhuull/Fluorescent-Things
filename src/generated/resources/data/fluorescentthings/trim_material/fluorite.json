@@ -1,8 +1,0 @@
-{
-  "asset_name": "fluorite",
-  "description": {
-    "color": "#90BEA4",
-    "translate": "trim_material.fluorescentthings.fluorite"
-  },
-  "ingredient": "fluorescentthings:fluorite_gem_green"
-}

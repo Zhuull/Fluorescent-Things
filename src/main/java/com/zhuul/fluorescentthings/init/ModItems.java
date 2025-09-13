@@ -1,19 +1,41 @@
 package com.zhuul.fluorescentthings.init;
 
+import java.util.function.Function;
+
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.items.armor.*;
-import com.zhuul.fluorescentthings.items.combat.*;
-import com.zhuul.fluorescentthings.items.food.*;
+import com.zhuul.fluorescentthings.items.combat.FluoriteAxeItem;
+import com.zhuul.fluorescentthings.items.combat.FluoriteBowItem;
+import com.zhuul.fluorescentthings.items.combat.FluoriteSwordItem;
+import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
+import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
+import com.zhuul.fluorescentthings.items.food.FluorescentMelonSeedsBlockItem;
+import com.zhuul.fluorescentthings.items.food.FluorescentMelonSliceItem;
+import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteDustItem;
 import com.zhuul.fluorescentthings.items.ores.FluoriteGemItem;
-import com.zhuul.fluorescentthings.items.tools.*;
-import net.minecraft.world.item.*;
+import com.zhuul.fluorescentthings.items.tools.ChiselItem;
+import com.zhuul.fluorescentthings.items.tools.FluoriteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.FluoriteHoeItem;
+import com.zhuul.fluorescentthings.items.tools.FluoriteNetheriteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.FluoritePickaxeItem;
+import com.zhuul.fluorescentthings.items.tools.FluoriteShovelItem;
+import com.zhuul.fluorescentthings.items.tools.HammerItem;
+
+import com.zhuul.fluorescentthings.utils.FluoriteColor;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SmithingTemplateItem;
+import net.minecraft.world.item.SwordItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Function;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FluorescentThings.MOD_ID);
@@ -50,18 +72,36 @@ public class ModItems {
 
     public static final DeferredItem<BowItem> FLUORITE_BOW = register("fluorite_bow", FluoriteBowItem::new);
 
-    // note : only helmet have "ModArmorItem" type because it is not necessary to check if the player has the full suit if he doesn't have at least a helmet on
-    public static final DeferredItem<ModArmorItem> FLUORITE_HELMET = register("fluorite_helmet", FluoriteHelmetItem::new);
-    public static final DeferredItem<ArmorItem> FLUORITE_CHESTPLATE = register("fluorite_chestplate", FluoriteChestplateItem::new);
-    public static final DeferredItem<ArmorItem> FLUORITE_LEGGINGS = register("fluorite_leggings", FluoriteLeggingsItem::new);
-    public static final DeferredItem<ArmorItem> FLUORITE_BOOTS = register("fluorite_boots", FluoriteBootsItem::new);
+    // GREEN FLUORITE ARMOR - note : only helmet have "ModArmorItem" type because it is not necessary to check if the player has the full suit if he doesn't have at least a helmet on
+    public static final DeferredItem<ModArmorItem> GREEN_FLUORITE_HELMET = register("fluorite_helmet_green", p -> new FluoriteArmorFactory.Helmet(FluoriteColor.GREEN, p));
+    public static final DeferredItem<ArmorItem> GREEN_FLUORITE_CHESTPLATE = register("fluorite_chestplate_green", p -> new FluoriteArmorFactory.Chestplate(FluoriteColor.GREEN, p));
+    public static final DeferredItem<ArmorItem> GREEN_FLUORITE_LEGGINGS = register("fluorite_leggings_green", p -> new FluoriteArmorFactory.Leggings(FluoriteColor.GREEN, p));
+    public static final DeferredItem<ArmorItem> GREEN_FLUORITE_BOOTS = register("fluorite_boots_green", p -> new FluoriteArmorFactory.Boots(FluoriteColor.GREEN, p));
+
+    // BLUE FLUORITE ARMOR
+    public static final DeferredItem<ModArmorItem> BLUE_FLUORITE_HELMET = register("fluorite_helmet_blue", p -> new FluoriteArmorFactory.Helmet(FluoriteColor.BLUE, p));
+    public static final DeferredItem<ArmorItem> BLUE_FLUORITE_CHESTPLATE = register("fluorite_chestplate_blue", p -> new FluoriteArmorFactory.Chestplate(FluoriteColor.BLUE, p));
+    public static final DeferredItem<ArmorItem> BLUE_FLUORITE_LEGGINGS = register("fluorite_leggings_blue", p -> new FluoriteArmorFactory.Leggings(FluoriteColor.BLUE, p));
+    public static final DeferredItem<ArmorItem> BLUE_FLUORITE_BOOTS = register("fluorite_boots_blue", p -> new FluoriteArmorFactory.Boots(FluoriteColor.BLUE, p));
+
+    // PINK FLUORITE ARMOR
+    public static final DeferredItem<ModArmorItem> PINK_FLUORITE_HELMET = register("fluorite_helmet_pink", p -> new FluoriteArmorFactory.Helmet(FluoriteColor.PINK, p));
+    public static final DeferredItem<ArmorItem> PINK_FLUORITE_CHESTPLATE = register("fluorite_chestplate_pink", p -> new FluoriteArmorFactory.Chestplate(FluoriteColor.PINK, p));
+    public static final DeferredItem<ArmorItem> PINK_FLUORITE_LEGGINGS = register("fluorite_leggings_pink", p -> new FluoriteArmorFactory.Leggings(FluoriteColor.PINK, p));
+    public static final DeferredItem<ArmorItem> PINK_FLUORITE_BOOTS = register("fluorite_boots_pink", p -> new FluoriteArmorFactory.Boots(FluoriteColor.PINK, p));
+
+    // YELLOW FLUORITE ARMOR
+    public static final DeferredItem<ModArmorItem> YELLOW_FLUORITE_HELMET = register("fluorite_helmet_yellow", p -> new FluoriteArmorFactory.Helmet(FluoriteColor.YELLOW, p));
+    public static final DeferredItem<ArmorItem> YELLOW_FLUORITE_CHESTPLATE = register("fluorite_chestplate_yellow", p -> new FluoriteArmorFactory.Chestplate(FluoriteColor.YELLOW, p));
+    public static final DeferredItem<ArmorItem> YELLOW_FLUORITE_LEGGINGS = register("fluorite_leggings_yellow", p -> new FluoriteArmorFactory.Leggings(FluoriteColor.YELLOW, p));
+    public static final DeferredItem<ArmorItem> YELLOW_FLUORITE_BOOTS = register("fluorite_boots_yellow", p -> new FluoriteArmorFactory.Boots(FluoriteColor.YELLOW, p));
 
     public static final DeferredItem<ModArmorItem> FLUONETHERITE_HELMET = register("fluonetherite_helmet", FluonetheriteHelmetItem::new);
     public static final DeferredItem<ArmorItem> FLUONETHERITE_CHESTPLATE = register("fluonetherite_chestplate", FluonetheriteChestplateItem::new);
     public static final DeferredItem<ArmorItem> FLUONETHERITE_LEGGINGS = register("fluonetherite_leggings", FluonetheriteLeggingsItem::new);
     public static final DeferredItem<ArmorItem> FLUONETHERITE_BOOTS = register("fluonetherite_boots", FluonetheriteBootsItem::new);
 
-    public static final DeferredItem<Item> FLUORITE_HORSE_ARMOR = register("fluorite_horse_armor", FluoriteHorsArmorItem::new);
+    public static final DeferredItem<Item> FLUORITE_HORSE_ARMOR = register("fluorite_horse_armor_green", FluoriteHorseArmorItem::new);
 
     public static final DeferredItem<Item> FLUORITE_SMITHING_TEMPLATE = register("fluorite_smithing_template", SmithingTemplateItem::createArmorTrimTemplate);
 

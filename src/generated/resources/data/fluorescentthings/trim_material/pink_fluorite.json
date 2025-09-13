@@ -1,0 +1,8 @@
+{
+  "asset_name": "pink_fluorite",
+  "description": {
+    "color": "#FF4A9E",
+    "translate": "trim_material.fluorescentthings.pink_fluorite"
+  },
+  "ingredient": "fluorescentthings:fluorite_gem_pink"
+}

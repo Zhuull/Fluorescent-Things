@@ -125,36 +125,72 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORITE_BOW.get()
         );
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
-                ModItems.FLUORITE_HELMET.get(),
-                ModItems.FLUORITE_CHESTPLATE.get(),
-                ModItems.FLUORITE_LEGGINGS.get(),
-                ModItems.FLUORITE_BOOTS.get(),
+                ModItems.GREEN_FLUORITE_HELMET.get(),
+                ModItems.BLUE_FLUORITE_HELMET.get(),
+                ModItems.PINK_FLUORITE_HELMET.get(),
+                ModItems.YELLOW_FLUORITE_HELMET.get(),
+                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
+                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
+                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
+                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
+                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
+                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
+                ModItems.PINK_FLUORITE_LEGGINGS.get(),
+                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
+                ModItems.GREEN_FLUORITE_BOOTS.get(),
+                ModItems.BLUE_FLUORITE_BOOTS.get(),
+                ModItems.PINK_FLUORITE_BOOTS.get(),
+                ModItems.YELLOW_FLUORITE_BOOTS.get(),
                 ModItems.FLUONETHERITE_HELMET.get(),
                 ModItems.FLUONETHERITE_CHESTPLATE.get(),
                 ModItems.FLUONETHERITE_LEGGINGS.get(),
                 ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.HEAD_ARMOR).add(
-                ModItems.FLUORITE_HELMET.get(),
+                ModItems.GREEN_FLUORITE_HELMET.get(),
+                ModItems.BLUE_FLUORITE_HELMET.get(),
+                ModItems.PINK_FLUORITE_HELMET.get(),
+                ModItems.YELLOW_FLUORITE_HELMET.get(),
                 ModItems.FLUONETHERITE_HELMET.get()
         );
         tag(ItemTags.CHEST_ARMOR).add(
-                ModItems.FLUORITE_CHESTPLATE.get(),
+                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
+                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
+                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
+                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
                 ModItems.FLUONETHERITE_CHESTPLATE.get()
         );
         tag(ItemTags.LEG_ARMOR).add(
-                ModItems.FLUORITE_LEGGINGS.get(),
+                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
+                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
+                ModItems.PINK_FLUORITE_LEGGINGS.get(),
+                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
                 ModItems.FLUONETHERITE_LEGGINGS.get()
         );
         tag(ItemTags.FOOT_ARMOR).add(
-                ModItems.FLUORITE_BOOTS.get(),
+                ModItems.GREEN_FLUORITE_BOOTS.get(),
+                ModItems.BLUE_FLUORITE_BOOTS.get(),
+                ModItems.PINK_FLUORITE_BOOTS.get(),
+                ModItems.YELLOW_FLUORITE_BOOTS.get(),
                 ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.TRIMMABLE_ARMOR).add(
-                ModItems.FLUORITE_HELMET.get(),
-                ModItems.FLUORITE_CHESTPLATE.get(),
-                ModItems.FLUORITE_LEGGINGS.get(),
-                ModItems.FLUORITE_BOOTS.get()
+                ModItems.GREEN_FLUORITE_HELMET.get(),
+                ModItems.BLUE_FLUORITE_HELMET.get(),
+                ModItems.PINK_FLUORITE_HELMET.get(),
+                ModItems.YELLOW_FLUORITE_HELMET.get(),
+                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
+                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
+                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
+                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
+                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
+                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
+                ModItems.PINK_FLUORITE_LEGGINGS.get(),
+                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
+                ModItems.GREEN_FLUORITE_BOOTS.get(),
+                ModItems.BLUE_FLUORITE_BOOTS.get(),
+                ModItems.PINK_FLUORITE_BOOTS.get(),
+                ModItems.YELLOW_FLUORITE_BOOTS.get()
         );
         tag(ItemTags.TRIM_MATERIALS).add(
                 ModItems.GREEN_FLUORITE_GEM.get(),

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "b": "fluorescentthings:fluorite_gem_blue"
+  },
+  "pattern": [
+    "b b",
+    "bbb",
+    "bbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorite_chestplate_blue"
+  }
+}

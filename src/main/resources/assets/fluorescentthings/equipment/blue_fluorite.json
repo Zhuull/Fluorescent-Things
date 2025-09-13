@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "fluorescentthings:blue_fluorite"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "fluorescentthings:blue_fluorite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fluorescentthings:blue_fluorite"
+      }
+    ]
+  }
+}

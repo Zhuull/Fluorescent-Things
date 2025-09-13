@@ -22,13 +22,27 @@ public class ModArmorItem extends ArmorItem {
 
     public static final Map<ArmorMaterial, List<MobEffectInstance>> MATERIAL_TO_EFFECT =
             (new ImmutableMap.Builder<ArmorMaterial, List<MobEffectInstance>>())
-                    .put(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false)
+                    .put(ModArmorMaterials.GREEN_FLUORITE_ARMOR_MATERIAL, List.of(
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false)
+                    ))
+                    .put(ModArmorMaterials.BLUE_FLUORITE_ARMOR_MATERIAL, List.of(
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.WATER_BREATHING, 400, 0, false, false)
+                    ))
+                    .put(ModArmorMaterials.PINK_FLUORITE_ARMOR_MATERIAL, List.of(
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.HEALTH_BOOST, 400, 0, false, false)
+                    ))
+                    .put(ModArmorMaterials.YELLOW_FLUORITE_ARMOR_MATERIAL, List.of(
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.JUMP, 400, 0, false, false)
                     ))
                     .put(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, List.of(
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 1, false, false),
-                            new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false)
-//                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
+                            new MobEffectInstance(MobEffects.LUCK, 400, 1, false, false),
+                            new MobEffectInstance(MobEffects.HEALTH_BOOST, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)
                     ))
                     .build();
 

@@ -126,7 +126,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" gs")
                 .pattern("/ s")
                 .pattern(" gs")
-                .define('g', ModItems.GREEN_FLUORITE_GEM.get())
+                .define('g', ModTags.Items.FLUORITE_GEM)
                 .define('/', Items.STICK)
                 .define('s', Items.STRING)
                 .unlockedBy("has_fluorite_gem", has(ModTags.Items.FLUORITE_GEM)).save(output);
@@ -200,35 +200,114 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('S', ModBlocks.FLUORESCENT_BRICK_SLAB.get())
                 .unlockedBy("has_fluorescent_brick_slab", has(ModBlocks.FLUORESCENT_BRICK_SLAB)).save(output, "fluorescentthings:fluorescent_chiseled_bricks_crafting");
 
-        //fluorite_helmet
-        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_HELMET.get())
+        // GREEN FLUORITE ARMOR RECIPES
+        shaped(RecipeCategory.COMBAT, ModItems.GREEN_FLUORITE_HELMET.get())
                 .pattern("ggg")
                 .pattern("g g")
                 .define('g', ModItems.GREEN_FLUORITE_GEM.get())
-                .unlockedBy("has_fluorite_gem", has(ModTags.Items.FLUORITE_GEM)).save(output);
+                .unlockedBy("has_green_fluorite_gem", has(ModItems.GREEN_FLUORITE_GEM.get())).save(output);
 
-        //fluorite_chestplate
-        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_CHESTPLATE.get())
+        shaped(RecipeCategory.COMBAT, ModItems.GREEN_FLUORITE_CHESTPLATE.get())
                 .pattern("g g")
                 .pattern("ggg")
                 .pattern("ggg")
                 .define('g', ModItems.GREEN_FLUORITE_GEM.get())
-                .unlockedBy("has_fluorite_gem", has(ModTags.Items.FLUORITE_GEM)).save(output);
+                .unlockedBy("has_green_fluorite_gem", has(ModItems.GREEN_FLUORITE_GEM.get())).save(output);
 
-        //fluorite_leggings
-        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_LEGGINGS.get())
+        shaped(RecipeCategory.COMBAT, ModItems.GREEN_FLUORITE_LEGGINGS.get())
                 .pattern("ggg")
                 .pattern("g g")
                 .pattern("g g")
                 .define('g', ModItems.GREEN_FLUORITE_GEM.get())
-                .unlockedBy("has_fluorite_gem", has(ModTags.Items.FLUORITE_GEM)).save(output);
+                .unlockedBy("has_green_fluorite_gem", has(ModItems.GREEN_FLUORITE_GEM.get())).save(output);
 
-        //fluorite_boots
-        shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOOTS.get())
+        shaped(RecipeCategory.COMBAT, ModItems.GREEN_FLUORITE_BOOTS.get())
                 .pattern("g g")
                 .pattern("g g")
                 .define('g', ModItems.GREEN_FLUORITE_GEM.get())
-                .unlockedBy("has_fluorite_gem", has(ModTags.Items.FLUORITE_GEM)).save(output);
+                .unlockedBy("has_green_fluorite_gem", has(ModItems.GREEN_FLUORITE_GEM.get())).save(output);
+
+        // BLUE FLUORITE ARMOR RECIPES
+        shaped(RecipeCategory.COMBAT, ModItems.BLUE_FLUORITE_HELMET.get())
+                .pattern("bbb")
+                .pattern("b b")
+                .define('b', ModItems.BLUE_FLUORITE_GEM.get())
+                .unlockedBy("has_blue_fluorite_gem", has(ModItems.BLUE_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.BLUE_FLUORITE_CHESTPLATE.get())
+                .pattern("b b")
+                .pattern("bbb")
+                .pattern("bbb")
+                .define('b', ModItems.BLUE_FLUORITE_GEM.get())
+                .unlockedBy("has_blue_fluorite_gem", has(ModItems.BLUE_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.BLUE_FLUORITE_LEGGINGS.get())
+                .pattern("bbb")
+                .pattern("b b")
+                .pattern("b b")
+                .define('b', ModItems.BLUE_FLUORITE_GEM.get())
+                .unlockedBy("has_blue_fluorite_gem", has(ModItems.BLUE_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.BLUE_FLUORITE_BOOTS.get())
+                .pattern("b b")
+                .pattern("b b")
+                .define('b', ModItems.BLUE_FLUORITE_GEM.get())
+                .unlockedBy("has_blue_fluorite_gem", has(ModItems.BLUE_FLUORITE_GEM.get())).save(output);
+
+        // PINK FLUORITE ARMOR RECIPES
+        shaped(RecipeCategory.COMBAT, ModItems.PINK_FLUORITE_HELMET.get())
+                .pattern("ppp")
+                .pattern("p p")
+                .define('p', ModItems.PINK_FLUORITE_GEM.get())
+                .unlockedBy("has_pink_fluorite_gem", has(ModItems.PINK_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.PINK_FLUORITE_CHESTPLATE.get())
+                .pattern("p p")
+                .pattern("ppp")
+                .pattern("ppp")
+                .define('p', ModItems.PINK_FLUORITE_GEM.get())
+                .unlockedBy("has_pink_fluorite_gem", has(ModItems.PINK_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.PINK_FLUORITE_LEGGINGS.get())
+                .pattern("ppp")
+                .pattern("p p")
+                .pattern("p p")
+                .define('p', ModItems.PINK_FLUORITE_GEM.get())
+                .unlockedBy("has_pink_fluorite_gem", has(ModItems.PINK_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.PINK_FLUORITE_BOOTS.get())
+                .pattern("p p")
+                .pattern("p p")
+                .define('p', ModItems.PINK_FLUORITE_GEM.get())
+                .unlockedBy("has_pink_fluorite_gem", has(ModItems.PINK_FLUORITE_GEM.get())).save(output);
+
+        // YELLOW FLUORITE ARMOR RECIPES
+        shaped(RecipeCategory.COMBAT, ModItems.YELLOW_FLUORITE_HELMET.get())
+                .pattern("yyy")
+                .pattern("y y")
+                .define('y', ModItems.YELLOW_FLUORITE_GEM.get())
+                .unlockedBy("has_yellow_fluorite_gem", has(ModItems.YELLOW_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.YELLOW_FLUORITE_CHESTPLATE.get())
+                .pattern("y y")
+                .pattern("yyy")
+                .pattern("yyy")
+                .define('y', ModItems.YELLOW_FLUORITE_GEM.get())
+                .unlockedBy("has_yellow_fluorite_gem", has(ModItems.YELLOW_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.YELLOW_FLUORITE_LEGGINGS.get())
+                .pattern("yyy")
+                .pattern("y y")
+                .pattern("y y")
+                .define('y', ModItems.YELLOW_FLUORITE_GEM.get())
+                .unlockedBy("has_yellow_fluorite_gem", has(ModItems.YELLOW_FLUORITE_GEM.get())).save(output);
+
+        shaped(RecipeCategory.COMBAT, ModItems.YELLOW_FLUORITE_BOOTS.get())
+                .pattern("y y")
+                .pattern("y y")
+                .define('y', ModItems.YELLOW_FLUORITE_GEM.get())
+                .unlockedBy("has_yellow_fluorite_gem", has(ModItems.YELLOW_FLUORITE_GEM.get())).save(output);
+
 
         //fluorite_horse_armor
         shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_HORSE_ARMOR.get())
