@@ -64,7 +64,13 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB,
             ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL,
             ModBlocks.FLUORESCENT_BRICK_STAIRS,
-            ModBlocks.FLUORESCENT_WOOD
+            ModBlocks.FLUORESCENT_WOOD,
+            ModBlocks.FLUORESCENT_PLANKS,
+            ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE,
+            ModBlocks.FLUORESCENT_WOOD_BUTTON,
+            ModBlocks.FLUORESCENT_WOOD_STAIRS,
+            ModBlocks.FLUORESCENT_WOOD_SLAB
+
     );
 
     private static final List<ItemLike> COLORED_BLOCKS_LIST = List.of(

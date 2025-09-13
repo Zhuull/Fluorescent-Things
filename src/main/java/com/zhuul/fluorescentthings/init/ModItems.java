@@ -96,10 +96,10 @@ public class ModItems {
     public static final DeferredItem<ArmorItem> YELLOW_FLUORITE_LEGGINGS = register("fluorite_leggings_yellow", p -> new FluoriteArmorFactory.Leggings(FluoriteColor.YELLOW, p));
     public static final DeferredItem<ArmorItem> YELLOW_FLUORITE_BOOTS = register("fluorite_boots_yellow", p -> new FluoriteArmorFactory.Boots(FluoriteColor.YELLOW, p));
 
-    public static final DeferredItem<ModArmorItem> FLUONETHERITE_HELMET = register("fluonetherite_helmet", FluonetheriteHelmetItem::new);
-    public static final DeferredItem<ArmorItem> FLUONETHERITE_CHESTPLATE = register("fluonetherite_chestplate", FluonetheriteChestplateItem::new);
-    public static final DeferredItem<ArmorItem> FLUONETHERITE_LEGGINGS = register("fluonetherite_leggings", FluonetheriteLeggingsItem::new);
-    public static final DeferredItem<ArmorItem> FLUONETHERITE_BOOTS = register("fluonetherite_boots", FluonetheriteBootsItem::new);
+    public static final DeferredItem<ModArmorItem> FLUONETHERITE_HELMET = register("fluonetherite_helmet", FluoNetheriteArmorFactory.Helmet::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_CHESTPLATE = register("fluonetherite_chestplate", FluoNetheriteArmorFactory.Chestplate::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_LEGGINGS = register("fluonetherite_leggings", FluoNetheriteArmorFactory.Leggings::new);
+    public static final DeferredItem<ArmorItem> FLUONETHERITE_BOOTS = register("fluonetherite_boots", FluoNetheriteArmorFactory.Boots::new);
 
     public static final DeferredItem<Item> FLUORITE_HORSE_ARMOR = register("fluorite_horse_armor_green", FluoriteHorseArmorItem::new);
 

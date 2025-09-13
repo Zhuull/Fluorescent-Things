@@ -14,7 +14,7 @@ public class ModEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, FluorescentThings.MOD_ID);
 
     public static final Holder<MobEffect> FLUO_EFFECT = MOB_EFFECTS.register("fluo",
-            () -> new FluoEffect(MobEffectCategory.NEUTRAL, Color.getHSBColor(131f,.21f,1).getRGB())
+            () -> new FluoEffect(MobEffectCategory.NEUTRAL, Color.GREEN.getRGB())
     );
 
     public static void register(IEventBus eventBus) {

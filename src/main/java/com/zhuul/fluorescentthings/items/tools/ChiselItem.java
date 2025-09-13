@@ -130,7 +130,7 @@ public class ChiselItem extends Item {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.shift_down"));
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.help"));
         } else {
-            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.chisel.shift_up"));
+            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.shift_up"));
         }
 
         if (stack.get(ModDataComponents.BLOCK_INTERACT) != null && stack.get(ModDataComponents.COORDINATES) != null) {
