@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_deepslate_fluorite_ore_blue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:deepslate_fluorite_ore_blue"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorite_gem_green_from_blasting_deepslate_fluorite_ore_blue"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_deepslate_fluorite_ore_blue"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorite_gem_green_from_blasting_deepslate_fluorite_ore_blue"
+    ]
+  }
+}

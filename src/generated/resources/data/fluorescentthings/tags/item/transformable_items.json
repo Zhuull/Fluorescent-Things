@@ -1,6 +1,12 @@
 {
   "values": [
-    "fluorescentthings:fluorite_dust",
-    "fluorescentthings:fluorite_gem"
+    "fluorescentthings:fluorite_dust_green",
+    "fluorescentthings:fluorite_dust_blue",
+    "fluorescentthings:fluorite_dust_pink",
+    "fluorescentthings:fluorite_dust_yellow",
+    "fluorescentthings:fluorite_gem_green",
+    "fluorescentthings:fluorite_gem_blue",
+    "fluorescentthings:fluorite_gem_pink",
+    "fluorescentthings:fluorite_gem_yellow"
   ]
 }

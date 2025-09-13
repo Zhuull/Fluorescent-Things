@@ -10,7 +10,7 @@ public class FluoriteSwordItem extends SwordItem {
     public FluoriteSwordItem(Properties properties) {
         super(ModToolTiers.FLUORESCENT, 3.0f, -2.4f, properties
                 .rarity(Rarity.RARE)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
         );
     }
 }

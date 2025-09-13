@@ -52,8 +52,14 @@ public class ClientEventHandler {
         // This is the simplest way to set cutout render type for transparency
         // but the best way to do it is to Set your render type in your block model's JSON (eg. "render_type": "cutout")
         event.enqueueWork(() -> {
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_DOOR.get(), RenderType.cutout());
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.GREEN_FLUORESCENT_DOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLUE_FLUORESCENT_DOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PINK_FLUORESCENT_DOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_FLUORESCENT_DOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_MELON_STEM.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), RenderType.cutout());
         });
@@ -64,13 +70,7 @@ public class ClientEventHandler {
         // Register color handlers for fluorescent melon stems
         // This mimics the vanilla melon stem coloration behavior
         event.register((state, level, pos, tintIndex) -> {
-            // Get the age property from the block state (0-7)
-            int age = state.getValue(BlockStateProperties.AGE_7);
-            
-            // Calculate color based on age - transition from fluorescent light green to mature fluorescent green
-            // Age 0: Fluorescent light green (#a2fea8)
-            // Age 7: Mature fluorescent green (more saturated)
-            
+            int age = state.getValue(BlockStateProperties.AGE_7); // Get the age property from the block state (0-7)
             // RGB values for interpolation
             int startR = 0xa2;
             int startG = 0xfe;
@@ -78,21 +78,13 @@ public class ClientEventHandler {
             int endR = 0x4a;
             int endG = 0xff;
             int endB = 0x52;
-
             // Interpolate between start and end colors based on age
             float progress = age / 7.0f;
-            
             int r = (int) (startR + (endR - startR) * progress);
             int g = (int) (startG + (endG - startG) * progress);
             int b = (int) (startB + (endB - startB) * progress);
-            
             return (r << 16) | (g << 8) | b;
         }, ModBlocks.FLUORESCENT_MELON_STEM.get());
-        
-        // Register the same color handler for attached melon stems
-        event.register((state, level, pos, tintIndex) -> {
-            // Attached stems are always fully mature (bright fluorescent cyan-green color)
-            return 0x00ff88; // Bright fluorescent cyan-green color for mature stems - more vibrant!
-        }, ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
+        event.register((state, level, pos, tintIndex) -> 0x00ff88, ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
     }
 }

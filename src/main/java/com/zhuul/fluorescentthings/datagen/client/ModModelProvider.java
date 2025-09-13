@@ -46,8 +46,14 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SEEDS.get(), ModelTemplates.FLAT_ITEM);
 
         //ingredients
-        itemModels.generateFlatItem(ModItems.FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.GREEN_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BLUE_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PINK_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.YELLOW_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.GREEN_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BLUE_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PINK_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.YELLOW_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORITE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
 
@@ -96,14 +102,20 @@ public class ModModelProvider extends ModelProvider {
 //        itemModels.generateFlatItem(ModItems.BAR_BRAWL_MUSIC_DISC.get(), ModelTemplates.FLAT_ITEM);
     }
 
-    /* BLOCKS */
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_LAMP.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
+
+        blockModels.createTrivialCube(ModBlocks.GREEN_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.BLUE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.PINK_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.YELLOW_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE.get());
 
         blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
         blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
@@ -127,9 +139,18 @@ public class ModModelProvider extends ModelProvider {
                 .stairs(ModBlocks.FLUORESCENT_BRICK_STAIRS.get())
                 .slab(ModBlocks.FLUORESCENT_BRICK_SLAB.get())
                 .wall(ModBlocks.FLUORESCENT_BRICK_WALL.get());
-        blockModels.family(ModBlocks.FLUORITE_BLOCK.get())
-                .door(ModBlocks.FLUORESCENT_DOOR.get())
-                .trapdoor(ModBlocks.FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.GREEN_FLUORITE_BLOCK.get())
+                .door(ModBlocks.GREEN_FLUORESCENT_DOOR.get())
+                .trapdoor(ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.BLUE_FLUORITE_BLOCK.get())
+                .door(ModBlocks.BLUE_FLUORESCENT_DOOR.get())
+                .trapdoor(ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.PINK_FLUORITE_BLOCK.get())
+                .door(ModBlocks.PINK_FLUORESCENT_DOOR.get())
+                .trapdoor(ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.YELLOW_FLUORITE_BLOCK.get())
+                .door(ModBlocks.YELLOW_FLUORESCENT_DOOR.get())
+                .trapdoor(ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get());
         blockModels.family(ModBlocks.FLUORESCENT_PLANKS.get())
                 .fence(ModBlocks.FLUORESCENT_WOODEN_FENCE.get())
                 .fenceGate(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get())
@@ -138,7 +159,6 @@ public class ModModelProvider extends ModelProvider {
                 .button(ModBlocks.FLUORESCENT_WOOD_BUTTON.get())
                 .pressurePlate(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
     }
-
 
     @Override
     protected @NotNull Stream<? extends Holder<Block>> getKnownBlocks() {

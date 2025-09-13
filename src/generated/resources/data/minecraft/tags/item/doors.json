@@ -1,5 +1,8 @@
 {
   "values": [
-    "fluorescentthings:fluorescent_door"
+    "fluorescentthings:fluorescent_door_green",
+    "fluorescentthings:fluorescent_door_blue",
+    "fluorescentthings:fluorescent_door_pink",
+    "fluorescentthings:fluorescent_door_yellow"
   ]
 }

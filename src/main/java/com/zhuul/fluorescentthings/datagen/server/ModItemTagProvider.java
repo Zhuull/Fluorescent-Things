@@ -9,7 +9,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -23,11 +22,38 @@ public class ModItemTagProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(ModTags.Items.TRANSFORMABLE_ITEMS).add(
-                ModItems.FLUORITE_DUST.get(),
-                ModItems.FLUORITE_GEM.get()
+                ModItems.GREEN_FLUORITE_DUST.get(),
+                ModItems.BLUE_FLUORITE_DUST.get(),
+                ModItems.PINK_FLUORITE_DUST.get(),
+                ModItems.YELLOW_FLUORITE_DUST.get(),
+                ModItems.GREEN_FLUORITE_GEM.get(),
+                ModItems.BLUE_FLUORITE_GEM.get(),
+                ModItems.PINK_FLUORITE_GEM.get(),
+                ModItems.YELLOW_FLUORITE_GEM.get()
         );
         tag(ModTags.Items.FLUORITE_REPAIRABLE).add(
-                ModItems.FLUORITE_GEM.get()
+                ModItems.GREEN_FLUORITE_GEM.get(),
+                ModItems.BLUE_FLUORITE_GEM.get(),
+                ModItems.PINK_FLUORITE_GEM.get(),
+                ModItems.YELLOW_FLUORITE_GEM.get()
+        );
+        tag(ModTags.Items.FLUORITE_GEM).add(
+                ModItems.GREEN_FLUORITE_GEM.get(),
+                ModItems.BLUE_FLUORITE_GEM.get(),
+                ModItems.PINK_FLUORITE_GEM.get(),
+                ModItems.YELLOW_FLUORITE_GEM.get()
+        );
+        tag(ModTags.Items.FLUORITE_DUST).add(
+                ModItems.GREEN_FLUORITE_DUST.get(),
+                ModItems.BLUE_FLUORITE_DUST.get(),
+                ModItems.PINK_FLUORITE_DUST.get(),
+                ModItems.YELLOW_FLUORITE_DUST.get()
+        );
+        tag(ModTags.Items.FLUORITE_BLOCK).add(
+                ModBlocks.GREEN_FLUORITE_BLOCK.asItem(),
+                ModBlocks.BLUE_FLUORITE_BLOCK.asItem(),
+                ModBlocks.PINK_FLUORITE_BLOCK.asItem(),
+                ModBlocks.YELLOW_FLUORITE_BLOCK.asItem()
         );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_WOOD.asItem()
@@ -56,10 +82,16 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
         );
         tag(ItemTags.DOORS).add(
-                ModBlocks.FLUORESCENT_DOOR.asItem()
+                ModBlocks.GREEN_FLUORESCENT_DOOR.asItem(),
+                ModBlocks.BLUE_FLUORESCENT_DOOR.asItem(),
+                ModBlocks.PINK_FLUORESCENT_DOOR.asItem(),
+                ModBlocks.YELLOW_FLUORESCENT_DOOR.asItem()
         );
         tag(ItemTags.TRAPDOORS).add(
-                ModBlocks.FLUORESCENT_TRAPDOOR.asItem()
+                ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.asItem(),
+                ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.asItem(),
+                ModBlocks.PINK_FLUORESCENT_TRAPDOOR.asItem(),
+                ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.asItem()
         );
         tag(ItemTags.BUTTONS).add(
                 ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem(),
@@ -125,7 +157,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORITE_BOOTS.get()
         );
         tag(ItemTags.TRIM_MATERIALS).add(
-                ModItems.FLUORITE_GEM.get()
+                ModItems.GREEN_FLUORITE_GEM.get(),
+                ModItems.BLUE_FLUORITE_GEM.get(),
+                ModItems.PINK_FLUORITE_GEM.get(),
+                ModItems.YELLOW_FLUORITE_GEM.get()
         );
         tag(ItemTags.PARROT_FOOD).add(
                 ModItems.FLUORESCENT_MELON_SEEDS.get()

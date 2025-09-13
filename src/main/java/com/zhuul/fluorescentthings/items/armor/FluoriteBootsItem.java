@@ -9,7 +9,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 public class FluoriteBootsItem extends ArmorItem {
     public FluoriteBootsItem(Properties properties) {
         super(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.BOOTS, properties
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );
     }

@@ -15,7 +15,7 @@ public class FluoriteBowItem extends BowItem {
         super(properties
                 .durability(500)
                 .enchantable(28)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );
     }

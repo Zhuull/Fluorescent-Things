@@ -8,7 +8,7 @@ import net.minecraft.world.item.Rarity;
 public class FluoriteHorsArmorItem extends AnimalArmorItem {
     public FluoriteHorsArmorItem(Properties properties) {
         super(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, BodyType.EQUESTRIAN, properties
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
                 .stacksTo(1)
                 .rarity(Rarity.RARE)
         );

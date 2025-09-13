@@ -1,7 +1,6 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -38,11 +37,26 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_BRICK_STAIRS.get(),
                 ModBlocks.FLUORESCENT_BRICK_SLAB.get(),
                 ModBlocks.FLUORESCENT_BRICK_WALL.get(),
-                ModBlocks.FLUORESCENT_DOOR.get(),
-                ModBlocks.FLUORESCENT_TRAPDOOR.get(),
-                ModBlocks.FLUORITE_ORE.get(),
-                ModBlocks.DEEPSLATE_FLUORITE_ORE.get(),
-                ModBlocks.FLUORITE_BLOCK.get(),
+                ModBlocks.GREEN_FLUORESCENT_DOOR.get(),
+                ModBlocks.BLUE_FLUORESCENT_DOOR.get(),
+                ModBlocks.PINK_FLUORESCENT_DOOR.get(),
+                ModBlocks.YELLOW_FLUORESCENT_DOOR.get(),
+                ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.GREEN_FLUORITE_ORE.get(),
+                ModBlocks.BLUE_FLUORITE_ORE.get(),
+                ModBlocks.PINK_FLUORITE_ORE.get(),
+                ModBlocks.YELLOW_FLUORITE_ORE.get(),
+                ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.GREEN_FLUORITE_BLOCK.get(),
+                ModBlocks.BLUE_FLUORITE_BLOCK.get(),
+                ModBlocks.PINK_FLUORITE_BLOCK.get(),
+                ModBlocks.YELLOW_FLUORITE_BLOCK.get(),
                 ModBlocks.FLUONETHERITE_BLOCK.get()
         );
         tag(BlockTags.MINEABLE_WITH_AXE).add(
@@ -77,11 +91,26 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_BRICK_WALL.get()
         );
         tag(BlockTags.NEEDS_IRON_TOOL).add(
-                ModBlocks.FLUORITE_ORE.get(),
-                ModBlocks.DEEPSLATE_FLUORITE_ORE.get(),
-                ModBlocks.FLUORITE_BLOCK.get(),
-                ModBlocks.FLUORESCENT_DOOR.get(),
-                ModBlocks.FLUORESCENT_TRAPDOOR.get()
+                ModBlocks.GREEN_FLUORITE_ORE.get(),
+                ModBlocks.BLUE_FLUORITE_ORE.get(),
+                ModBlocks.PINK_FLUORITE_ORE.get(),
+                ModBlocks.YELLOW_FLUORITE_ORE.get(),
+                ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE.get(),
+                ModBlocks.GREEN_FLUORITE_BLOCK.get(),
+                ModBlocks.BLUE_FLUORITE_BLOCK.get(),
+                ModBlocks.PINK_FLUORITE_BLOCK.get(),
+                ModBlocks.YELLOW_FLUORITE_BLOCK.get(),
+                ModBlocks.GREEN_FLUORESCENT_DOOR.get(),
+                ModBlocks.BLUE_FLUORESCENT_DOOR.get(),
+                ModBlocks.PINK_FLUORESCENT_DOOR.get(),
+                ModBlocks.YELLOW_FLUORESCENT_DOOR.get(),
+                ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get(),
+                ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get()
         );
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
                 ModBlocks.FLUONETHERITE_BLOCK.get()

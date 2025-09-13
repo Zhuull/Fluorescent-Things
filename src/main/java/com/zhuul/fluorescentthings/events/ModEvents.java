@@ -25,7 +25,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.brewing.PotionBrewEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
@@ -143,7 +142,10 @@ public class ModEvents {
     public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent e) {
         PotionBrewing.Builder builder = e.getBuilder();
 
-        builder.addMix(Potions.AWKWARD, ModItems.FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.GREEN_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.BLUE_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.PINK_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.YELLOW_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.REDSTONE, ModPotions.LONG_FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }

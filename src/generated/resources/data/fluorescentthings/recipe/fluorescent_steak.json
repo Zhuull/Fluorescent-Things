@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "fluorescentthings:fluorite_dust",
+    "#fluorescentthings:fluorite_dust",
     "minecraft:beef"
   ],
   "result": {

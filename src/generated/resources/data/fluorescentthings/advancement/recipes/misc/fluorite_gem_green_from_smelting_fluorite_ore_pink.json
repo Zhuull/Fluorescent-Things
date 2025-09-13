@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fluorite_ore_pink": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:fluorite_ore_pink"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorite_gem_green_from_smelting_fluorite_ore_pink"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fluorite_ore_pink"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorite_gem_green_from_smelting_fluorite_ore_pink"
+    ]
+  }
+}

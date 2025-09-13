@@ -1,9 +1,24 @@
 {
   "values": [
-    "fluorescentthings:fluorite_ore",
-    "fluorescentthings:deepslate_fluorite_ore",
-    "fluorescentthings:fluorite_block",
-    "fluorescentthings:fluorescent_door",
-    "fluorescentthings:fluorescent_trapdoor"
+    "fluorescentthings:fluorite_ore_green",
+    "fluorescentthings:fluorite_ore_blue",
+    "fluorescentthings:fluorite_ore_pink",
+    "fluorescentthings:fluorite_ore_yellow",
+    "fluorescentthings:deepslate_fluorite_ore_green",
+    "fluorescentthings:deepslate_fluorite_ore_blue",
+    "fluorescentthings:deepslate_fluorite_ore_pink",
+    "fluorescentthings:deepslate_fluorite_ore_yellow",
+    "fluorescentthings:fluorite_block_green",
+    "fluorescentthings:fluorite_block_blue",
+    "fluorescentthings:fluorite_block_pink",
+    "fluorescentthings:fluorite_block_yellow",
+    "fluorescentthings:fluorescent_door_green",
+    "fluorescentthings:fluorescent_door_blue",
+    "fluorescentthings:fluorescent_door_pink",
+    "fluorescentthings:fluorescent_door_yellow",
+    "fluorescentthings:fluorescent_trapdoor_green",
+    "fluorescentthings:fluorescent_trapdoor_blue",
+    "fluorescentthings:fluorescent_trapdoor_pink",
+    "fluorescentthings:fluorescent_trapdoor_yellow"
   ]
 }

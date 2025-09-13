@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_right_open",
-  "textures": {
-    "bottom": "fluorescentthings:block/fluorescent_door_bottom",
-    "top": "fluorescentthings:block/fluorescent_door_top"
-  }
-}

@@ -9,7 +9,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 public class FluoriteHelmetItem extends ModArmorItem {
     public FluoriteHelmetItem(Properties properties) {
         super(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.HELMET, properties
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
                 .rarity(Rarity.RARE)
         );
     }

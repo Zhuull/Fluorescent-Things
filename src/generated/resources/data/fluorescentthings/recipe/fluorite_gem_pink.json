@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fluorescentthings:fluorite_block_pink"
+  ],
+  "result": {
+    "count": 9,
+    "id": "fluorescentthings:fluorite_gem_pink"
+  }
+}

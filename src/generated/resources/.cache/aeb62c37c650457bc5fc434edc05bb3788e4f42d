@@ -1,11 +1,14 @@
-// 1.21.4	2025-09-08T23:02:41.8796372	Tags for minecraft:item mod id fluorescentthings
-b76498e4c66e3750408b95832a8f1be74502dd07 data/fluorescentthings/tags/item/fluorite_repairable.json
-47f97ef1395097ff4a0b18b56a000d1e9455d0c7 data/fluorescentthings/tags/item/transformable_items.json
+// 1.21.4	2025-09-13T17:40:45.3296808	Tags for minecraft:item mod id fluorescentthings
+1e838f93d809189df5129958272b328391a9569a data/fluorescentthings/tags/item/fluorite_block.json
+1b0bc7d9de3fd24f1d0ad3faa8158f2f3f32622c data/fluorescentthings/tags/item/fluorite_dust.json
+6e0eb880a081e443ec2da10a3f5c42f8fd242f64 data/fluorescentthings/tags/item/fluorite_gem.json
+6e0eb880a081e443ec2da10a3f5c42f8fd242f64 data/fluorescentthings/tags/item/fluorite_repairable.json
+19923bc9299a8ec60d5fdc382ecff042690f9fbd data/fluorescentthings/tags/item/transformable_items.json
 c5bd2e109aa386cc1c39dd8387edcce0a8962bf3 data/minecraft/tags/item/axes.json
 d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
 30c822fd25e24e24df91abf2ffae150324346f9f data/minecraft/tags/item/chest_armor.json
 da811edfaa3c886426a7d10ec52920f8e64a9ec6 data/minecraft/tags/item/chicken_food.json
-43d3a5db7e89b2698a11aa93c31677a2d0db20f5 data/minecraft/tags/item/doors.json
+3a8f0a560410f398eea39c0059e981880a42a0d9 data/minecraft/tags/item/doors.json
 8b40732445b3da1f6527ed161430b303977d0089 data/minecraft/tags/item/enchantable/armor.json
 260a2556016437b5fedd8a38274bcbe06121e5c0 data/minecraft/tags/item/enchantable/bow.json
 ee1c7d9e01a4da1c7f7346cd594879104d3e9731 data/minecraft/tags/item/foot_armor.json
@@ -21,9 +24,9 @@ b029fce21eb0075a21902ed8f228cfdb67f9f548 data/minecraft/tags/item/pickaxes.json
 14c86ff19bf6cae1c5e6574521e9a4b488f5cd74 data/minecraft/tags/item/stairs.json
 49f89b6b8ee12bc31822a32b8b12899d711249b9 data/minecraft/tags/item/stone_buttons.json
 388949eb628375314c4ef585eda45b437e2208bc data/minecraft/tags/item/swords.json
-246b02cca67146a6546f105581966a5135009287 data/minecraft/tags/item/trapdoors.json
+0c2858ef96c0ed8a6e2274a07192058ef9a4976f data/minecraft/tags/item/trapdoors.json
 4df73a82305b9eb61d960534e2d78f7ac75cabf0 data/minecraft/tags/item/trimmable_armor.json
-b76498e4c66e3750408b95832a8f1be74502dd07 data/minecraft/tags/item/trim_materials.json
+6e0eb880a081e443ec2da10a3f5c42f8fd242f64 data/minecraft/tags/item/trim_materials.json
 898de35e71a1961f0b56fe306c58101faaa6bb49 data/minecraft/tags/item/wooden_buttons.json
 d23655effe4a455ab9826eea0cc3eb3425c95823 data/minecraft/tags/item/wooden_pressure_plates.json
 05312d9ae6b55fa87b7f944dae6fde9b6a5dbe86 data/minecraft/tags/item/wooden_slabs.json

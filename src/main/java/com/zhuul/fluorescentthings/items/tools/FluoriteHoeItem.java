@@ -9,7 +9,7 @@ public class FluoriteHoeItem extends HoeItem {
     public FluoriteHoeItem(Properties properties) {
         super(ModToolTiers.FLUORESCENT, -3f, 0f, properties
                 .rarity(Rarity.RARE)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
         );
     }
 }

@@ -36,7 +36,10 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_SMOOTH_STONE,
             ModBlocks.FLUORESCENT_BRICKS,
             ModBlocks.FLUORESCENT_CHISELED_BRICKS,
-            ModBlocks.FLUORITE_BLOCK,
+            ModBlocks.GREEN_FLUORITE_BLOCK,
+            ModBlocks.BLUE_FLUORITE_BLOCK,
+            ModBlocks.PINK_FLUORITE_BLOCK,
+            ModBlocks.YELLOW_FLUORITE_BLOCK,
             ModBlocks.FLUONETHERITE_BLOCK,
             ModBlocks.FLUORESCENT_STAIRS,
             ModBlocks.FLUORESCENT_BRICK_SLAB,
@@ -45,8 +48,14 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_WOODEN_FENCE,
             ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE,
             ModBlocks.FLUORESCENT_BRICK_WALL,
-            ModBlocks.FLUORESCENT_DOOR,
-            ModBlocks.FLUORESCENT_TRAPDOOR,
+            ModBlocks.GREEN_FLUORESCENT_DOOR,
+            ModBlocks.BLUE_FLUORESCENT_DOOR,
+            ModBlocks.PINK_FLUORESCENT_DOOR,
+            ModBlocks.YELLOW_FLUORESCENT_DOOR,
+            ModBlocks.GREEN_FLUORESCENT_TRAPDOOR,
+            ModBlocks.BLUE_FLUORESCENT_TRAPDOOR,
+            ModBlocks.PINK_FLUORESCENT_TRAPDOOR,
+            ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR,
             ModBlocks.FLUORESCENT_SLAB,
             ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS,
             ModBlocks.FLUORESCENT_COBBLESTONE_SLAB,
@@ -62,8 +71,14 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> NATURAL_BLOCKS_LIST = List.of(
-            ModBlocks.FLUORITE_ORE,
-            ModBlocks.DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.GREEN_FLUORITE_ORE,
+            ModBlocks.BLUE_FLUORITE_ORE,
+            ModBlocks.PINK_FLUORITE_ORE,
+            ModBlocks.YELLOW_FLUORITE_ORE,
+            ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE,
             ModBlocks.FLUORESCENT_MELON,
             ModItems.FLUORESCENT_MELON_SEEDS
     );
@@ -108,8 +123,14 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> INGREDIENTS_BLOCKS_LIST = List.of(
-            ModItems.FLUORITE_DUST,
-            ModItems.FLUORITE_GEM,
+            ModItems.GREEN_FLUORITE_DUST,
+            ModItems.BLUE_FLUORITE_DUST,
+            ModItems.PINK_FLUORITE_DUST,
+            ModItems.YELLOW_FLUORITE_DUST,
+            ModItems.GREEN_FLUORITE_GEM,
+            ModItems.BLUE_FLUORITE_GEM,
+            ModItems.PINK_FLUORITE_GEM,
+            ModItems.YELLOW_FLUORITE_GEM,
             ModItems.FLUORESCENT_COAL,
             ModItems.FLUONETHERITE_INGOT,
             ModItems.FLUORITE_SMITHING_TEMPLATE

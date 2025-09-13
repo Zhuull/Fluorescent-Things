@@ -22,7 +22,7 @@ public class ModTrimMaterials {
     );
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
-        register(context, FLUORITE, ModItems.FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#90bea4").getOrThrow()));
+        register(context, FLUORITE, ModItems.GREEN_FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#90bea4").getOrThrow()));
     }
 
     private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> key, Item item, Style style) {

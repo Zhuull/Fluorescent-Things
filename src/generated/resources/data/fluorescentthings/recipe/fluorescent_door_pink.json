@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "fluorescent_gem",
+  "key": {
+    "#": "fluorescentthings:fluorite_gem_pink"
+  },
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "fluorescentthings:fluorescent_door_pink"
+  }
+}

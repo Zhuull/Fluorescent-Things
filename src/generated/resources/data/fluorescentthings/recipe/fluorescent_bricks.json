@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "fluorescentthings:fluorite_dust",
+    "#fluorescentthings:fluorite_dust",
     "minecraft:stone_bricks"
   ],
   "result": {

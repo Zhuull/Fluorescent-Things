@@ -42,7 +42,7 @@ public class HammerItem extends DiggerItem {
         return properties
                 .rarity(Rarity.RARE)
                 .enchantable(DEFAULT_ENCHANTABILITY)
-                .repairable(ModItems.FLUORITE_GEM.get());
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get());
     }
 
     public static List<BlockPos> getBlocksToMine(int range, BlockPos initialBlock, ServerPlayer player) {

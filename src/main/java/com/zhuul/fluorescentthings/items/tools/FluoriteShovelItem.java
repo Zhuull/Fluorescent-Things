@@ -9,7 +9,7 @@ public class FluoriteShovelItem extends ShovelItem {
     public FluoriteShovelItem(Properties properties) {
         super(ModToolTiers.FLUORESCENT, 1.5f, -3f, properties
                 .rarity(Rarity.RARE)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
         );
     }
 }

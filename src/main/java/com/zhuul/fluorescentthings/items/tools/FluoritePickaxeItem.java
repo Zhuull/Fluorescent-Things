@@ -9,7 +9,7 @@ public class FluoritePickaxeItem extends PickaxeItem {
     public FluoritePickaxeItem(Properties properties) {
         super(ModToolTiers.FLUORESCENT, 1.0f, -2.8f, properties
                 .rarity(Rarity.RARE)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
         );
     }
 }

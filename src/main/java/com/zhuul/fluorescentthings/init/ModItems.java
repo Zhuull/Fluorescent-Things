@@ -19,8 +19,16 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FluorescentThings.MOD_ID);
 
     //items
-    public static final DeferredItem<Item> FLUORITE_DUST = register("fluorite_dust", FluoriteDustItem::new);
-    public static final DeferredItem<Item> FLUORITE_GEM = register("fluorite_gem", FluoriteGemItem::new);
+    public static final DeferredItem<Item> GREEN_FLUORITE_DUST = register("fluorite_dust_green", FluoriteDustItem::new);
+    public static final DeferredItem<Item> BLUE_FLUORITE_DUST = register("fluorite_dust_blue", FluoriteDustItem::new);
+    public static final DeferredItem<Item> PINK_FLUORITE_DUST = register("fluorite_dust_pink", FluoriteDustItem::new);
+    public static final DeferredItem<Item> YELLOW_FLUORITE_DUST = register("fluorite_dust_yellow", FluoriteDustItem::new);
+
+    public static final DeferredItem<Item> GREEN_FLUORITE_GEM = register("fluorite_gem_green", FluoriteGemItem::new);
+    public static final DeferredItem<Item> BLUE_FLUORITE_GEM = register("fluorite_gem_blue", FluoriteGemItem::new);
+    public static final DeferredItem<Item> PINK_FLUORITE_GEM = register("fluorite_gem_pink", FluoriteGemItem::new);
+    public static final DeferredItem<Item> YELLOW_FLUORITE_GEM = register("fluorite_gem_yellow", FluoriteGemItem::new);
+
     public static final DeferredItem<Item> FLUORESCENT_COAL = register("fluorescent_coal", FluorescentCoalItem::new);
     public static final DeferredItem<Item> FLUONETHERITE_INGOT = register("fluonetherite_ingot", FluonetheriteIngotItem::new);
 

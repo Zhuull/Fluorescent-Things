@@ -10,7 +10,7 @@ public class FluoriteAxeItem extends AxeItem {
     public FluoriteAxeItem(Properties properties) {
         super(ModToolTiers.FLUORESCENT, 5.0f, -3f, properties
                 .rarity(Rarity.RARE)
-                .repairable(ModItems.FLUORITE_GEM.get())
+                .repairable(ModItems.GREEN_FLUORITE_GEM.get())
         );
     }
 }

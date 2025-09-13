@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.4,
+  "group": "fluorite_gem",
+  "ingredient": "fluorescentthings:fluorite_ore_green",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorite_gem_green"
+  }
+}

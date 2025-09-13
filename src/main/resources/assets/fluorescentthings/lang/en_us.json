@@ -36,10 +36,20 @@
 
   "block.fluorescentthings.fluorescent_door": "Fluorescent Door",
   "block.fluorescentthings.fluorescent_trapdoor": "Fluorescent Trapdoor",
-  
-  "block.fluorescentthings.fluorite_ore": "Fluorite Ore",
-  "block.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
-  "block.fluorescentthings.fluorite_block": "Block of Fluorite",
+
+  "block.fluorescentthings.fluorite_ore_green": "Green Fluorite Ore",
+  "block.fluorescentthings.fluorite_ore_blue": "Blue Fluorite Ore",
+  "block.fluorescentthings.fluorite_ore_pink": "Pink Fluorite Ore",
+  "block.fluorescentthings.fluorite_ore_yellow": "Yellow Fluorite Ore",
+  "block.fluorescentthings.deepslate_fluorite_ore_green": "Green Deepslate Fluorite Ore",
+  "block.fluorescentthings.deepslate_fluorite_ore_blue": "Blue Deepslate Fluorite Ore",
+  "block.fluorescentthings.deepslate_fluorite_ore_pink": "Pink Deepslate Fluorite Ore",
+  "block.fluorescentthings.deepslate_fluorite_ore_yellow": "Yellow Deepslate Fluorite Ore",
+  "block.fluorescentthings.fluorite_block_green": "Block of Green Fluorite",
+  "block.fluorescentthings.fluorite_block_blue": "Block of Blue Fluorite",
+  "block.fluorescentthings.fluorite_block_pink": "Block of Pink Fluorite",
+  "block.fluorescentthings.fluorite_block_yellow": "Block of Yellow Fluorite",
+
   "block.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
 
   "block.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
@@ -76,10 +86,21 @@
   "item.fluorescentthings.fluorescent_door": "Fluorescent Door",
   "item.fluorescentthings.fluorescent_trapdoor": "Fluorescent Trapdoor",
 
-  "item.fluorescentthings.fluorite_ore": "Fluorite Ore",
-  "item.fluorescentthings.fluorite_block": "Block of Fluorite",
+  "item.fluorescentthings.fluorite_ore_green": "Green Fluorite Ore",
+  "item.fluorescentthings.fluorite_ore_blue": "Blue Fluorite Ore",
+  "item.fluorescentthings.fluorite_ore_pink": "Pink Fluorite Ore",
+  "item.fluorescentthings.fluorite_ore_yellow": "Yellow Fluorite Ore",
+  "item.fluorescentthings.deepslate_fluorite_ore_green": "Green Deepslate Fluorite Ore",
+  "item.fluorescentthings.deepslate_fluorite_ore_blue": "Blue Deepslate Fluorite Ore",
+  "item.fluorescentthings.deepslate_fluorite_ore_pink": "Pink Deepslate Fluorite Ore",
+  "item.fluorescentthings.deepslate_fluorite_ore_yellow": "Yellow Deepslate Fluorite Ore",
+  "item.fluorescentthings.fluorite_block_green": "Block of Green Fluorite",
+  "item.fluorescentthings.fluorite_block_blue": "Block of Blue Fluorite",
+  "item.fluorescentthings.fluorite_block_pink": "Block of Pink Fluorite",
+  "item.fluorescentthings.fluorite_block_yellow": "Block of Yellow Fluorite",
+
   "item.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
-  "item.fluorescentthings.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
+
   "item.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
   "item.fluorescentthings.fluorescent_steak": "Fluorescent Steak",
@@ -91,8 +112,14 @@
   "item.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
   "item.fluorescentthings.fluorescent_melon_stem": "Fluorescent Melon Stem",
 
-  "item.fluorescentthings.fluorite_gem": "Fluorite Gem",
-  "item.fluorescentthings.fluorite_dust": "Fluorite Dust",
+  "item.fluorescentthings.fluorite_gem_green": "Green Fluorite Gem",
+  "item.fluorescentthings.fluorite_gem_blue": "Blue Fluorite Gem",
+  "item.fluorescentthings.fluorite_gem_pink": "Pink Fluorite Gem",
+  "item.fluorescentthings.fluorite_gem_yellow": "Yellow Fluorite Gem",
+  "item.fluorescentthings.fluorite_dust_green": "Green Fluorite Dust",
+  "item.fluorescentthings.fluorite_dust_blue": "Blue Fluorite Dust",
+  "item.fluorescentthings.fluorite_dust_pink": "Pink Fluorite Dust",
+  "item.fluorescentthings.fluorite_dust_yellow": "Yellow Fluorite Dust",
   "item.fluorescentthings.fluorescent_coal": "Fluorite Coal",
   "item.fluorescentthings.fluonetherite_ingot": "Fluonetherite Ingot",
 

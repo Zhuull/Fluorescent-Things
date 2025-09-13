@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "/": "minecraft:stick",
-    "g": "fluorescentthings:fluorite_gem"
+    "g": "fluorescentthings:fluorite_gem_green"
   },
   "pattern": [
     "ggg",

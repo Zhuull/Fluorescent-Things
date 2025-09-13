@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "fluorescentthings:fluorite_gem"
+            "items": "#fluorescentthings:fluorite_gem"
           }
         ]
       },
