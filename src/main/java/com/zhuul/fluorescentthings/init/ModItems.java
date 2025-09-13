@@ -31,7 +31,6 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORESCENT_BREAD = register("fluorescent_bread", FluorescentBreadItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SLICE = register("fluorescent_melon_slice", FluorescentMelonSliceItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SEEDS = register("fluorescent_melon_seeds", FluorescentMelonSeedsBlockItem::new);
-    public static final DeferredItem<Item> FLUORESCENT_WATER = register("fluorescent_water", FluorescentWaterItem::new);
 
     public static final DeferredItem<SwordItem> FLUORITE_SWORD = register("fluorite_sword", FluoriteSwordItem::new);
     public static final DeferredItem<PickaxeItem> FLUORITE_PICKAXE = register("fluorite_pickaxe", FluoritePickaxeItem::new);

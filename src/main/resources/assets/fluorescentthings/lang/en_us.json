@@ -83,8 +83,6 @@
   "item.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
   "item.fluorescentthings.fluorescent_steak": "Fluorescent Steak",
-  "item.fluorescentthings.fluorescent_water": "Fluorescent Water Bottle",
-  "item.fluorescentthings.fluorescent_water.effect.empty": "Fluorescent Water Bottle",
   "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
   "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
   "item.fluorescentthings.fluorescent_melon": "Fluorescent Melon",
@@ -129,7 +127,7 @@
   "tooltip.fluorescentthings.chisel.help": "§eSneak + Right click§r §7in the air to clear data§r",
   "tooltip.fluorescentthings.chisel.shift_up": "§7Press§r §eShift§r§7 for more Information§r",
   "tooltip.fluorescentthings.chisel.lastchange": "§7Last block changed§r %s §7at§r %s §r",
-  "tooltip.fluorescentthings.fluorite_bow.description": "§7Arrows fired from this bow apply a glowing effect for 3 seconds to the targets they hit§r",
+  "tooltip.fluorescentthings.fluorite_bow.description": "§7Arrows fired from this bow apply a §9glowing effect§r for 3 seconds to the targets they hit§r",
 
   "sounds.fluorescentthings.chisel_use" : "Chisel Used",
   "sounds.fluorescentthings.fluorite_block_break" : "Block break",
@@ -140,6 +138,14 @@
 
   "item.fluorescentthings.bar_brawl_music_disc": "Bar Brawl Music Disc",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bar Brawl (CC0)",
+
+  "item.minecraft.potion.effect.fluorescentthings_fluorescence_potion": "Potion of Fluorescence",
+  "item.minecraft.splash_potion.effect.fluorescentthings_fluorescence_potion": "Splash Potion of Fluorescence",
+  "item.minecraft.lingering_potion.effect.fluorescentthings_fluorescence_potion": "Lingering Potion of Fluorescence",
+  "item.minecraft.tipped_arrow.effect.fluorescentthings_fluorescence_potion": "Arrow of Fluorescence",
+
+  "painting.fluorescentthings.holy_fluorite.title": "Holy fluorite",
+  "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo"
 }

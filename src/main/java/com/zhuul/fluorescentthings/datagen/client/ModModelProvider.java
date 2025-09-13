@@ -62,7 +62,6 @@ public class ModModelProvider extends ModelProvider {
                 )
         );
 
-        itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COAL.get(), ModelTemplates.FLAT_ITEM);
 
         // combat

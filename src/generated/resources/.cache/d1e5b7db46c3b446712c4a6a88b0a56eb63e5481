@@ -1,5 +1,4 @@
-// 1.21.4	2025-09-08T23:02:41.8724534	My Recipes
-623d2d8aa73706f9df763c6b05877fc135d3cd13 data/fluorescentthings/advancement/recipes/brewing/fluorescent_water.json
+// 1.21.4	2025-09-12T23:31:22.0432184	My Recipes
 1f670d7b2213c2038f558b022b82429191fd6af1 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks.json
 06d982f6dbcedfef6a2c1f968d0c92c652c500c6 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_brick_slab.json
 f04d71bc0a0616b058d6addcb4bc9e5e5883d93f data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_brick_stairs.json
@@ -108,7 +107,6 @@ d6719acbdc7869475a5ff43db41b5dfa70fb7589 data/fluorescentthings/recipe/fluoresce
 1fb6924462cce57e2e502e78f17064d9e95ab666 data/fluorescentthings/recipe/fluorescent_stone_pressure_plate.json
 608bbae7e8e71fd23289534c503596deaa733e7f data/fluorescentthings/recipe/fluorescent_torch.json
 a41a2b773e03d9a739dd7395786c5b79b685b238 data/fluorescentthings/recipe/fluorescent_trapdoor.json
-4938a1b71171293bfa6cc1a9fb5081143a0ba5e8 data/fluorescentthings/recipe/fluorescent_water.json
 aafaa12a37ff0fb98ecf6cb8f8f5e58f602bbf2c data/fluorescentthings/recipe/fluorescent_wood.json
 f5a5b047182d049c2dcf31462a5866c613c7a0d1 data/fluorescentthings/recipe/fluorescent_wooden_fence.json
 9662f0619f320b6f1938f956b51799c59b86ba94 data/fluorescentthings/recipe/fluorescent_wooden_fence_gate.json

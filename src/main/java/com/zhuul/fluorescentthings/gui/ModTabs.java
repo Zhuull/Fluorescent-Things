@@ -104,8 +104,7 @@ public class ModTabs {
             ModItems.FLUORESCENT_STEAK,
             ModItems.FLUORESCENT_COOKED_STEAK,
             ModItems.FLUORESCENT_BREAD,
-            ModItems.FLUORESCENT_MELON_SLICE,
-            ModItems.FLUORESCENT_WATER
+            ModItems.FLUORESCENT_MELON_SLICE
     );
 
     private static final List<ItemLike> INGREDIENTS_BLOCKS_LIST = List.of(

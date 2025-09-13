@@ -72,14 +72,13 @@ public class ClientEventHandler {
             // Age 7: Mature fluorescent green (more saturated)
             
             // RGB values for interpolation
-            int startR = 0xa2; // Fluorescent light green red component
-            int startG = 0xfe; // Fluorescent light green green component  
-            int startB = 0xa8; // Fluorescent light green blue component
-            
-            int endR = 0x4a; // Mature fluorescent green red component
-            int endG = 0xff; // Mature fluorescent green green component
-            int endB = 0x52; // Mature fluorescent green blue component
-            
+            int startR = 0xa2;
+            int startG = 0xfe;
+            int startB = 0xa8;
+            int endR = 0x4a;
+            int endG = 0xff;
+            int endB = 0x52;
+
             // Interpolate between start and end colors based on age
             float progress = age / 7.0f;
             

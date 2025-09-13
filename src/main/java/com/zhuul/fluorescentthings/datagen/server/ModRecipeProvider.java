@@ -307,12 +307,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.COOKED_BEEF, 1)
                 .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
 
-        //fluorescent_water
-        shapeless(RecipeCategory.BREWING, ModItems.FLUORESCENT_WATER.get())
-                .requires(ModItems.FLUORITE_DUST, 1)
-                .requires(Items.POTION, 1)
-                .unlockedBy("has_fluorite_dust", has(ModItems.FLUORITE_DUST)).save(output);
-
         //fluorescent_wood
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get())
                 .requires(ModItems.FLUORITE_DUST, 1)

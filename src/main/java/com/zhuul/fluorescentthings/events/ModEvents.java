@@ -4,8 +4,10 @@ import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.effect.FluoEffect;
 import com.zhuul.fluorescentthings.effect.ModEffects;
+import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.FluoriteBowItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
+import com.zhuul.fluorescentthings.potion.ModPotions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -16,10 +18,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionBrewing;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.brewing.PotionBrewEvent;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -118,7 +125,7 @@ public class ModEvents {
             }
         }
     }
-    
+
     /**
      * Clean FluoEffect on Expire
      */
@@ -130,6 +137,15 @@ public class ModEvents {
                 FluoEffect.cleanupLightBlock(serverLevel, livingEntity);
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent e) {
+        PotionBrewing.Builder builder = e.getBuilder();
+
+        builder.addMix(Potions.AWKWARD, ModItems.FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.REDSTONE, ModPotions.LONG_FLUORESCENCE_POTION);
+        builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }
 
 }
