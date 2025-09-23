@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "fluorescent_gem",
+  "key": {
+    "#": "fluorescentthings:wernerite_gem"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "fluorescentthings:wernerite_trapdoor"
+  }
+}

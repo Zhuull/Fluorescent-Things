@@ -1,0 +1,8 @@
+{
+  "asset_id": "fluorescentthings:fluorescent",
+  "decal": false,
+  "description": {
+    "translate": "trim_pattern.fluorescentthings.fluorescent"
+  },
+  "template_item": "fluorescentthings:fluorescent_smithing_template"
+}

@@ -14,52 +14,52 @@ import java.util.EnumMap;
 
 public class ModArmorMaterials {
 
-    // ---------- FLUORITE ----------
-    public static ResourceKey<EquipmentAsset> GREEN_FLUORITE = ResourceKey.create(
+    // ---------- MINERALS ----------
+    public static ResourceKey<EquipmentAsset> AUTUNITE = ResourceKey.create(
             ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("equipment_asset")),
-            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "green_fluorite")
+            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "autunite")
     );
 
-    public static ResourceKey<EquipmentAsset> BLUE_FLUORITE = ResourceKey.create(
+    public static ResourceKey<EquipmentAsset> SCHEELITE = ResourceKey.create(
             ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("equipment_asset")),
-            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "blue_fluorite")
+            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "scheelite")
     );
 
-    public static ResourceKey<EquipmentAsset> PINK_FLUORITE = ResourceKey.create(
+    public static ResourceKey<EquipmentAsset> AGRELLITE = ResourceKey.create(
             ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("equipment_asset")),
-            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "pink_fluorite")
+            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "agrellite")
     );
 
-    public static ResourceKey<EquipmentAsset> YELLOW_FLUORITE = ResourceKey.create(
+    public static ResourceKey<EquipmentAsset> WERNERITE = ResourceKey.create(
             ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("equipment_asset")),
-            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "yellow_fluorite")
+            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "wernerite")
     );
 
-    public static final ArmorMaterial GREEN_FLUORITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
-            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getFluoriteArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE,
-            GREEN_FLUORITE
+    public static final ArmorMaterial AUTUNITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
+            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            AUTUNITE
     );
 
-    public static final ArmorMaterial BLUE_FLUORITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
-            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getFluoriteArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE,
-            BLUE_FLUORITE
+    public static final ArmorMaterial SCHEELITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
+            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            SCHEELITE
     );
 
-    public static final ArmorMaterial PINK_FLUORITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
-            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getFluoriteArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE,
-            PINK_FLUORITE
+    public static final ArmorMaterial AGRELLITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
+            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            AGRELLITE
     );
 
-    public static final ArmorMaterial YELLOW_FLUORITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
-            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getFluoriteArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE,
-            YELLOW_FLUORITE
+    public static final ArmorMaterial WERNERITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
+            Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            WERNERITE
     );
 
-    private static void getFluoriteArmorType(EnumMap<ArmorType, Integer> attribute) {
+    private static void getMineralArmorType(EnumMap<ArmorType, Integer> attribute) {
         attribute.put(ArmorType.BOOTS, 3);
         attribute.put(ArmorType.LEGGINGS, 6);
         attribute.put(ArmorType.CHESTPLATE, 8);
@@ -82,6 +82,6 @@ public class ModArmorMaterials {
                 attribute.put(ArmorType.HELMET, 3);
                 attribute.put(ArmorType.BODY, 11);
             }), 28, SoundEvents.ARMOR_EQUIP_NETHERITE,
-            3f, 0.1f, ModTags.Items.FLUORITE_REPAIRABLE, FLUONETHERITE);
+            3f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE, FLUONETHERITE);
 
 }

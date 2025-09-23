@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.4,
+  "group": "mineral_gem",
+  "ingredient": "fluorescentthings:scheelite_ore",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:autunite_gem"
+  }
+}

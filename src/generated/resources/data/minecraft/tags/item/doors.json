@@ -1,8 +1,8 @@
 {
   "values": [
-    "fluorescentthings:fluorescent_door_green",
-    "fluorescentthings:fluorescent_door_blue",
-    "fluorescentthings:fluorescent_door_pink",
-    "fluorescentthings:fluorescent_door_yellow"
+    "fluorescentthings:autunite_door",
+    "fluorescentthings:scheelite_door",
+    "fluorescentthings:agrellite_door",
+    "fluorescentthings:wernerite_door"
   ]
 }

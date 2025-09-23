@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "fluorescentthings:wernerite"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "fluorescentthings:wernerite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fluorescentthings:wernerite"
+      }
+    ]
+  }
+}

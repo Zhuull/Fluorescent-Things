@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "y": "fluorescentthings:wernerite_gem"
+  },
+  "pattern": [
+    "yyy",
+    "y y",
+    "y y"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:wernerite_leggings"
+  }
+}

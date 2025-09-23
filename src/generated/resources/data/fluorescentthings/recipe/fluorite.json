@@ -2,5 +2,5 @@
   "type": "minecraft:smithing_trim",
   "addition": "#minecraft:trim_materials",
   "base": "#minecraft:trimmable_armor",
-  "template": "fluorescentthings:fluorite_smithing_template"
+  "template": "fluorescentthings:fluorescent_smithing_template"
 }

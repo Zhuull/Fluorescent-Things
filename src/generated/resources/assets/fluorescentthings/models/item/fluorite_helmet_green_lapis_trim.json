@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "fluorescentthings:item/fluorite_helmet_green",
-    "layer1": "minecraft:trims/items/helmet_trim_lapis"
-  }
-}

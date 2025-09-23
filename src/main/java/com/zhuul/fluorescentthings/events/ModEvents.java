@@ -5,7 +5,7 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.effect.FluoEffect;
 import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.combat.FluoriteBowItem;
+import com.zhuul.fluorescentthings.items.combat.FluorescentBowItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import com.zhuul.fluorescentthings.potion.ModPotions;
 import net.minecraft.core.BlockPos;
@@ -38,8 +38,8 @@ import java.util.Set;
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID) //, bus = EventBusSubscriber.Bus.GAME)
 public class ModEvents {
     private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
-    protected static final String PLAYER_BOW_TAG = "fired_fluorite_arrow";
-    protected static final String ARROW_TAG = "is_fluorite_arrow";
+    protected static final String PLAYER_BOW_TAG = "fired_fluorescent_arrow";
+    protected static final String ARROW_TAG = "is_fluorescent_arrow";
 
     // Done with the help of https://github.com/CoFH/CoFHCore/blob/1.19.x/src/main/java/cofh/core/event/AreaEffectEvents.java
     // Don't be a jerk License
@@ -73,7 +73,7 @@ public class ModEvents {
     }
 
     @SubscribeEvent
-    public static void fluoriteBowProjectileHit(ProjectileImpactEvent e) {
+    public static void fluorescentBowProjectileHit(ProjectileImpactEvent e) {
         //check if projectile were thrown by a player
         if (e.getProjectile().getOwner() instanceof Player) {
             CompoundTag persistentData = e.getProjectile().getPersistentData();
@@ -83,7 +83,7 @@ public class ModEvents {
                     EntityHitResult entityHitResult = (EntityHitResult) e.getRayTraceResult();
                     if (entityHitResult.getEntity() instanceof LivingEntity livingEntity) {
                         //Only if the config is enabled
-                        if (Config.FLUORITE_BOW_APPLIES_GLOWING_EFFECT.get()) {
+                        if (Config.FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT.get()) {
                             livingEntity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
                         }
                     }
@@ -106,7 +106,7 @@ public class ModEvents {
     @SubscribeEvent
     public static void onBowShoot(ArrowLooseEvent e) {
         // Add a component to "tag" if a player is using a fluorite bow
-        if (e.getBow().getItem() instanceof FluoriteBowItem && e.getEntity() instanceof Player && e.hasAmmo()) {
+        if (e.getBow().getItem() instanceof FluorescentBowItem && e.getEntity() instanceof Player && e.hasAmmo()) {
             e.getEntity().getPersistentData().putBoolean(PLAYER_BOW_TAG, true);
         }
     }
@@ -142,10 +142,10 @@ public class ModEvents {
     public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent e) {
         PotionBrewing.Builder builder = e.getBuilder();
 
-        builder.addMix(Potions.AWKWARD, ModItems.GREEN_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
-        builder.addMix(Potions.AWKWARD, ModItems.BLUE_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
-        builder.addMix(Potions.AWKWARD, ModItems.PINK_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
-        builder.addMix(Potions.AWKWARD, ModItems.YELLOW_FLUORITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.AUTUNITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.SCHEELITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.AGRELLITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
+        builder.addMix(Potions.AWKWARD, ModItems.WERNERITE_DUST.get(), ModPotions.FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.REDSTONE, ModPotions.LONG_FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }

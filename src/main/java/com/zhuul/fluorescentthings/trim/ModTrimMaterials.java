@@ -16,16 +16,16 @@ import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import java.util.Map;
 
 public class ModTrimMaterials {
-    public static ResourceKey<TrimMaterial> GREEN_FLUORITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "green_fluorite"));
-    public static ResourceKey<TrimMaterial> BLUE_FLUORITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "blue_fluorite"));
-    public static ResourceKey<TrimMaterial> PINK_FLUORITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "pink_fluorite"));
-    public static ResourceKey<TrimMaterial> YELLOW_FLUORITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "yellow_fluorite"));
+    public static ResourceKey<TrimMaterial> AUTUNITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "autunite"));
+    public static ResourceKey<TrimMaterial> SCHEELITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "scheelite"));
+    public static ResourceKey<TrimMaterial> AGRELLITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "agrellite"));
+    public static ResourceKey<TrimMaterial> WERNERITE = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "wernerite"));
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
-        register(context, GREEN_FLUORITE, ModItems.GREEN_FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#4aff52").getOrThrow()));
-        register(context, BLUE_FLUORITE, ModItems.BLUE_FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#4a9eff").getOrThrow()));
-        register(context, PINK_FLUORITE, ModItems.PINK_FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#ff4a9e").getOrThrow()));
-        register(context, YELLOW_FLUORITE, ModItems.YELLOW_FLUORITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#ffff4a").getOrThrow()));
+        register(context, AUTUNITE, ModItems.AUTUNITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#4aff52").getOrThrow()));
+        register(context, SCHEELITE, ModItems.SCHEELITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#4a9eff").getOrThrow()));
+        register(context, AGRELLITE, ModItems.AGRELLITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#ff4a9e").getOrThrow()));
+        register(context, WERNERITE, ModItems.WERNERITE_GEM.get(), Style.EMPTY.withColor(TextColor.parseColor("#ffff4a").getOrThrow()));
     }
 
     private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> key, Item item, Style style) {

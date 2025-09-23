@@ -36,10 +36,10 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_SMOOTH_STONE,
             ModBlocks.FLUORESCENT_BRICKS,
             ModBlocks.FLUORESCENT_CHISELED_BRICKS,
-            ModBlocks.GREEN_FLUORITE_BLOCK,
-            ModBlocks.BLUE_FLUORITE_BLOCK,
-            ModBlocks.PINK_FLUORITE_BLOCK,
-            ModBlocks.YELLOW_FLUORITE_BLOCK,
+            ModBlocks.AUTUNITE_BLOCK,
+            ModBlocks.SCHEELITE_BLOCK,
+            ModBlocks.AGRELLITE_BLOCK,
+            ModBlocks.WERNERITE_BLOCK,
             ModBlocks.FLUONETHERITE_BLOCK,
             ModBlocks.FLUORESCENT_STAIRS,
             ModBlocks.FLUORESCENT_BRICK_SLAB,
@@ -48,14 +48,14 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_WOODEN_FENCE,
             ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE,
             ModBlocks.FLUORESCENT_BRICK_WALL,
-            ModBlocks.GREEN_FLUORESCENT_DOOR,
-            ModBlocks.BLUE_FLUORESCENT_DOOR,
-            ModBlocks.PINK_FLUORESCENT_DOOR,
-            ModBlocks.YELLOW_FLUORESCENT_DOOR,
-            ModBlocks.GREEN_FLUORESCENT_TRAPDOOR,
-            ModBlocks.BLUE_FLUORESCENT_TRAPDOOR,
-            ModBlocks.PINK_FLUORESCENT_TRAPDOOR,
-            ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR,
+            ModBlocks.AUTUNITE_DOOR,
+            ModBlocks.SCHEELITE_DOOR,
+            ModBlocks.AGRELLITE_DOOR,
+            ModBlocks.WERNERITE_DOOR,
+            ModBlocks.AUTUNITE_TRAPDOOR,
+            ModBlocks.SCHEELITE_TRAPDOOR,
+            ModBlocks.AGRELLITE_TRAPDOOR,
+            ModBlocks.WERNERITE_TRAPDOOR,
             ModBlocks.FLUORESCENT_SLAB,
             ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS,
             ModBlocks.FLUORESCENT_COBBLESTONE_SLAB,
@@ -77,14 +77,14 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> NATURAL_BLOCKS_LIST = List.of(
-            ModBlocks.GREEN_FLUORITE_ORE,
-            ModBlocks.BLUE_FLUORITE_ORE,
-            ModBlocks.PINK_FLUORITE_ORE,
-            ModBlocks.YELLOW_FLUORITE_ORE,
-            ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE,
-            ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE,
-            ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE,
-            ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE,
+            ModBlocks.AUTUNITE_ORE,
+            ModBlocks.SCHEELITE_ORE,
+            ModBlocks.AGRELLITE_ORE,
+            ModBlocks.WERNERITE_ORE,
+            ModBlocks.DEEPSLATE_AUTUNITE_ORE,
+            ModBlocks.DEEPSLATE_SCHEELITE_ORE,
+            ModBlocks.DEEPSLATE_AGRELLITE_ORE,
+            ModBlocks.DEEPSLATE_WERNERITE_ORE,
             ModBlocks.FLUORESCENT_MELON,
             ModItems.FLUORESCENT_MELON_SEEDS
     );
@@ -97,41 +97,41 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> TOOLS_BLOCKS_LIST = List.of(
-            ModItems.FLUORITE_CHISEL,
-            ModItems.FLUORITE_PICKAXE,
-            ModItems.FLUORITE_SHOVEL,
-            ModItems.FLUORITE_HOE,
-            ModItems.FLUORITE_AXE,
-            ModItems.FLUORITE_HAMER,
-            ModItems.FLUORITE_NETHERITE_HAMER
+            ModItems.AUTUNITE_CHISEL,
+            ModItems.AUTUNITE_PICKAXE,
+            ModItems.AUTUNITE_SHOVEL,
+            ModItems.AUTUNITE_HOE,
+            ModItems.AUTUNITE_AXE,
+            ModItems.AUTUNITE_HAMER,
+            ModItems.AUTUNITE_NETHERITE_HAMER
     );
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(
-            ModItems.FLUORITE_SWORD,
-            ModItems.FLUORITE_AXE,
-            ModItems.GREEN_FLUORITE_HELMET,
-            ModItems.GREEN_FLUORITE_CHESTPLATE,
-            ModItems.GREEN_FLUORITE_LEGGINGS,
-            ModItems.GREEN_FLUORITE_BOOTS,
-            ModItems.BLUE_FLUORITE_HELMET,
-            ModItems.BLUE_FLUORITE_CHESTPLATE,
-            ModItems.BLUE_FLUORITE_LEGGINGS,
-            ModItems.BLUE_FLUORITE_BOOTS,
-            ModItems.PINK_FLUORITE_HELMET,
-            ModItems.PINK_FLUORITE_CHESTPLATE,
-            ModItems.PINK_FLUORITE_LEGGINGS,
-            ModItems.PINK_FLUORITE_BOOTS,
-            ModItems.YELLOW_FLUORITE_HELMET,
-            ModItems.YELLOW_FLUORITE_CHESTPLATE,
-            ModItems.YELLOW_FLUORITE_LEGGINGS,
-            ModItems.YELLOW_FLUORITE_BOOTS,
+            ModItems.AUTUNITE_SWORD,
+            ModItems.AUTUNITE_AXE,
+            ModItems.AUTUNITE_HELMET,
+            ModItems.AUTUNITE_CHESTPLATE,
+            ModItems.AUTUNITE_LEGGINGS,
+            ModItems.AUTUNITE_BOOTS,
+            ModItems.SCHEELITE_HELMET,
+            ModItems.SCHEELITE_CHESTPLATE,
+            ModItems.SCHEELITE_LEGGINGS,
+            ModItems.SCHEELITE_BOOTS,
+            ModItems.AGRELLITE_HELMET,
+            ModItems.AGRELLITE_CHESTPLATE,
+            ModItems.AGRELLITE_LEGGINGS,
+            ModItems.AGRELLITE_BOOTS,
+            ModItems.WERNERITE_HELMET,
+            ModItems.WERNERITE_CHESTPLATE,
+            ModItems.WERNERITE_LEGGINGS,
+            ModItems.WERNERITE_BOOTS,
             ModItems.FLUONETHERITE_HELMET,
             ModItems.FLUONETHERITE_CHESTPLATE,
             ModItems.FLUONETHERITE_LEGGINGS,
             ModItems.FLUONETHERITE_BOOTS,
-            ModItems.FLUORITE_HORSE_ARMOR,
-            ModItems.FLUORITE_SMITHING_TEMPLATE,
-            ModItems.FLUORITE_BOW
+            ModItems.AUTUNITE_HORSE_ARMOR,
+            ModItems.FLUORESCENT_SMITHING_TEMPLATE,
+            ModItems.FLUORESCENT_BOW
     );
 
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(
@@ -142,17 +142,17 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> INGREDIENTS_BLOCKS_LIST = List.of(
-            ModItems.GREEN_FLUORITE_DUST,
-            ModItems.BLUE_FLUORITE_DUST,
-            ModItems.PINK_FLUORITE_DUST,
-            ModItems.YELLOW_FLUORITE_DUST,
-            ModItems.GREEN_FLUORITE_GEM,
-            ModItems.BLUE_FLUORITE_GEM,
-            ModItems.PINK_FLUORITE_GEM,
-            ModItems.YELLOW_FLUORITE_GEM,
+            ModItems.AUTUNITE_DUST,
+            ModItems.SCHEELITE_DUST,
+            ModItems.AGRELLITE_DUST,
+            ModItems.WERNERITE_DUST,
+            ModItems.AUTUNITE_GEM,
+            ModItems.SCHEELITE_GEM,
+            ModItems.AGRELLITE_GEM,
+            ModItems.WERNERITE_GEM,
             ModItems.FLUORESCENT_COAL,
             ModItems.FLUONETHERITE_INGOT,
-            ModItems.FLUORITE_SMITHING_TEMPLATE
+            ModItems.FLUORESCENT_SMITHING_TEMPLATE
     );
 
     private static final List<ItemLike> SPAWN_EGGS_BLOCKS_LIST = List.of(

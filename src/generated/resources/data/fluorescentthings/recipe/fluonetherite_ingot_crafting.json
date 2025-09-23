@@ -3,9 +3,9 @@
   "category": "misc",
   "ingredients": [
     "minecraft:netherite_ingot",
-    "#fluorescentthings:fluorite_gem",
-    "#fluorescentthings:fluorite_gem",
-    "#fluorescentthings:fluorite_gem"
+    "#fluorescentthings:mineral_gem",
+    "#fluorescentthings:mineral_gem",
+    "#fluorescentthings:mineral_gem"
   ],
   "result": {
     "count": 1,

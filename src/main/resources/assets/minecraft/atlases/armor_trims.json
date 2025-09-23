@@ -40,8 +40,8 @@
         "trims/entity/humanoid_leggings/flow",
         "trims/entity/humanoid/bolt",
         "trims/entity/humanoid_leggings/bolt",
-        "fluorescentthings:trims/entity/humanoid/fluorite",
-        "fluorescentthings:trims/entity/humanoid_leggings/fluorite"
+        "fluorescentthings:trims/entity/humanoid/fluorescent",
+        "fluorescentthings:trims/entity/humanoid_leggings/fluorescent"
       ],
       "palette_key": "trims/color_palettes/trim_palette",
       "permutations": {
@@ -59,10 +59,10 @@
         "gold_darker": "trims/color_palettes/gold_darker",
         "diamond_darker": "trims/color_palettes/diamond_darker",
         "netherite_darker": "trims/color_palettes/netherite_darker",
-        "green_fluorite": "fluorescentthings:trims/color_palettes/green_fluorite",
-        "blue_fluorite": "fluorescentthings:trims/color_palettes/blue_fluorite",
-        "pink_fluorite": "fluorescentthings:trims/color_palettes/pink_fluorite",
-        "yellow_fluorite": "fluorescentthings:trims/color_palettes/yellow_fluorite"
+        "autunite": "fluorescentthings:trims/color_palettes/autunite",
+        "scheelite": "fluorescentthings:trims/color_palettes/scheelite",
+        "agrellite": "fluorescentthings:trims/color_palettes/agrellite",
+        "wernerite": "fluorescentthings:trims/color_palettes/wernerite"
       }
     }
   ]

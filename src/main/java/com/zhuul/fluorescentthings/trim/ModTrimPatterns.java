@@ -17,11 +17,11 @@ public class ModTrimPatterns {
 
     public static ResourceKey<TrimPattern> FLUORITE = ResourceKey.create(
             Registries.TRIM_PATTERN,
-            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "fluorite")
+            ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "fluorescent")
     );
 
     public static void bootstrap(BootstrapContext<TrimPattern> context) {
-        register(context, ModItems.FLUORITE_SMITHING_TEMPLATE, FLUORITE);
+        register(context, ModItems.FLUORESCENT_SMITHING_TEMPLATE, FLUORITE);
     }
 
     private static void register(BootstrapContext<TrimPattern> context, DeferredItem<Item> item, ResourceKey<TrimPattern> key) {

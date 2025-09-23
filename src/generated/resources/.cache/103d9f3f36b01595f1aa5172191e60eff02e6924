@@ -1,6 +1,6 @@
-// 1.21.4	2025-09-13T18:20:49.0100307	Registries
-ab1c9ff032d05590f2dfddc324898aace1bde94e data/fluorescentthings/trim_material/blue_fluorite.json
-e0c5e81c3d81e62cede36083d0b986752ac8ca59 data/fluorescentthings/trim_material/green_fluorite.json
-7764b8fe7cb1bb73e116880ee7ca564568a7eb3a data/fluorescentthings/trim_material/pink_fluorite.json
-3cfe3a27fd30d20f093e5b5f6cffb08e55b7d042 data/fluorescentthings/trim_material/yellow_fluorite.json
-5e98ddfa86cdf458bdb3f6b50a74ec3781782278 data/fluorescentthings/trim_pattern/fluorite.json
+// 1.21.4	2025-09-23T18:31:54.5589556	Registries
+d2463bb74500bda5e4facac91cfc467d83379589 data/fluorescentthings/trim_material/agrellite.json
+b4f0bac248165a4b25caff4b503b4df9cfc2e4e0 data/fluorescentthings/trim_material/autunite.json
+dbfb7d937afc3d5a7a093503982549c349a84707 data/fluorescentthings/trim_material/scheelite.json
+b5af189e776c3a2a3aa854eec2b44458e7b7c507 data/fluorescentthings/trim_material/wernerite.json
+6eefc1d9c2ee30b23ed7bf160017bac4fcd7b20e data/fluorescentthings/trim_pattern/fluorescent.json

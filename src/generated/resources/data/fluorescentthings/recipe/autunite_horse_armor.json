@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "fluorescentthings:autunite_gem"
+  },
+  "pattern": [
+    "g g",
+    "ggg",
+    "g g"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:autunite_horse_armor"
+  }
+}

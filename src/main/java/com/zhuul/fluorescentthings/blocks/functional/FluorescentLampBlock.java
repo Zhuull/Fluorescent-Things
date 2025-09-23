@@ -27,10 +27,4 @@ public class FluorescentLampBlock extends Block {
                 .isRedstoneConductor(ModBlocks::never)
         );
     }
-
-    @Override
-    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.fluorescent_lamp.tooltip"));
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
 }

@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.blocks.ingredients;
 
 import com.zhuul.fluorescentthings.Config;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;

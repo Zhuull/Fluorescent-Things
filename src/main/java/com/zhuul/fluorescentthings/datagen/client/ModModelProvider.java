@@ -46,22 +46,22 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SEEDS.get(), ModelTemplates.FLAT_ITEM);
 
         //ingredients
-        itemModels.generateFlatItem(ModItems.GREEN_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.BLUE_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.PINK_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.YELLOW_FLUORITE_DUST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.GREEN_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.BLUE_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.PINK_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.YELLOW_FLUORITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_GEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
 
         //tools
-//        itemModels.generateFlatItem(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        ItemModel.Unbaked unbakedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.FLUORITE_CHISEL.get(), ModelTemplates.FLAT_ITEM));
-        ItemModel.Unbaked unbakedUsedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.FLUORITE_CHISEL.get(), "_used", ModelTemplates.FLAT_ITEM));
-        itemModels.itemModelOutput.register(ModItems.FLUORITE_CHISEL.get(),
+//        itemModels.generateFlatItem(ModItems.AUTUNITE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        ItemModel.Unbaked unbakedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.AUTUNITE_CHISEL.get(), ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked unbakedUsedChisel = ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.AUTUNITE_CHISEL.get(), "_used", ModelTemplates.FLAT_ITEM));
+        itemModels.itemModelOutput.register(ModItems.AUTUNITE_CHISEL.get(),
                 new ClientItem(
                         new ConditionalItemModel.Unbaked(new HasComponent(ModDataComponents.COORDINATES.get(), false), unbakedUsedChisel, unbakedChisel),
                         new ClientItem.Properties(false)
@@ -71,42 +71,42 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_COAL.get(), ModelTemplates.FLAT_ITEM);
 
         // combat
-        itemModels.generateFlatItem(ModItems.FLUORITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORITE_NETHERITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_NETHERITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
-        itemModels.generateFlatItem(ModItems.FLUORITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
 
-        itemModels.createFlatItemModel(ModItems.FLUORITE_BOW.get(), ModelTemplates.BOW);
-        itemModels.generateBow(ModItems.FLUORITE_BOW.get());
+        itemModels.createFlatItemModel(ModItems.FLUORESCENT_BOW.get(), ModelTemplates.BOW);
+        itemModels.generateBow(ModItems.FLUORESCENT_BOW.get());
 
-        // GREEN FLUORITE ARMOR
-        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_HELMET.get(), ModArmorMaterials.GREEN_FLUORITE, "helmet", false);
-        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.GREEN_FLUORITE, "chestplate", false);
-        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_LEGGINGS.get(), ModArmorMaterials.GREEN_FLUORITE, "leggings", false);
-        itemModels.generateTrimmableItem(ModItems.GREEN_FLUORITE_BOOTS.get(), ModArmorMaterials.GREEN_FLUORITE, "boots", false);
+        // AUTUNITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.AUTUNITE_HELMET.get(), ModArmorMaterials.AUTUNITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.AUTUNITE_CHESTPLATE.get(), ModArmorMaterials.AUTUNITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.AUTUNITE_LEGGINGS.get(), ModArmorMaterials.AUTUNITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.AUTUNITE_BOOTS.get(), ModArmorMaterials.AUTUNITE, "boots", false);
 
-        // BLUE FLUORITE ARMOR
-        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_HELMET.get(), ModArmorMaterials.BLUE_FLUORITE, "helmet", false);
-        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.BLUE_FLUORITE, "chestplate", false);
-        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_LEGGINGS.get(), ModArmorMaterials.BLUE_FLUORITE, "leggings", false);
-        itemModels.generateTrimmableItem(ModItems.BLUE_FLUORITE_BOOTS.get(), ModArmorMaterials.BLUE_FLUORITE, "boots", false);
+        // SCHEELITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.SCHEELITE_HELMET.get(), ModArmorMaterials.SCHEELITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.SCHEELITE_CHESTPLATE.get(), ModArmorMaterials.SCHEELITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.SCHEELITE_LEGGINGS.get(), ModArmorMaterials.SCHEELITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.SCHEELITE_BOOTS.get(), ModArmorMaterials.SCHEELITE, "boots", false);
 
-        // PINK FLUORITE ARMOR
-        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_HELMET.get(), ModArmorMaterials.PINK_FLUORITE, "helmet", false);
-        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.PINK_FLUORITE, "chestplate", false);
-        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_LEGGINGS.get(), ModArmorMaterials.PINK_FLUORITE, "leggings", false);
-        itemModels.generateTrimmableItem(ModItems.PINK_FLUORITE_BOOTS.get(), ModArmorMaterials.PINK_FLUORITE, "boots", false);
+        // AGRELLITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.AGRELLITE_HELMET.get(), ModArmorMaterials.AGRELLITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.AGRELLITE_CHESTPLATE.get(), ModArmorMaterials.AGRELLITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.AGRELLITE_LEGGINGS.get(), ModArmorMaterials.AGRELLITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.AGRELLITE_BOOTS.get(), ModArmorMaterials.AGRELLITE, "boots", false);
 
-        // YELLOW FLUORITE ARMOR
-        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_HELMET.get(), ModArmorMaterials.YELLOW_FLUORITE, "helmet", false);
-        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_CHESTPLATE.get(), ModArmorMaterials.YELLOW_FLUORITE, "chestplate", false);
-        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_LEGGINGS.get(), ModArmorMaterials.YELLOW_FLUORITE, "leggings", false);
-        itemModels.generateTrimmableItem(ModItems.YELLOW_FLUORITE_BOOTS.get(), ModArmorMaterials.YELLOW_FLUORITE, "boots", false);
+        // WERNERITE ARMOR
+        itemModels.generateTrimmableItem(ModItems.WERNERITE_HELMET.get(), ModArmorMaterials.WERNERITE, "helmet", false);
+        itemModels.generateTrimmableItem(ModItems.WERNERITE_CHESTPLATE.get(), ModArmorMaterials.WERNERITE, "chestplate", false);
+        itemModels.generateTrimmableItem(ModItems.WERNERITE_LEGGINGS.get(), ModArmorMaterials.WERNERITE, "leggings", false);
+        itemModels.generateTrimmableItem(ModItems.WERNERITE_BOOTS.get(), ModArmorMaterials.WERNERITE, "boots", false);
 
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
@@ -127,14 +127,14 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
 
-        blockModels.createTrivialCube(ModBlocks.GREEN_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.BLUE_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.PINK_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.YELLOW_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.AUTUNITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.SCHEELITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.AGRELLITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.WERNERITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_AUTUNITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_SCHEELITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_AGRELLITE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_WERNERITE_ORE.get());
 
         blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
         blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
@@ -158,18 +158,18 @@ public class ModModelProvider extends ModelProvider {
                 .stairs(ModBlocks.FLUORESCENT_BRICK_STAIRS.get())
                 .slab(ModBlocks.FLUORESCENT_BRICK_SLAB.get())
                 .wall(ModBlocks.FLUORESCENT_BRICK_WALL.get());
-        blockModels.family(ModBlocks.GREEN_FLUORITE_BLOCK.get())
-                .door(ModBlocks.GREEN_FLUORESCENT_DOOR.get())
-                .trapdoor(ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get());
-        blockModels.family(ModBlocks.BLUE_FLUORITE_BLOCK.get())
-                .door(ModBlocks.BLUE_FLUORESCENT_DOOR.get())
-                .trapdoor(ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get());
-        blockModels.family(ModBlocks.PINK_FLUORITE_BLOCK.get())
-                .door(ModBlocks.PINK_FLUORESCENT_DOOR.get())
-                .trapdoor(ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get());
-        blockModels.family(ModBlocks.YELLOW_FLUORITE_BLOCK.get())
-                .door(ModBlocks.YELLOW_FLUORESCENT_DOOR.get())
-                .trapdoor(ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get());
+        blockModels.family(ModBlocks.AUTUNITE_BLOCK.get())
+                .door(ModBlocks.AUTUNITE_DOOR.get())
+                .trapdoor(ModBlocks.AUTUNITE_TRAPDOOR.get());
+        blockModels.family(ModBlocks.SCHEELITE_BLOCK.get())
+                .door(ModBlocks.SCHEELITE_DOOR.get())
+                .trapdoor(ModBlocks.SCHEELITE_TRAPDOOR.get());
+        blockModels.family(ModBlocks.AGRELLITE_BLOCK.get())
+                .door(ModBlocks.AGRELLITE_DOOR.get())
+                .trapdoor(ModBlocks.AGRELLITE_TRAPDOOR.get());
+        blockModels.family(ModBlocks.WERNERITE_BLOCK.get())
+                .door(ModBlocks.WERNERITE_DOOR.get())
+                .trapdoor(ModBlocks.WERNERITE_TRAPDOOR.get());
         blockModels.family(ModBlocks.FLUORESCENT_PLANKS.get())
                 .fence(ModBlocks.FLUORESCENT_WOODEN_FENCE.get())
                 .fenceGate(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get())

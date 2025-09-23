@@ -22,38 +22,38 @@ public class ModItemTagProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(ModTags.Items.TRANSFORMABLE_ITEMS).add(
-                ModItems.GREEN_FLUORITE_DUST.get(),
-                ModItems.BLUE_FLUORITE_DUST.get(),
-                ModItems.PINK_FLUORITE_DUST.get(),
-                ModItems.YELLOW_FLUORITE_DUST.get(),
-                ModItems.GREEN_FLUORITE_GEM.get(),
-                ModItems.BLUE_FLUORITE_GEM.get(),
-                ModItems.PINK_FLUORITE_GEM.get(),
-                ModItems.YELLOW_FLUORITE_GEM.get()
+                ModItems.AUTUNITE_DUST.get(),
+                ModItems.SCHEELITE_DUST.get(),
+                ModItems.AGRELLITE_DUST.get(),
+                ModItems.WERNERITE_DUST.get(),
+                ModItems.AUTUNITE_GEM.get(),
+                ModItems.SCHEELITE_GEM.get(),
+                ModItems.AGRELLITE_GEM.get(),
+                ModItems.WERNERITE_GEM.get()
         );
-        tag(ModTags.Items.FLUORITE_REPAIRABLE).add(
-                ModItems.GREEN_FLUORITE_GEM.get(),
-                ModItems.BLUE_FLUORITE_GEM.get(),
-                ModItems.PINK_FLUORITE_GEM.get(),
-                ModItems.YELLOW_FLUORITE_GEM.get()
+        tag(ModTags.Items.MINERAL_REPAIRABLE).add(
+                ModItems.AUTUNITE_GEM.get(),
+                ModItems.SCHEELITE_GEM.get(),
+                ModItems.AGRELLITE_GEM.get(),
+                ModItems.WERNERITE_GEM.get()
         );
-        tag(ModTags.Items.FLUORITE_GEM).add(
-                ModItems.GREEN_FLUORITE_GEM.get(),
-                ModItems.BLUE_FLUORITE_GEM.get(),
-                ModItems.PINK_FLUORITE_GEM.get(),
-                ModItems.YELLOW_FLUORITE_GEM.get()
+        tag(ModTags.Items.MINERAL_GEM).add(
+                ModItems.AUTUNITE_GEM.get(),
+                ModItems.SCHEELITE_GEM.get(),
+                ModItems.AGRELLITE_GEM.get(),
+                ModItems.WERNERITE_GEM.get()
         );
-        tag(ModTags.Items.FLUORITE_DUST).add(
-                ModItems.GREEN_FLUORITE_DUST.get(),
-                ModItems.BLUE_FLUORITE_DUST.get(),
-                ModItems.PINK_FLUORITE_DUST.get(),
-                ModItems.YELLOW_FLUORITE_DUST.get()
+        tag(ModTags.Items.MINERAL_DUST).add(
+                ModItems.AUTUNITE_DUST.get(),
+                ModItems.SCHEELITE_DUST.get(),
+                ModItems.AGRELLITE_DUST.get(),
+                ModItems.WERNERITE_DUST.get()
         );
-        tag(ModTags.Items.FLUORITE_BLOCK).add(
-                ModBlocks.GREEN_FLUORITE_BLOCK.asItem(),
-                ModBlocks.BLUE_FLUORITE_BLOCK.asItem(),
-                ModBlocks.PINK_FLUORITE_BLOCK.asItem(),
-                ModBlocks.YELLOW_FLUORITE_BLOCK.asItem()
+        tag(ModTags.Items.MINERAL_BLOCK).add(
+                ModBlocks.AUTUNITE_BLOCK.asItem(),
+                ModBlocks.SCHEELITE_BLOCK.asItem(),
+                ModBlocks.AGRELLITE_BLOCK.asItem(),
+                ModBlocks.WERNERITE_BLOCK.asItem()
         );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_WOOD.asItem()
@@ -82,16 +82,16 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
         );
         tag(ItemTags.DOORS).add(
-                ModBlocks.GREEN_FLUORESCENT_DOOR.asItem(),
-                ModBlocks.BLUE_FLUORESCENT_DOOR.asItem(),
-                ModBlocks.PINK_FLUORESCENT_DOOR.asItem(),
-                ModBlocks.YELLOW_FLUORESCENT_DOOR.asItem()
+                ModBlocks.AUTUNITE_DOOR.asItem(),
+                ModBlocks.SCHEELITE_DOOR.asItem(),
+                ModBlocks.AGRELLITE_DOOR.asItem(),
+                ModBlocks.WERNERITE_DOOR.asItem()
         );
         tag(ItemTags.TRAPDOORS).add(
-                ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.asItem(),
-                ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.asItem(),
-                ModBlocks.PINK_FLUORESCENT_TRAPDOOR.asItem(),
-                ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.asItem()
+                ModBlocks.AUTUNITE_TRAPDOOR.asItem(),
+                ModBlocks.SCHEELITE_TRAPDOOR.asItem(),
+                ModBlocks.AGRELLITE_TRAPDOOR.asItem(),
+                ModBlocks.WERNERITE_TRAPDOOR.asItem()
         );
         tag(ItemTags.BUTTONS).add(
                 ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem(),
@@ -107,96 +107,96 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.asItem()
         );
         tag(ItemTags.SWORDS).add(
-                ModItems.FLUORITE_SWORD.get()
+                ModItems.AUTUNITE_SWORD.get()
         );
         tag(ItemTags.PICKAXES).add(
-                ModItems.FLUORITE_PICKAXE.get()
+                ModItems.AUTUNITE_PICKAXE.get()
         );
         tag(ItemTags.SHOVELS).add(
-                ModItems.FLUORITE_SHOVEL.get()
+                ModItems.AUTUNITE_SHOVEL.get()
         );
         tag(ItemTags.AXES).add(
-                ModItems.FLUORITE_AXE.get()
+                ModItems.AUTUNITE_AXE.get()
         );
         tag(ItemTags.HOES).add(
-                ModItems.FLUORITE_HOE.get()
+                ModItems.AUTUNITE_HOE.get()
         );
         tag(ItemTags.BOW_ENCHANTABLE).add(
-                ModItems.FLUORITE_BOW.get()
+                ModItems.FLUORESCENT_BOW.get()
         );
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
-                ModItems.GREEN_FLUORITE_HELMET.get(),
-                ModItems.BLUE_FLUORITE_HELMET.get(),
-                ModItems.PINK_FLUORITE_HELMET.get(),
-                ModItems.YELLOW_FLUORITE_HELMET.get(),
-                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
-                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
-                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
-                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
-                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
-                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
-                ModItems.PINK_FLUORITE_LEGGINGS.get(),
-                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
-                ModItems.GREEN_FLUORITE_BOOTS.get(),
-                ModItems.BLUE_FLUORITE_BOOTS.get(),
-                ModItems.PINK_FLUORITE_BOOTS.get(),
-                ModItems.YELLOW_FLUORITE_BOOTS.get(),
+                ModItems.AUTUNITE_HELMET.get(),
+                ModItems.SCHEELITE_HELMET.get(),
+                ModItems.AGRELLITE_HELMET.get(),
+                ModItems.WERNERITE_HELMET.get(),
+                ModItems.AUTUNITE_CHESTPLATE.get(),
+                ModItems.SCHEELITE_CHESTPLATE.get(),
+                ModItems.AGRELLITE_CHESTPLATE.get(),
+                ModItems.WERNERITE_CHESTPLATE.get(),
+                ModItems.AUTUNITE_LEGGINGS.get(),
+                ModItems.SCHEELITE_LEGGINGS.get(),
+                ModItems.AGRELLITE_LEGGINGS.get(),
+                ModItems.WERNERITE_LEGGINGS.get(),
+                ModItems.AUTUNITE_BOOTS.get(),
+                ModItems.SCHEELITE_BOOTS.get(),
+                ModItems.AGRELLITE_BOOTS.get(),
+                ModItems.WERNERITE_BOOTS.get(),
                 ModItems.FLUONETHERITE_HELMET.get(),
                 ModItems.FLUONETHERITE_CHESTPLATE.get(),
                 ModItems.FLUONETHERITE_LEGGINGS.get(),
                 ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.HEAD_ARMOR).add(
-                ModItems.GREEN_FLUORITE_HELMET.get(),
-                ModItems.BLUE_FLUORITE_HELMET.get(),
-                ModItems.PINK_FLUORITE_HELMET.get(),
-                ModItems.YELLOW_FLUORITE_HELMET.get(),
+                ModItems.AUTUNITE_HELMET.get(),
+                ModItems.SCHEELITE_HELMET.get(),
+                ModItems.AGRELLITE_HELMET.get(),
+                ModItems.WERNERITE_HELMET.get(),
                 ModItems.FLUONETHERITE_HELMET.get()
         );
         tag(ItemTags.CHEST_ARMOR).add(
-                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
-                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
-                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
-                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
+                ModItems.AUTUNITE_CHESTPLATE.get(),
+                ModItems.SCHEELITE_CHESTPLATE.get(),
+                ModItems.AGRELLITE_CHESTPLATE.get(),
+                ModItems.WERNERITE_CHESTPLATE.get(),
                 ModItems.FLUONETHERITE_CHESTPLATE.get()
         );
         tag(ItemTags.LEG_ARMOR).add(
-                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
-                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
-                ModItems.PINK_FLUORITE_LEGGINGS.get(),
-                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
+                ModItems.AUTUNITE_LEGGINGS.get(),
+                ModItems.SCHEELITE_LEGGINGS.get(),
+                ModItems.AGRELLITE_LEGGINGS.get(),
+                ModItems.WERNERITE_LEGGINGS.get(),
                 ModItems.FLUONETHERITE_LEGGINGS.get()
         );
         tag(ItemTags.FOOT_ARMOR).add(
-                ModItems.GREEN_FLUORITE_BOOTS.get(),
-                ModItems.BLUE_FLUORITE_BOOTS.get(),
-                ModItems.PINK_FLUORITE_BOOTS.get(),
-                ModItems.YELLOW_FLUORITE_BOOTS.get(),
+                ModItems.AUTUNITE_BOOTS.get(),
+                ModItems.SCHEELITE_BOOTS.get(),
+                ModItems.AGRELLITE_BOOTS.get(),
+                ModItems.WERNERITE_BOOTS.get(),
                 ModItems.FLUONETHERITE_BOOTS.get()
         );
         tag(ItemTags.TRIMMABLE_ARMOR).add(
-                ModItems.GREEN_FLUORITE_HELMET.get(),
-                ModItems.BLUE_FLUORITE_HELMET.get(),
-                ModItems.PINK_FLUORITE_HELMET.get(),
-                ModItems.YELLOW_FLUORITE_HELMET.get(),
-                ModItems.GREEN_FLUORITE_CHESTPLATE.get(),
-                ModItems.BLUE_FLUORITE_CHESTPLATE.get(),
-                ModItems.PINK_FLUORITE_CHESTPLATE.get(),
-                ModItems.YELLOW_FLUORITE_CHESTPLATE.get(),
-                ModItems.GREEN_FLUORITE_LEGGINGS.get(),
-                ModItems.BLUE_FLUORITE_LEGGINGS.get(),
-                ModItems.PINK_FLUORITE_LEGGINGS.get(),
-                ModItems.YELLOW_FLUORITE_LEGGINGS.get(),
-                ModItems.GREEN_FLUORITE_BOOTS.get(),
-                ModItems.BLUE_FLUORITE_BOOTS.get(),
-                ModItems.PINK_FLUORITE_BOOTS.get(),
-                ModItems.YELLOW_FLUORITE_BOOTS.get()
+                ModItems.AUTUNITE_HELMET.get(),
+                ModItems.SCHEELITE_HELMET.get(),
+                ModItems.AGRELLITE_HELMET.get(),
+                ModItems.WERNERITE_HELMET.get(),
+                ModItems.AUTUNITE_CHESTPLATE.get(),
+                ModItems.SCHEELITE_CHESTPLATE.get(),
+                ModItems.AGRELLITE_CHESTPLATE.get(),
+                ModItems.WERNERITE_CHESTPLATE.get(),
+                ModItems.AUTUNITE_LEGGINGS.get(),
+                ModItems.SCHEELITE_LEGGINGS.get(),
+                ModItems.AGRELLITE_LEGGINGS.get(),
+                ModItems.WERNERITE_LEGGINGS.get(),
+                ModItems.AUTUNITE_BOOTS.get(),
+                ModItems.SCHEELITE_BOOTS.get(),
+                ModItems.AGRELLITE_BOOTS.get(),
+                ModItems.WERNERITE_BOOTS.get()
         );
         tag(ItemTags.TRIM_MATERIALS).add(
-                ModItems.GREEN_FLUORITE_GEM.get(),
-                ModItems.BLUE_FLUORITE_GEM.get(),
-                ModItems.PINK_FLUORITE_GEM.get(),
-                ModItems.YELLOW_FLUORITE_GEM.get()
+                ModItems.AUTUNITE_GEM.get(),
+                ModItems.SCHEELITE_GEM.get(),
+                ModItems.AGRELLITE_GEM.get(),
+                ModItems.WERNERITE_GEM.get()
         );
         tag(ItemTags.PARROT_FOOD).add(
                 ModItems.FLUORESCENT_MELON_SEEDS.get()

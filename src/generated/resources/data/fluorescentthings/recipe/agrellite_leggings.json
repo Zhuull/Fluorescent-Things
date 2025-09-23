@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "p": "fluorescentthings:agrellite_gem"
+  },
+  "pattern": [
+    "ppp",
+    "p p",
+    "p p"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:agrellite_leggings"
+  }
+}

@@ -11,10 +11,10 @@ import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonStemBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
-import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateFluoriteOreBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
-import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteBlockBlock;
-import com.zhuul.fluorescentthings.blocks.ingredients.FluoriteOreBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
+import com.zhuul.fluorescentthings.blocks.ingredients.MineralOreBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
@@ -71,30 +71,30 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FLUORESCENT_MELON_STEM = register("fluorescent_melon_stem", FluorescentMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_ATTACHED_MELON_STEM = register("fluorescent_attached_melon_stem", FluorescentAttachedMelonStemBlock::new);
 
-    public static final DeferredBlock<DoorBlock> GREEN_FLUORESCENT_DOOR = register("fluorescent_door_green", FluorescentDoorBlock::new);
-    public static final DeferredBlock<DoorBlock> BLUE_FLUORESCENT_DOOR = register("fluorescent_door_blue", FluorescentDoorBlock::new);
-    public static final DeferredBlock<DoorBlock> PINK_FLUORESCENT_DOOR = register("fluorescent_door_pink", FluorescentDoorBlock::new);
-    public static final DeferredBlock<DoorBlock> YELLOW_FLUORESCENT_DOOR = register("fluorescent_door_yellow", FluorescentDoorBlock::new);
-    public static final DeferredBlock<TrapDoorBlock> GREEN_FLUORESCENT_TRAPDOOR = register("fluorescent_trapdoor_green", FluorescentTrapDoorBlock::new);
-    public static final DeferredBlock<TrapDoorBlock> BLUE_FLUORESCENT_TRAPDOOR = register("fluorescent_trapdoor_blue", FluorescentTrapDoorBlock::new);
-    public static final DeferredBlock<TrapDoorBlock> PINK_FLUORESCENT_TRAPDOOR = register("fluorescent_trapdoor_pink", FluorescentTrapDoorBlock::new);
-    public static final DeferredBlock<TrapDoorBlock> YELLOW_FLUORESCENT_TRAPDOOR = register("fluorescent_trapdoor_yellow", FluorescentTrapDoorBlock::new);
+    public static final DeferredBlock<DoorBlock> AUTUNITE_DOOR = register("autunite_door", FluorescentDoorBlock::new);
+    public static final DeferredBlock<DoorBlock> SCHEELITE_DOOR = register("scheelite_door", FluorescentDoorBlock::new);
+    public static final DeferredBlock<DoorBlock> AGRELLITE_DOOR = register("agrellite_door", FluorescentDoorBlock::new);
+    public static final DeferredBlock<DoorBlock> WERNERITE_DOOR = register("wernerite_door", FluorescentDoorBlock::new);
+    public static final DeferredBlock<TrapDoorBlock> AUTUNITE_TRAPDOOR = register("autunite_trapdoor", FluorescentTrapDoorBlock::new);
+    public static final DeferredBlock<TrapDoorBlock> SCHEELITE_TRAPDOOR = register("scheelite_trapdoor", FluorescentTrapDoorBlock::new);
+    public static final DeferredBlock<TrapDoorBlock> AGRELLITE_TRAPDOOR = register("agrellite_trapdoor", FluorescentTrapDoorBlock::new);
+    public static final DeferredBlock<TrapDoorBlock> WERNERITE_TRAPDOOR = register("wernerite_trapdoor", FluorescentTrapDoorBlock::new);
 
     // ORE
-    public static final DeferredBlock<Block> GREEN_FLUORITE_ORE = register("fluorite_ore_green", FluoriteOreBlock::new);
-    public static final DeferredBlock<Block> BLUE_FLUORITE_ORE = register("fluorite_ore_blue", FluoriteOreBlock::new);
-    public static final DeferredBlock<Block> PINK_FLUORITE_ORE = register("fluorite_ore_pink", FluoriteOreBlock::new);
-    public static final DeferredBlock<Block> YELLOW_FLUORITE_ORE = register("fluorite_ore_yellow", FluoriteOreBlock::new);
+    public static final DeferredBlock<Block> AUTUNITE_ORE = register("autunite_ore", MineralOreBlock::new);
+    public static final DeferredBlock<Block> SCHEELITE_ORE = register("scheelite_ore", MineralOreBlock::new);
+    public static final DeferredBlock<Block> AGRELLITE_ORE = register("agrellite_ore", MineralOreBlock::new);
+    public static final DeferredBlock<Block> WERNERITE_ORE = register("wernerite_ore", MineralOreBlock::new);
 
-    public static final DeferredBlock<Block> GREEN_DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore_green", DeepslateFluoriteOreBlock::new);
-    public static final DeferredBlock<Block> BLUE_DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore_blue", DeepslateFluoriteOreBlock::new);
-    public static final DeferredBlock<Block> PINK_DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore_pink", DeepslateFluoriteOreBlock::new);
-    public static final DeferredBlock<Block> YELLOW_DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore_yellow", DeepslateFluoriteOreBlock::new);
+    public static final DeferredBlock<Block> DEEPSLATE_AUTUNITE_ORE = register("deepslate_autunite_ore", DeepslateMineralOreBlock::new);
+    public static final DeferredBlock<Block> DEEPSLATE_SCHEELITE_ORE = register("deepslate_scheelite_ore", DeepslateMineralOreBlock::new);
+    public static final DeferredBlock<Block> DEEPSLATE_AGRELLITE_ORE = register("deepslate_agrellite_ore", DeepslateMineralOreBlock::new);
+    public static final DeferredBlock<Block> DEEPSLATE_WERNERITE_ORE = register("deepslate_wernerite_ore", DeepslateMineralOreBlock::new);
 
-    public static final DeferredBlock<Block> GREEN_FLUORITE_BLOCK = register("fluorite_block_green", FluoriteBlockBlock::new);
-    public static final DeferredBlock<Block> BLUE_FLUORITE_BLOCK = register("fluorite_block_blue", FluoriteBlockBlock::new);
-    public static final DeferredBlock<Block> PINK_FLUORITE_BLOCK = register("fluorite_block_pink", FluoriteBlockBlock::new);
-    public static final DeferredBlock<Block> YELLOW_FLUORITE_BLOCK = register("fluorite_block_yellow", FluoriteBlockBlock::new);
+    public static final DeferredBlock<Block> AUTUNITE_BLOCK = register("autunite_block", MineralBlockBlock::new);
+    public static final DeferredBlock<Block> SCHEELITE_BLOCK = register("scheelite_block", MineralBlockBlock::new);
+    public static final DeferredBlock<Block> AGRELLITE_BLOCK = register("agrellite_block", MineralBlockBlock::new);
+    public static final DeferredBlock<Block> WERNERITE_BLOCK = register("wernerite_block", MineralBlockBlock::new);
 
     public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new);
 

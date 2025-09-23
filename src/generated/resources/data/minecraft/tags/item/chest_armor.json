@@ -1,9 +1,9 @@
 {
   "values": [
-    "fluorescentthings:fluorite_chestplate_green",
-    "fluorescentthings:fluorite_chestplate_blue",
-    "fluorescentthings:fluorite_chestplate_pink",
-    "fluorescentthings:fluorite_chestplate_yellow",
+    "fluorescentthings:autunite_chestplate",
+    "fluorescentthings:scheelite_chestplate",
+    "fluorescentthings:agrellite_chestplate",
+    "fluorescentthings:wernerite_chestplate",
     "fluorescentthings:fluonetherite_chestplate"
   ]
 }

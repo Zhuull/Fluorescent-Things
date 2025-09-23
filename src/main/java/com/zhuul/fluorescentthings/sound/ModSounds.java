@@ -18,13 +18,13 @@ public class ModSounds {
 
     public static final Supplier<SoundEvent> CHISEL_USE = registerSoundEvent("chisel_use");
 
-    public static final Supplier<SoundEvent> FLUORITE_BLOCK_BREAK = registerSoundEvent("fluorite_block_break");
-    public static final Supplier<SoundEvent> FLUORITE_BLOCK_STEP = registerSoundEvent("fluorite_block_step");
-    public static final Supplier<SoundEvent> FLUORITE_BLOCK_PLACE = registerSoundEvent("fluorite_block_place");
-    public static final Supplier<SoundEvent> FLUORITE_BLOCK_HIT = registerSoundEvent("fluorite_block_hit");
-    public static final Supplier<SoundEvent> FLUORITE_BLOCK_FALL = registerSoundEvent("fluorite_block_fall");
+    public static final Supplier<SoundEvent> FLUORESCENT_BLOCK_BREAK = registerSoundEvent("fluorescent_block_break");
+    public static final Supplier<SoundEvent> FLUORESCENT_BLOCK_STEP = registerSoundEvent("fluorescent_block_step");
+    public static final Supplier<SoundEvent> FLUORESCENT_BLOCK_PLACE = registerSoundEvent("fluorescent_block_place");
+    public static final Supplier<SoundEvent> FLUORESCENT_BLOCK_HIT = registerSoundEvent("fluorescent_block_hit");
+    public static final Supplier<SoundEvent> FLUORESCENT_BLOCK_FALL = registerSoundEvent("fluorescent_block_fall");
 
-    public static final DeferredSoundType FLUORITE_BLOCK_SOUNDS = new DeferredSoundType(1f, 1f, FLUORITE_BLOCK_BREAK, FLUORITE_BLOCK_STEP, FLUORITE_BLOCK_PLACE, FLUORITE_BLOCK_HIT, FLUORITE_BLOCK_FALL);
+    public static final DeferredSoundType FLUORESCENT_BLOCK_SOUNDS = new DeferredSoundType(1f, 1f, FLUORESCENT_BLOCK_BREAK, FLUORESCENT_BLOCK_STEP, FLUORESCENT_BLOCK_PLACE, FLUORESCENT_BLOCK_HIT, FLUORESCENT_BLOCK_FALL);
 
     //Example music disc
     public static final Supplier<SoundEvent> BAR_BRAWL = registerSoundEvent("bar_brawl");

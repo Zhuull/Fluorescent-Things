@@ -1,0 +1,8 @@
+{
+  "asset_name": "agrellite",
+  "description": {
+    "color": "#FF4A9E",
+    "translate": "trim_material.fluorescentthings.agrellite"
+  },
+  "ingredient": "fluorescentthings:agrellite_gem"
+}

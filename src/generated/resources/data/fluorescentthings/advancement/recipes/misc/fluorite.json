@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "fluorescentthings:fluorite_smithing_template"
+            "items": "fluorescentthings:fluorescent_smithing_template"
           }
         ]
       },

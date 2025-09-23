@@ -34,10 +34,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
         dropSelf(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
         dropSelf(ModBlocks.FLUORESCENT_BRICKS.get());
-        dropSelf(ModBlocks.GREEN_FLUORITE_BLOCK.get());
-        dropSelf(ModBlocks.BLUE_FLUORITE_BLOCK.get());
-        dropSelf(ModBlocks.PINK_FLUORITE_BLOCK.get());
-        dropSelf(ModBlocks.YELLOW_FLUORITE_BLOCK.get());
+        dropSelf(ModBlocks.AUTUNITE_BLOCK.get());
+        dropSelf(ModBlocks.SCHEELITE_BLOCK.get());
+        dropSelf(ModBlocks.AGRELLITE_BLOCK.get());
+        dropSelf(ModBlocks.WERNERITE_BLOCK.get());
         dropSelf(ModBlocks.FLUONETHERITE_BLOCK.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD.get());
         dropSelf(ModBlocks.FLUORESCENT_PLANKS.get());
@@ -61,10 +61,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
         dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
 
-        dropSelf(ModBlocks.GREEN_FLUORESCENT_TRAPDOOR.get());
-        dropSelf(ModBlocks.BLUE_FLUORESCENT_TRAPDOOR.get());
-        dropSelf(ModBlocks.PINK_FLUORESCENT_TRAPDOOR.get());
-        dropSelf(ModBlocks.YELLOW_FLUORESCENT_TRAPDOOR.get());
+        dropSelf(ModBlocks.AUTUNITE_TRAPDOOR.get());
+        dropSelf(ModBlocks.SCHEELITE_TRAPDOOR.get());
+        dropSelf(ModBlocks.AGRELLITE_TRAPDOOR.get());
+        dropSelf(ModBlocks.WERNERITE_TRAPDOOR.get());
 
         add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block,ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
         add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
@@ -74,19 +74,19 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         add(ModBlocks.FLUORESCENT_STONE.get(), block -> createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,LootItem.lootTableItem(ModBlocks.FLUORESCENT_COBBLESTONE.get()))));
 
-        add(ModBlocks.GREEN_FLUORITE_ORE.get(), block -> createOreDrop(block, ModItems.GREEN_FLUORITE_GEM.get()));
-        add(ModBlocks.BLUE_FLUORITE_ORE.get(), block -> createOreDrop(block, ModItems.BLUE_FLUORITE_GEM.get()));
-        add(ModBlocks.PINK_FLUORITE_ORE.get(), block -> createOreDrop(block, ModItems.PINK_FLUORITE_GEM.get()));
-        add(ModBlocks.YELLOW_FLUORITE_ORE.get(), block -> createOreDrop(block, ModItems.YELLOW_FLUORITE_GEM.get()));
-        add(ModBlocks.GREEN_DEEPSLATE_FLUORITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.GREEN_FLUORITE_GEM.get(), 1, 3));
-        add(ModBlocks.BLUE_DEEPSLATE_FLUORITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.BLUE_FLUORITE_GEM.get(), 1, 3));
-        add(ModBlocks.PINK_DEEPSLATE_FLUORITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.PINK_FLUORITE_GEM.get(), 1, 3));
-        add(ModBlocks.YELLOW_DEEPSLATE_FLUORITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.YELLOW_FLUORITE_GEM.get(), 1, 3));
+        add(ModBlocks.AUTUNITE_ORE.get(), block -> createOreDrop(block, ModItems.AUTUNITE_GEM.get()));
+        add(ModBlocks.SCHEELITE_ORE.get(), block -> createOreDrop(block, ModItems.SCHEELITE_GEM.get()));
+        add(ModBlocks.AGRELLITE_ORE.get(), block -> createOreDrop(block, ModItems.AGRELLITE_GEM.get()));
+        add(ModBlocks.WERNERITE_ORE.get(), block -> createOreDrop(block, ModItems.WERNERITE_GEM.get()));
+        add(ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.AUTUNITE_GEM.get(), 1, 3));
+        add(ModBlocks.DEEPSLATE_SCHEELITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.SCHEELITE_GEM.get(), 1, 3));
+        add(ModBlocks.DEEPSLATE_AGRELLITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.AGRELLITE_GEM.get(), 1, 3));
+        add(ModBlocks.DEEPSLATE_WERNERITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.WERNERITE_GEM.get(), 1, 3));
 
-        add(ModBlocks.GREEN_FLUORESCENT_DOOR.get(), this::createDoorTable);
-        add(ModBlocks.BLUE_FLUORESCENT_DOOR.get(), this::createDoorTable);
-        add(ModBlocks.PINK_FLUORESCENT_DOOR.get(), this::createDoorTable);
-        add(ModBlocks.YELLOW_FLUORESCENT_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.AUTUNITE_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.SCHEELITE_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.AGRELLITE_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.WERNERITE_DOOR.get(), this::createDoorTable);
 
         add(ModBlocks.FLUORESCENT_SLAB.get(), this::createSlabItemTable);
         add(ModBlocks.FLUORESCENT_BRICK_SLAB.get(), this::createSlabItemTable);

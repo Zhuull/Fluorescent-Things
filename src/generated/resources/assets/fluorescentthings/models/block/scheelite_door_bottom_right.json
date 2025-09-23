@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "fluorescentthings:block/scheelite_door_bottom",
+    "top": "fluorescentthings:block/scheelite_door_top"
+  }
+}

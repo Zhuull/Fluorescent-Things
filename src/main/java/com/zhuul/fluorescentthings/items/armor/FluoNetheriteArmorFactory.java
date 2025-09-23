@@ -1,15 +1,20 @@
 package com.zhuul.fluorescentthings.items.armor;
 
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
 import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
+
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.equipment.ArmorType;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 public class FluoNetheriteArmorFactory {
 

@@ -1,0 +1,8 @@
+{
+  "asset_name": "autunite",
+  "description": {
+    "color": "#4AFF52",
+    "translate": "trim_material.fluorescentthings.autunite"
+  },
+  "ingredient": "fluorescentthings:autunite_gem"
+}

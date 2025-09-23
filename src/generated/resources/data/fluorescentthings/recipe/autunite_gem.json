@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fluorescentthings:autunite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "fluorescentthings:autunite_gem"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "asset_name": "scheelite",
+  "description": {
+    "color": "#4A9EFF",
+    "translate": "trim_material.fluorescentthings.scheelite"
+  },
+  "ingredient": "fluorescentthings:scheelite_gem"
+}

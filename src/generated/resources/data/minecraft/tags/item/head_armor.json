@@ -1,9 +1,9 @@
 {
   "values": [
-    "fluorescentthings:fluorite_helmet_green",
-    "fluorescentthings:fluorite_helmet_blue",
-    "fluorescentthings:fluorite_helmet_pink",
-    "fluorescentthings:fluorite_helmet_yellow",
+    "fluorescentthings:autunite_helmet",
+    "fluorescentthings:scheelite_helmet",
+    "fluorescentthings:agrellite_helmet",
+    "fluorescentthings:wernerite_helmet",
     "fluorescentthings:fluonetherite_helmet"
   ]
 }

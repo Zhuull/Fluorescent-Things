@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blue_mineral_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:scheelite_gem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:scheelite_chestplate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blue_mineral_gem"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:scheelite_chestplate"
+    ]
+  }
+}

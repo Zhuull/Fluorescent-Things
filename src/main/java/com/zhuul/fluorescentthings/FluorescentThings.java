@@ -53,7 +53,7 @@ public class FluorescentThings {
     private void commonSetup(final FMLCommonSetupEvent event) {
         LOGGER.info(">> Fluorescent Things SETUP <<");
 
-        if (Config.FLUORITE_BOW_APPLIES_GLOWING_EFFECT.get())
+        if (Config.FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT.get())
             LOGGER.info("Fluorite Bow applies glowing effect");
 
         LOGGER.info("Default light level for fluorescent blocks set to "+ Config.DEFAULT_LIGHT_LEVEL.get());

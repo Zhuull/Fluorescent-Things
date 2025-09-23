@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fluorite_gem": {
+    "has_mineral_gem": {
       "conditions": {
         "items": [
           {
-            "items": "#fluorescentthings:fluorite_gem"
+            "items": "#fluorescentthings:mineral_gem"
           }
         ]
       },
@@ -31,7 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fluorite_gem",
+      "has_mineral_gem",
       "has_netherite_ingot"
     ]
   ],

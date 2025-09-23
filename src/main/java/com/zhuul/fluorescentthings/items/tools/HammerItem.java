@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.items.tools;
 
 import com.zhuul.fluorescentthings.init.ModItems;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,7 +43,7 @@ public class HammerItem extends DiggerItem {
         return properties
                 .rarity(Rarity.RARE)
                 .enchantable(DEFAULT_ENCHANTABILITY)
-                .repairable(ModItems.GREEN_FLUORITE_GEM.get());
+                .repairable(ModTags.Items.MINERAL_GEM);
     }
 
     public static List<BlockPos> getBlocksToMine(int range, BlockPos initialBlock, ServerPlayer player) {

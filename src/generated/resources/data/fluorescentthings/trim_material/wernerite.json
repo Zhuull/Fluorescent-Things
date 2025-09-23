@@ -1,0 +1,8 @@
+{
+  "asset_name": "wernerite",
+  "description": {
+    "color": "#FFFF4A",
+    "translate": "trim_material.fluorescentthings.wernerite"
+  },
+  "ingredient": "fluorescentthings:wernerite_gem"
+}
