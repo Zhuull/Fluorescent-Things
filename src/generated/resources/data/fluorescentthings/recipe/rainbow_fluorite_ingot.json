@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fluorescentthings:autunite_gem",
+    "fluorescentthings:scheelite_gem",
+    "fluorescentthings:agrellite_gem",
+    "fluorescentthings:wernerite_gem"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:rainbow_fluorite_ingot"
+  }
+}

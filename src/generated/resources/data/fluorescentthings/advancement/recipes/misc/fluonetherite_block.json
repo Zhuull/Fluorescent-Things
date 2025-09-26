@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fluonetherite_ingot": {
+    "has_item.fluorescentthings.fluonetherite_ingot": {
       "conditions": {
         "items": [
           {
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fluonetherite_ingot"
+      "has_item.fluorescentthings.fluonetherite_ingot"
     ]
   ],
   "rewards": {

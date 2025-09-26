@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "group": "fluorescent_gem",
+  "group": "scheelite_gem",
   "key": {
     "#": "fluorescentthings:scheelite_gem"
   },

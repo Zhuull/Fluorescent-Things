@@ -1,5 +1,8 @@
 {
   "values": [
-    "fluorescentthings:autunite_shovel"
+    "fluorescentthings:autunite_shovel",
+    "fluorescentthings:scheelite_shovel",
+    "fluorescentthings:agrellite_shovel",
+    "fluorescentthings:wernerite_shovel"
   ]
 }

@@ -96,6 +96,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AGRELLITE_BLOCK = register("agrellite_block", MineralBlockBlock::new);
     public static final DeferredBlock<Block> WERNERITE_BLOCK = register("wernerite_block", MineralBlockBlock::new);
 
+    public static final DeferredBlock<Block> RAINBOW_FLUORITE_BLOCK = register("rainbow_fluorite_block", MineralBlockBlock::new);
+
     public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new);
 
     // OTHERS

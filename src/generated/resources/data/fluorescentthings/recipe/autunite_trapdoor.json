@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "group": "fluorescent_gem",
+  "group": "autunite_gem",
   "key": {
     "#": "fluorescentthings:autunite_gem"
   },

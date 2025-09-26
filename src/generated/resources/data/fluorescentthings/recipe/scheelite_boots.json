@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "b": "fluorescentthings:scheelite_gem"
+    "g": "fluorescentthings:scheelite_gem"
   },
   "pattern": [
-    "b b",
-    "b b"
+    "g g",
+    "g g"
   ],
   "result": {
     "count": 1,

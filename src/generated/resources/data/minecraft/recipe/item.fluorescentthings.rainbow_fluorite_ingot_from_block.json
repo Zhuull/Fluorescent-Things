@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fluorescentthings:rainbow_fluorite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "fluorescentthings:rainbow_fluorite_ingot"
+  }
+}

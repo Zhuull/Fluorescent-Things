@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "g": "fluorescentthings:wernerite_gem"
+    "i": "fluorescentthings:wernerite_gem"
   },
   "pattern": [
-    "ggg",
-    "ggg",
-    "ggg"
+    "iii",
+    "iii",
+    "iii"
   ],
   "result": {
     "count": 1,

@@ -37,25 +37,25 @@ public class ModArmorMaterials {
 
     public static final ArmorMaterial AUTUNITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
             Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.AUTUNITE_TOOL_MATERIALS,
             AUTUNITE
     );
 
     public static final ArmorMaterial SCHEELITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
             Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.SCHEELITE_TOOL_MATERIALS,
             SCHEELITE
     );
 
     public static final ArmorMaterial AGRELLITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
             Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.AGRELLITE_TOOL_MATERIALS,
             AGRELLITE
     );
 
     public static final ArmorMaterial WERNERITE_ARMOR_MATERIAL = new ArmorMaterial( 24,
             Util.make(new EnumMap<>(ArmorType.class), ModArmorMaterials::getMineralArmorType), 28,
-            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.MINERAL_REPAIRABLE,
+            SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0.1f, ModTags.Items.WERNERITE_TOOL_MATERIALS,
             WERNERITE
     );
 

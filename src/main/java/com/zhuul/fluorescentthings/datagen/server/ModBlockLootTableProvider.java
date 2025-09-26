@@ -38,6 +38,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SCHEELITE_BLOCK.get());
         dropSelf(ModBlocks.AGRELLITE_BLOCK.get());
         dropSelf(ModBlocks.WERNERITE_BLOCK.get());
+        dropSelf(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
         dropSelf(ModBlocks.FLUONETHERITE_BLOCK.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD.get());
         dropSelf(ModBlocks.FLUORESCENT_PLANKS.get());

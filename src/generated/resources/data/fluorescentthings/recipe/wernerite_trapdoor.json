@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "group": "fluorescent_gem",
+  "group": "wernerite_gem",
   "key": {
     "#": "fluorescentthings:wernerite_gem"
   },

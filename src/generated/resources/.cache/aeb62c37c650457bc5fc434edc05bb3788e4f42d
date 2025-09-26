@@ -1,10 +1,15 @@
-// 1.21.4	2025-09-23T17:43:52.1058848	Tags for minecraft:item mod id fluorescentthings
-bc6c3d2b97a63589489d9ec73f6fe1aee965942e data/fluorescentthings/tags/item/mineral_block.json
+// 1.21.4	2025-09-27T01:09:23.5254857	Tags for minecraft:item mod id fluorescentthings
+286597d0ecb68429fe5ce6f8e09065559f468169 data/c/tags/item/ingots.json
+31a797ba37af207c3eaab0c01da6fda80ea58dc2 data/fluorescentthings/tags/item/agrellite_tool_materials.json
+2dd183a4566635c65bde63849e18aedd67cbac5f data/fluorescentthings/tags/item/autunite_tool_materials.json
+a1404d18ef8868e7278979c533189953699bbc69 data/fluorescentthings/tags/item/mineral_block.json
 fd24ab934dd1df01f393f3de25e7ba714b128d66 data/fluorescentthings/tags/item/mineral_dust.json
 5dee7d37d5fc7f3326ab2e0cfb54da286758f3ef data/fluorescentthings/tags/item/mineral_gem.json
 5dee7d37d5fc7f3326ab2e0cfb54da286758f3ef data/fluorescentthings/tags/item/mineral_repairable.json
+26ac438445957cf4c16efc4608f825d327afcf35 data/fluorescentthings/tags/item/scheelite_tool_materials.json
 830aa2abd159196255f07973e9014891488878be data/fluorescentthings/tags/item/transformable_items.json
-6f2b07fd6ca2f0054dfd4cbb544bf78eda48ad28 data/minecraft/tags/item/axes.json
+dd3b0875cea704a0583ed379c541a298de03878b data/fluorescentthings/tags/item/warnerite_tool_materials.json
+4ff2fbea044f4bfe994df80468edfc1578046a9e data/minecraft/tags/item/axes.json
 d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
 985f651caaa892a90147e3894046b020e264eeb9 data/minecraft/tags/item/chest_armor.json
 da811edfaa3c886426a7d10ec52920f8e64a9ec6 data/minecraft/tags/item/chicken_food.json
@@ -13,17 +18,17 @@ da811edfaa3c886426a7d10ec52920f8e64a9ec6 data/minecraft/tags/item/chicken_food.j
 b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/minecraft/tags/item/enchantable/bow.json
 987d35ab7795a96aa36299ec40c25ed563e61da1 data/minecraft/tags/item/foot_armor.json
 37c3593e1ffd8bb7198e51503303efdc9250972d data/minecraft/tags/item/head_armor.json
-487a3a37beefd793c1c78cb018e87b9e98427e9e data/minecraft/tags/item/hoes.json
+c143638a77c43d2089c27c14e1f4c0e610e8ebc9 data/minecraft/tags/item/hoes.json
 667481a98ce7163500116929f2b24b5b5663f959 data/minecraft/tags/item/leg_armor.json
 b1e18f50505a8877462338793604f1cce5a0498c data/minecraft/tags/item/logs.json
 da811edfaa3c886426a7d10ec52920f8e64a9ec6 data/minecraft/tags/item/parrot_food.json
-b118f0a75b063ddd449a4d0fde8a92043f9dcefc data/minecraft/tags/item/pickaxes.json
+a3e84df0e93256d02f5a7b095781d08ea82c659e data/minecraft/tags/item/pickaxes.json
 22f55b552fcfea192bffcff874fdfab87e1545bc data/minecraft/tags/item/planks.json
-a8587c7109c20f3a0066ad091eb2ebf08b3c32f8 data/minecraft/tags/item/shovels.json
+a5ba76c4a772360966e3bf8d7257bccba40b389f data/minecraft/tags/item/shovels.json
 411a24b7e1675e81ea647568103c636470e4c4c1 data/minecraft/tags/item/slabs.json
 14c86ff19bf6cae1c5e6574521e9a4b488f5cd74 data/minecraft/tags/item/stairs.json
 49f89b6b8ee12bc31822a32b8b12899d711249b9 data/minecraft/tags/item/stone_buttons.json
-71492824ee7528ef390fbaeb9552cc0065a18ce7 data/minecraft/tags/item/swords.json
+1235230ed77b2a9697a78305c9986d91fea16b9b data/minecraft/tags/item/swords.json
 021948a39b812e553d4cc0f1f393578e7b14b477 data/minecraft/tags/item/trapdoors.json
 993f852ee0c7b7d9312a573eb75ee692121758dd data/minecraft/tags/item/trimmable_armor.json
 5dee7d37d5fc7f3326ab2e0cfb54da286758f3ef data/minecraft/tags/item/trim_materials.json

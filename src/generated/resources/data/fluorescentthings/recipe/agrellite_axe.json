@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "fluorescentthings:agrellite_gem",
+    "s": "minecraft:stick"
+  },
+  "pattern": [
+    "gg",
+    "gs",
+    " s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:agrellite_axe"
+  }
+}

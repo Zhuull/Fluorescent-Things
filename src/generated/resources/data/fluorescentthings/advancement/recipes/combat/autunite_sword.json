@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mineral_gem": {
+    "has_autunite_gem": {
       "conditions": {
         "items": [
           {
-            "items": "#fluorescentthings:mineral_gem"
+            "items": "fluorescentthings:autunite_gem"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_mineral_gem"
+      "has_autunite_gem"
     ]
   ],
   "rewards": {

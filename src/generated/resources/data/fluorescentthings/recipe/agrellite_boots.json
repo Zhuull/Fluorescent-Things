@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "p": "fluorescentthings:agrellite_gem"
+    "g": "fluorescentthings:agrellite_gem"
   },
   "pattern": [
-    "p p",
-    "p p"
+    "g g",
+    "g g"
   ],
   "result": {
     "count": 1,

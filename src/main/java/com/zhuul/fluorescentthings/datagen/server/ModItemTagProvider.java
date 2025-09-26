@@ -9,6 +9,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -31,6 +32,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AGRELLITE_GEM.get(),
                 ModItems.WERNERITE_GEM.get()
         );
+        tag(ModTags.Items.AUTUNITE_TOOL_MATERIALS).add(ModItems.AUTUNITE_GEM.get());
+        tag(ModTags.Items.SCHEELITE_TOOL_MATERIALS).add(ModItems.SCHEELITE_GEM.get());
+        tag(ModTags.Items.AGRELLITE_TOOL_MATERIALS).add(ModItems.AGRELLITE_GEM.get());
+        tag(ModTags.Items.WERNERITE_TOOL_MATERIALS).add(ModItems.WERNERITE_GEM.get());
         tag(ModTags.Items.MINERAL_REPAIRABLE).add(
                 ModItems.AUTUNITE_GEM.get(),
                 ModItems.SCHEELITE_GEM.get(),
@@ -53,7 +58,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.AUTUNITE_BLOCK.asItem(),
                 ModBlocks.SCHEELITE_BLOCK.asItem(),
                 ModBlocks.AGRELLITE_BLOCK.asItem(),
-                ModBlocks.WERNERITE_BLOCK.asItem()
+                ModBlocks.WERNERITE_BLOCK.asItem(),
+                ModBlocks.FLUONETHERITE_BLOCK.asItem(),
+                ModBlocks.RAINBOW_FLUORITE_BLOCK.asItem()
         );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_WOOD.asItem()
@@ -106,20 +113,38 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.WOODEN_PRESSURE_PLATES).add(
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.asItem()
         );
+        tag(Tags.Items.INGOTS).add(
+                ModItems.RAINBOW_FLUORITE_INGOT.get()
+        );
         tag(ItemTags.SWORDS).add(
-                ModItems.AUTUNITE_SWORD.get()
+                ModItems.AUTUNITE_SWORD.get(),
+                ModItems.SCHEELITE_SWORD.get(),
+                ModItems.AGRELLITE_SWORD.get(),
+                ModItems.WERNERITE_SWORD.get()
         );
         tag(ItemTags.PICKAXES).add(
-                ModItems.AUTUNITE_PICKAXE.get()
+                ModItems.AUTUNITE_PICKAXE.get(),
+                ModItems.SCHEELITE_PICKAXE.get(),
+                ModItems.AGRELLITE_PICKAXE.get(),
+                ModItems.WERNERITE_PICKAXE.get()
         );
         tag(ItemTags.SHOVELS).add(
-                ModItems.AUTUNITE_SHOVEL.get()
+                ModItems.AUTUNITE_SHOVEL.get(),
+                ModItems.SCHEELITE_SHOVEL.get(),
+                ModItems.AGRELLITE_SHOVEL.get(),
+                ModItems.WERNERITE_SHOVEL.get()
         );
         tag(ItemTags.AXES).add(
-                ModItems.AUTUNITE_AXE.get()
+                ModItems.AUTUNITE_AXE.get(),
+                ModItems.SCHEELITE_AXE.get(),
+                ModItems.AGRELLITE_AXE.get(),
+                ModItems.WERNERITE_AXE.get()
         );
         tag(ItemTags.HOES).add(
-                ModItems.AUTUNITE_HOE.get()
+                ModItems.AUTUNITE_HOE.get(),
+                ModItems.SCHEELITE_HOE.get(),
+                ModItems.AGRELLITE_HOE.get(),
+                ModItems.WERNERITE_HOE.get()
         );
         tag(ItemTags.BOW_ENCHANTABLE).add(
                 ModItems.FLUORESCENT_BOW.get()

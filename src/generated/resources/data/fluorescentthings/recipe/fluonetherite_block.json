@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": "fluorescentthings:fluonetherite_ingot"
+    "i": "fluorescentthings:fluonetherite_ingot"
   },
   "pattern": [
-    "III",
-    "III",
-    "III"
+    "iii",
+    "iii",
+    "iii"
   ],
   "result": {
     "count": 1,

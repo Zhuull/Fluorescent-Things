@@ -45,6 +45,8 @@ public class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes() {
         buildShapelessRecipes();
         buildShapedRecipes();
+        buildArmorRecipes();
+        buildStorageBlockRecipes();
         buildSlabRecipes();
         buildWallRecipes();
         buildStairsRecipes();
@@ -53,7 +55,6 @@ public class ModRecipeProvider extends RecipeProvider {
         buildFenceRecipes();
         buildFenceGateRecipes();
         buildDoorRecipes();
-        buildTrapDoorRecipes();
         buildOreSmeltingRecipes();
         buildSmithingRecipes();
         buildCookRecipes();
@@ -62,61 +63,11 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void buildShapedRecipes() {
-        shaped(RecipeCategory.MISC, ModBlocks.AUTUNITE_BLOCK.get())
-                .pattern("ggg")
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        shaped(RecipeCategory.MISC, ModBlocks.SCHEELITE_BLOCK.get())
-                .pattern("ggg")
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModItems.SCHEELITE_GEM.get())
-                .unlockedBy("has_mineral_gem", has(ModItems.SCHEELITE_GEM)).save(output);
-        shaped(RecipeCategory.MISC, ModBlocks.AGRELLITE_BLOCK.get())
-                .pattern("ggg")
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModItems.AGRELLITE_GEM.get())
-                .unlockedBy("has_mineral_gem", has(ModItems.AGRELLITE_GEM)).save(output);
-        shaped(RecipeCategory.MISC, ModBlocks.WERNERITE_BLOCK.get())
-                .pattern("ggg")
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModItems.WERNERITE_GEM.get())
-                .unlockedBy("has_mineral_gem", has(ModItems.WERNERITE_GEM)).save(output);
-
-        shaped(RecipeCategory.MISC, ModBlocks.FLUONETHERITE_BLOCK.get())
-                .pattern("III")
-                .pattern("III")
-                .pattern("III")
-                .define('I', ModItems.FLUONETHERITE_INGOT.get())
-                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output);
-
         //fluorite_chisel
         shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_CHISEL.get())
                 .pattern("  g")
                 .pattern(" / ")
                 .pattern("/  ")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-
-        //fluorite_sword
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_SWORD.get())
-                .pattern("g")
-                .pattern("g")
-                .pattern("/")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-
-        //fluorite_axe
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_AXE.get())
-                .pattern("gg")
-                .pattern("g/")
-                .pattern(" /")
                 .define('g', ModItems.AUTUNITE_GEM.get())
                 .define('/', Items.STICK)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
@@ -129,33 +80,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('g', ModTags.Items.MINERAL_GEM)
                 .define('/', Items.STICK)
                 .define('s', Items.STRING)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-
-        //fluorite_axe
-        shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_PICKAXE.get())
-                .pattern("ggg")
-                .pattern(" / ")
-                .pattern(" / ")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-
-        //fluorite_shovel
-        shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_SHOVEL.get())
-                .pattern("g")
-                .pattern("/")
-                .pattern("/")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-
-        //fluorite_hoe
-        shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_HOE.get())
-                .pattern("gg")
-                .pattern(" /")
-                .pattern(" /")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
         //fluorite_hammer
@@ -200,113 +124,30 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('S', ModBlocks.FLUORESCENT_BRICK_SLAB.get())
                 .unlockedBy("has_fluorescent_brick_slab", has(ModBlocks.FLUORESCENT_BRICK_SLAB)).save(output, "fluorescentthings:fluorescent_chiseled_bricks_crafting");
 
-        // AUTUNITE FLUORITE ARMOR RECIPES
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_HELMET.get())
-                .pattern("ggg")
-                .pattern("g g")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .unlockedBy("has_green_mineral_gem", has(ModItems.AUTUNITE_GEM.get())).save(output);
+        // MINERAL ARMOR RECIPES
+        createArmorRecipes(
+                ModItems.AUTUNITE_HELMET.get(), ModItems.AUTUNITE_CHESTPLATE.get(),
+                ModItems.AUTUNITE_LEGGINGS.get(), ModItems.AUTUNITE_BOOTS.get(),
+                ModItems.AUTUNITE_GEM.get(), "autunite"
+        );
 
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_CHESTPLATE.get())
-                .pattern("g g")
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .unlockedBy("has_green_mineral_gem", has(ModItems.AUTUNITE_GEM.get())).save(output);
+        createArmorRecipes(
+                ModItems.SCHEELITE_HELMET.get(), ModItems.SCHEELITE_CHESTPLATE.get(),
+                ModItems.SCHEELITE_LEGGINGS.get(), ModItems.SCHEELITE_BOOTS.get(),
+                ModItems.SCHEELITE_GEM.get(), "scheelite"
+        );
 
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_LEGGINGS.get())
-                .pattern("ggg")
-                .pattern("g g")
-                .pattern("g g")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .unlockedBy("has_green_mineral_gem", has(ModItems.AUTUNITE_GEM.get())).save(output);
+        createArmorRecipes(
+                ModItems.AGRELLITE_HELMET.get(), ModItems.AGRELLITE_CHESTPLATE.get(),
+                ModItems.AGRELLITE_LEGGINGS.get(), ModItems.AGRELLITE_BOOTS.get(),
+                ModItems.AGRELLITE_GEM.get(), "agrellite"
+        );
 
-        shaped(RecipeCategory.COMBAT, ModItems.AUTUNITE_BOOTS.get())
-                .pattern("g g")
-                .pattern("g g")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .unlockedBy("has_green_mineral_gem", has(ModItems.AUTUNITE_GEM.get())).save(output);
-
-        // SCHEELITE FLUORITE ARMOR RECIPES
-        shaped(RecipeCategory.COMBAT, ModItems.SCHEELITE_HELMET.get())
-                .pattern("bbb")
-                .pattern("b b")
-                .define('b', ModItems.SCHEELITE_GEM.get())
-                .unlockedBy("has_blue_mineral_gem", has(ModItems.SCHEELITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.SCHEELITE_CHESTPLATE.get())
-                .pattern("b b")
-                .pattern("bbb")
-                .pattern("bbb")
-                .define('b', ModItems.SCHEELITE_GEM.get())
-                .unlockedBy("has_blue_mineral_gem", has(ModItems.SCHEELITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.SCHEELITE_LEGGINGS.get())
-                .pattern("bbb")
-                .pattern("b b")
-                .pattern("b b")
-                .define('b', ModItems.SCHEELITE_GEM.get())
-                .unlockedBy("has_blue_mineral_gem", has(ModItems.SCHEELITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.SCHEELITE_BOOTS.get())
-                .pattern("b b")
-                .pattern("b b")
-                .define('b', ModItems.SCHEELITE_GEM.get())
-                .unlockedBy("has_blue_mineral_gem", has(ModItems.SCHEELITE_GEM.get())).save(output);
-
-        // AGRELLITE FLUORITE ARMOR RECIPES
-        shaped(RecipeCategory.COMBAT, ModItems.AGRELLITE_HELMET.get())
-                .pattern("ppp")
-                .pattern("p p")
-                .define('p', ModItems.AGRELLITE_GEM.get())
-                .unlockedBy("has_pink_mineral_gem", has(ModItems.AGRELLITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.AGRELLITE_CHESTPLATE.get())
-                .pattern("p p")
-                .pattern("ppp")
-                .pattern("ppp")
-                .define('p', ModItems.AGRELLITE_GEM.get())
-                .unlockedBy("has_pink_mineral_gem", has(ModItems.AGRELLITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.AGRELLITE_LEGGINGS.get())
-                .pattern("ppp")
-                .pattern("p p")
-                .pattern("p p")
-                .define('p', ModItems.AGRELLITE_GEM.get())
-                .unlockedBy("has_pink_mineral_gem", has(ModItems.AGRELLITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.AGRELLITE_BOOTS.get())
-                .pattern("p p")
-                .pattern("p p")
-                .define('p', ModItems.AGRELLITE_GEM.get())
-                .unlockedBy("has_pink_mineral_gem", has(ModItems.AGRELLITE_GEM.get())).save(output);
-
-        // WERNERITE FLUORITE ARMOR RECIPES
-        shaped(RecipeCategory.COMBAT, ModItems.WERNERITE_HELMET.get())
-                .pattern("yyy")
-                .pattern("y y")
-                .define('y', ModItems.WERNERITE_GEM.get())
-                .unlockedBy("has_yellow_mineral_gem", has(ModItems.WERNERITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.WERNERITE_CHESTPLATE.get())
-                .pattern("y y")
-                .pattern("yyy")
-                .pattern("yyy")
-                .define('y', ModItems.WERNERITE_GEM.get())
-                .unlockedBy("has_yellow_mineral_gem", has(ModItems.WERNERITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.WERNERITE_LEGGINGS.get())
-                .pattern("yyy")
-                .pattern("y y")
-                .pattern("y y")
-                .define('y', ModItems.WERNERITE_GEM.get())
-                .unlockedBy("has_yellow_mineral_gem", has(ModItems.WERNERITE_GEM.get())).save(output);
-
-        shaped(RecipeCategory.COMBAT, ModItems.WERNERITE_BOOTS.get())
-                .pattern("y y")
-                .pattern("y y")
-                .define('y', ModItems.WERNERITE_GEM.get())
-                .unlockedBy("has_yellow_mineral_gem", has(ModItems.WERNERITE_GEM.get())).save(output);
+        createArmorRecipes(
+                ModItems.WERNERITE_HELMET.get(), ModItems.WERNERITE_CHESTPLATE.get(),
+                ModItems.WERNERITE_LEGGINGS.get(), ModItems.WERNERITE_BOOTS.get(),
+                ModItems.WERNERITE_GEM.get(), "wernerite"
+        );
 
 
         //fluorite_horse_armor
@@ -319,25 +160,6 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void buildShapelessRecipes() {
-        //mineral_gem_from_block
-        shapeless(RecipeCategory.MISC, ModItems.AUTUNITE_GEM.get(), 9)
-                .requires(ModBlocks.AUTUNITE_BLOCK)
-                .unlockedBy("has_mineral_block", has(ModBlocks.AUTUNITE_BLOCK)).save(output);
-        shapeless(RecipeCategory.MISC, ModItems.SCHEELITE_GEM.get(), 9)
-                .requires(ModBlocks.SCHEELITE_BLOCK)
-                .unlockedBy("has_mineral_block", has(ModBlocks.SCHEELITE_BLOCK)).save(output);
-        shapeless(RecipeCategory.MISC, ModItems.AGRELLITE_GEM.get(), 9)
-                .requires(ModBlocks.AGRELLITE_BLOCK)
-                .unlockedBy("has_mineral_block", has(ModBlocks.AGRELLITE_BLOCK)).save(output);
-        shapeless(RecipeCategory.MISC, ModItems.WERNERITE_GEM.get(), 9)
-                .requires(ModBlocks.WERNERITE_BLOCK)
-                .unlockedBy("has_mineral_block", has(ModBlocks.WERNERITE_BLOCK)).save(output);
-
-        //fluonetherite_gem_from_block
-        shapeless(RecipeCategory.MISC, ModItems.FLUONETHERITE_INGOT.get(), 9)
-                .requires(ModBlocks.FLUONETHERITE_BLOCK)
-                .unlockedBy("has_fluonetherite_block", has(ModBlocks.FLUONETHERITE_BLOCK)).save(output);
-
         //fluonetherite_gem_from_block
         shapeless(RecipeCategory.MISC, ModItems.FLUONETHERITE_INGOT.get())
                 .requires(Items.NETHERITE_INGOT, 1)
@@ -447,6 +269,50 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.NETHERITE_INGOT)
                 .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output, "fluorescentthings:autunite_netherite_hammer_upgrade");
+
+        //rainbow_fluorite_ingot
+        shapeless(RecipeCategory.MISC, ModItems.RAINBOW_FLUORITE_INGOT.get())
+                .requires(ModItems.AUTUNITE_GEM.get())
+                .requires(ModItems.SCHEELITE_GEM.get())
+                .requires(ModItems.AGRELLITE_GEM.get())
+                .requires(ModItems.WERNERITE_GEM.get())
+                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+    }
+
+    private void buildStorageBlockRecipes() {
+        createStorageBlockRecipes(ModBlocks.AUTUNITE_BLOCK.get(), ModItems.AUTUNITE_GEM.get());
+        createStorageBlockRecipes(ModBlocks.SCHEELITE_BLOCK.get(), ModItems.SCHEELITE_GEM.get());
+        createStorageBlockRecipes(ModBlocks.AGRELLITE_BLOCK.get(), ModItems.AGRELLITE_GEM.get());
+        createStorageBlockRecipes(ModBlocks.WERNERITE_BLOCK.get(), ModItems.WERNERITE_GEM.get());
+        createStorageBlockRecipes(ModBlocks.FLUONETHERITE_BLOCK.get(), ModItems.FLUONETHERITE_INGOT.get());
+        createStorageBlockRecipes(ModBlocks.RAINBOW_FLUORITE_BLOCK.get(), ModItems.RAINBOW_FLUORITE_INGOT.get());
+    }
+
+    private void buildArmorRecipes() {
+        // MINERAL TOOL RECIPES
+        createToolRecipes(
+                ModItems.AUTUNITE_SWORD.get(), ModItems.AUTUNITE_PICKAXE.get(),
+                ModItems.AUTUNITE_AXE.get(), ModItems.AUTUNITE_SHOVEL.get(),
+                ModItems.AUTUNITE_HOE.get(), ModItems.AUTUNITE_GEM.get(), "autunite"
+        );
+
+        createToolRecipes(
+                ModItems.SCHEELITE_SWORD.get(), ModItems.SCHEELITE_PICKAXE.get(),
+                ModItems.SCHEELITE_AXE.get(), ModItems.SCHEELITE_SHOVEL.get(),
+                ModItems.SCHEELITE_HOE.get(), ModItems.SCHEELITE_GEM.get(), "scheelite"
+        );
+
+        createToolRecipes(
+                ModItems.AGRELLITE_SWORD.get(), ModItems.AGRELLITE_PICKAXE.get(),
+                ModItems.AGRELLITE_AXE.get(), ModItems.AGRELLITE_SHOVEL.get(),
+                ModItems.AGRELLITE_HOE.get(), ModItems.AGRELLITE_GEM.get(), "agrellite"
+        );
+
+        createToolRecipes(
+                ModItems.WERNERITE_SWORD.get(), ModItems.WERNERITE_PICKAXE.get(),
+                ModItems.WERNERITE_AXE.get(), ModItems.WERNERITE_SHOVEL.get(),
+                ModItems.WERNERITE_HOE.get(), ModItems.WERNERITE_GEM.get(), "wernerite"
+        );
     }
 
     private void buildSlabRecipes() {
@@ -487,18 +353,48 @@ public class ModRecipeProvider extends RecipeProvider {
         fenceGateBuilder(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get(), Ingredient.of(ModBlocks.FLUORESCENT_PLANKS.get())).group("fluorescent_planks").unlockedBy("has_fluorescent_planks", has(ModBlocks.FLUORESCENT_PLANKS)).save(output);
     }
 
-    private void buildDoorRecipes() {
-        doorBuilder(ModBlocks.AUTUNITE_DOOR.get(), Ingredient.of(ModItems.AUTUNITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        doorBuilder(ModBlocks.SCHEELITE_DOOR.get(), Ingredient.of(ModItems.SCHEELITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        doorBuilder(ModBlocks.AGRELLITE_DOOR.get(), Ingredient.of(ModItems.AGRELLITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        doorBuilder(ModBlocks.WERNERITE_DOOR.get(), Ingredient.of(ModItems.WERNERITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+    // ========== UTILITY METHODS FOR RECIPES ==========
+
+    /**
+     * Creates armor recipes for a specific mineral type
+     */
+    private void createArmorRecipes(ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots, ItemLike mineral, String mineralName) {
+        // Helmet
+        shaped(RecipeCategory.COMBAT, helmet)
+                .pattern("ggg")
+                .pattern("g g")
+                .define('g', mineral)
+                .unlockedBy("has_" + mineralName + "_gem", has(mineral)).save(output);
+
+        // Chestplate
+        shaped(RecipeCategory.COMBAT, chestplate)
+                .pattern("g g")
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', mineral)
+                .unlockedBy("has_" + mineralName + "_gem", has(mineral)).save(output);
+
+        // Leggings
+        shaped(RecipeCategory.COMBAT, leggings)
+                .pattern("ggg")
+                .pattern("g g")
+                .pattern("g g")
+                .define('g', mineral)
+                .unlockedBy("has_" + mineralName + "_gem", has(mineral)).save(output);
+
+        // Boots
+        shaped(RecipeCategory.COMBAT, boots)
+                .pattern("g g")
+                .pattern("g g")
+                .define('g', mineral)
+                .unlockedBy("has_" + mineralName + "_gem", has(mineral)).save(output);
     }
 
-    private void buildTrapDoorRecipes() {
-        trapdoorBuilder(ModBlocks.AUTUNITE_TRAPDOOR.get(), Ingredient.of(ModItems.AUTUNITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        trapdoorBuilder(ModBlocks.SCHEELITE_TRAPDOOR.get(), Ingredient.of(ModItems.SCHEELITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        trapdoorBuilder(ModBlocks.AGRELLITE_TRAPDOOR.get(), Ingredient.of(ModItems.AGRELLITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
-        trapdoorBuilder(ModBlocks.WERNERITE_TRAPDOOR.get(), Ingredient.of(ModItems.WERNERITE_GEM.get())).group("fluorescent_gem").unlockedBy("has_fluorescent_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+    private void buildDoorRecipes() {
+        createDoorRecipes(ModBlocks.AUTUNITE_DOOR.get(), ModBlocks.AUTUNITE_TRAPDOOR.get(), ModItems.AUTUNITE_GEM.get(), "autunite");
+        createDoorRecipes(ModBlocks.SCHEELITE_DOOR.get(), ModBlocks.SCHEELITE_TRAPDOOR.get(), ModItems.SCHEELITE_GEM.get(), "scheelite");
+        createDoorRecipes(ModBlocks.AGRELLITE_DOOR.get(), ModBlocks.AGRELLITE_TRAPDOOR.get(), ModItems.AGRELLITE_GEM.get(), "agrellite");
+        createDoorRecipes(ModBlocks.WERNERITE_DOOR.get(), ModBlocks.WERNERITE_TRAPDOOR.get(), ModItems.WERNERITE_GEM.get(), "wernerite");
     }
 
     private void buildSmithingRecipes() {
@@ -537,7 +433,6 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void buildStoneCuttingRecipes() {
-
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_STONE.get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_STONE.get());
@@ -566,6 +461,83 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
+    /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
+    /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
+
+
+    /**
+     * Creates tool and weapons recipes for a given mineral type
+     */
+    protected void createToolRecipes(ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike gem, String mineralName) {
+        // Sword
+        shaped(RecipeCategory.COMBAT, sword)
+                .pattern("g")
+                .pattern("g")
+                .pattern("s")
+                .define('g', gem).define('s', Items.STICK).unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+
+        // Pickaxe
+        shaped(RecipeCategory.TOOLS, pickaxe)
+                .pattern("ggg")
+                .pattern(" s ")
+                .pattern(" s ")
+                .define('g', gem).define('s', Items.STICK).unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+
+        // Axe
+        shaped(RecipeCategory.TOOLS, axe)
+                .pattern("gg")
+                .pattern("gs")
+                .pattern(" s")
+                .define('g', gem).define('s', Items.STICK).unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+
+        // Shovel
+        shaped(RecipeCategory.TOOLS, shovel)
+                .pattern("g")
+                .pattern("s")
+                .pattern("s")
+                .define('g', gem).define('s', Items.STICK).unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+
+        // Hoe
+        shaped(RecipeCategory.TOOLS, hoe)
+                .pattern("gg")
+                .pattern(" s")
+                .pattern(" s")
+                .define('g', gem).define('s', Items.STICK).unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+    }
+
+    /**
+     * Create door and trapdoor recipe of the same material
+     */
+    protected void createDoorRecipes(ItemLike door, ItemLike trapdoor, ItemLike gem, String mineralName) {
+        doorBuilder(door, Ingredient.of(gem)).group(mineralName + "_gem").unlockedBy("has_" + mineralName + "_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+        trapdoorBuilder(trapdoor, Ingredient.of(gem)).group(mineralName + "_gem").unlockedBy("has_" + mineralName + "_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+    }
+
+    /**
+     * Create storage block recipe. A storage block is generally a block that has a recipe to craft a bulk of 1 kind
+     * of resource to a block and has a mirror recipe to reverse the crafting with no loss in resources.
+     */
+    protected void createStorageBlockRecipes(ItemLike block, ItemLike ingot) {
+        shaped(RecipeCategory.MISC, block).pattern("iii").pattern("iii").pattern("iii").define('i', ingot)
+                .unlockedBy("has_" + ingot.asItem().getName().getString(), has(ingot)).save(output);
+        shapeless(RecipeCategory.MISC, ingot, 9).requires(block)
+                .unlockedBy("has_" + block.asItem().getName().getString(), has(block)).save(output, ingot.asItem().getName().getString() + "_from_block");
+    }
+
+    /**
+     * Create storage block recipe. A storage block is generally a block that has a recipe to craft a bulk of 1 kind
+     * of resource to a block and has a mirror recipe to reverse the crafting with no loss in resources.
+     */
+    protected void createStorageBlockRecipes(ItemLike block, ItemLike ingot, ItemLike nugget) {
+        shaped(RecipeCategory.MISC, block).pattern("iii").pattern("iii").pattern("iii").define('i', ingot)
+                .unlockedBy("has_" + ingot.asItem().getName().getString(), has(ingot)).save(output);
+        shaped(RecipeCategory.MISC, ingot).pattern("iii").pattern("iii").pattern("iii").define('i', nugget)
+                .unlockedBy("has_" + nugget.asItem().getName().getString(), has(nugget)).save(output, ingot.asItem().getName().getString() + "_from_nuggets");
+        shapeless(RecipeCategory.MISC, ingot, 9).requires(block)
+                .unlockedBy("has_" + block.asItem().getName().getString(), has(block)).save(output, ingot.asItem().getName().getString() + "_from_block");
+        shapeless(RecipeCategory.MISC, nugget, 9).requires(ingot)
+                .unlockedBy("has_" + ingot.asItem().getName().getString(), has(ingot)).save(output);
+    }
 
     protected void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {
         oreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, pIngredients, pCategory, pResult, pExperience, pCookingTIme, pGroup, "_from_smelting");

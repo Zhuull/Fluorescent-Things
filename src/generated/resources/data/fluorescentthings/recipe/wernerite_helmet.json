@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "y": "fluorescentthings:wernerite_gem"
+    "g": "fluorescentthings:wernerite_gem"
   },
   "pattern": [
-    "yyy",
-    "y y"
+    "ggg",
+    "g g"
   ],
   "result": {
     "count": 1,

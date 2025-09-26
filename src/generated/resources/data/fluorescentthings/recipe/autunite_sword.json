@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "/": "minecraft:stick",
-    "g": "fluorescentthings:autunite_gem"
+    "g": "fluorescentthings:autunite_gem",
+    "s": "minecraft:stick"
   },
   "pattern": [
     "g",
     "g",
-    "/"
+    "s"
   ],
   "result": {
     "count": 1,

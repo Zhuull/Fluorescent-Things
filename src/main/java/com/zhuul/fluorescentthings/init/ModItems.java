@@ -6,10 +6,7 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.items.armor.AutuniteHorseArmorItem;
 import com.zhuul.fluorescentthings.items.armor.FluoNetheriteArmorFactory;
 import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
-import com.zhuul.fluorescentthings.items.combat.AutuniteAxeItem;
-import com.zhuul.fluorescentthings.items.combat.FluorescentBowItem;
-import com.zhuul.fluorescentthings.items.combat.AutuniteSwordItem;
-import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
+import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentMelonSeedsBlockItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentMelonSliceItem;
@@ -18,11 +15,9 @@ import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
 import com.zhuul.fluorescentthings.items.ores.MineralDustItem;
 import com.zhuul.fluorescentthings.items.ores.MineralGemItem;
+import com.zhuul.fluorescentthings.items.ores.RainbowIngotItem;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
-import com.zhuul.fluorescentthings.items.tools.AutuniteHoeItem;
 import com.zhuul.fluorescentthings.items.tools.AutuniteNetheriteHammerItem;
-import com.zhuul.fluorescentthings.items.tools.AutunitePickaxeItem;
-import com.zhuul.fluorescentthings.items.tools.AutuniteShovelItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import com.zhuul.fluorescentthings.utils.MineralColor;
@@ -53,6 +48,8 @@ public class ModItems {
     public static final DeferredItem<Item> AGRELLITE_GEM = register("agrellite_gem", MineralGemItem::new);
     public static final DeferredItem<Item> WERNERITE_GEM = register("wernerite_gem", MineralGemItem::new);
 
+    public static final DeferredItem<Item> RAINBOW_FLUORITE_INGOT = register("rainbow_fluorite_ingot", RainbowIngotItem::new);
+
     public static final DeferredItem<Item> FLUORESCENT_COAL = register("fluorescent_coal", FluorescentCoalItem::new);
     public static final DeferredItem<Item> FLUONETHERITE_INGOT = register("fluonetherite_ingot", FluonetheriteIngotItem::new);
 
@@ -64,11 +61,36 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORESCENT_MELON_SLICE = register("fluorescent_melon_slice", FluorescentMelonSliceItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SEEDS = register("fluorescent_melon_seeds", FluorescentMelonSeedsBlockItem::new);
 
-    public static final DeferredItem<SwordItem> AUTUNITE_SWORD = register("autunite_sword", AutuniteSwordItem::new);
-    public static final DeferredItem<PickaxeItem> AUTUNITE_PICKAXE = register("autunite_pickaxe", AutunitePickaxeItem::new);
-    public static final DeferredItem<ShovelItem> AUTUNITE_SHOVEL = register("autunite_shovel", AutuniteShovelItem::new);
-    public static final DeferredItem<AxeItem> AUTUNITE_AXE = register("autunite_axe", AutuniteAxeItem::new);
-    public static final DeferredItem<HoeItem> AUTUNITE_HOE = register("autunite_hoe", AutuniteHoeItem::new);
+    //Swords
+    public static final DeferredItem<SwordItem> AUTUNITE_SWORD = register("autunite_sword", p -> new MineralToolFactory.Sword(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<SwordItem> SCHEELITE_SWORD = register("scheelite_sword", p -> new MineralToolFactory.Sword(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<SwordItem> AGRELLITE_SWORD = register("agrellite_sword", p -> new MineralToolFactory.Sword(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<SwordItem> WERNERITE_SWORD = register("wernerite_sword", p -> new MineralToolFactory.Sword(MineralColor.WERNERITE, p));
+
+    //Pickaxe
+    public static final DeferredItem<PickaxeItem> AUTUNITE_PICKAXE = register("autunite_pickaxe", p -> new MineralToolFactory.Pickaxe(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<PickaxeItem> SCHEELITE_PICKAXE = register("scheelite_pickaxe", p -> new MineralToolFactory.Pickaxe(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<PickaxeItem> AGRELLITE_PICKAXE = register("agrellite_pickaxe", p -> new MineralToolFactory.Pickaxe(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<PickaxeItem> WERNERITE_PICKAXE = register("wernerite_pickaxe", p -> new MineralToolFactory.Pickaxe(MineralColor.WERNERITE, p));
+
+    //Shovel
+    public static final DeferredItem<ShovelItem> AUTUNITE_SHOVEL = register("autunite_shovel", p -> new MineralToolFactory.Shovel(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<ShovelItem> SCHEELITE_SHOVEL = register("scheelite_shovel", p -> new MineralToolFactory.Shovel(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<ShovelItem> AGRELLITE_SHOVEL = register("agrellite_shovel", p -> new MineralToolFactory.Shovel(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<ShovelItem> WERNERITE_SHOVEL = register("wernerite_shovel", p -> new MineralToolFactory.Shovel(MineralColor.WERNERITE, p));
+
+    //Axe
+    public static final DeferredItem<AxeItem> AUTUNITE_AXE = register("autunite_axe",p -> new MineralToolFactory.Axe(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<AxeItem> SCHEELITE_AXE = register("scheelite_axe",p -> new MineralToolFactory.Axe(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<AxeItem> AGRELLITE_AXE = register("agrellite_axe",p -> new MineralToolFactory.Axe(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<AxeItem> WERNERITE_AXE = register("wernerite_axe",p -> new MineralToolFactory.Axe(MineralColor.WERNERITE, p));
+
+    //Hoe
+    public static final DeferredItem<HoeItem> AUTUNITE_HOE = register("autunite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<HoeItem> SCHEELITE_HOE = register("scheelite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<HoeItem> AGRELLITE_HOE = register("agrellite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<HoeItem> WERNERITE_HOE = register("wernerite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.WERNERITE, p));
+
     public static final DeferredItem<HammerItem> AUTUNITE_HAMER = register("autunite_hammer", AutuniteHammerItem::new);
     public static final DeferredItem<HammerItem> AUTUNITE_NETHERITE_HAMER = register("autunite_netherite_hammer", AutuniteNetheriteHammerItem::new);
 
