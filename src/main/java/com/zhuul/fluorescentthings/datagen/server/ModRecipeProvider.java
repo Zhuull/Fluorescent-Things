@@ -65,9 +65,8 @@ public class ModRecipeProvider extends RecipeProvider {
     private void buildShapedRecipes() {
         //fluorite_chisel
         shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_CHISEL.get())
-                .pattern("  g")
-                .pattern(" / ")
-                .pattern("/  ")
+                .pattern(" g")
+                .pattern("/")
                 .define('g', ModItems.AUTUNITE_GEM.get())
                 .define('/', Items.STICK)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);

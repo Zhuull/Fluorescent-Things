@@ -57,6 +57,7 @@
   "block.fluorescentthings.wernerite_block": "Bloc de wernerite",
 
   "block.fluorescentthings.fluonetherite_block": "Bloc de fluonétherite",
+  "block.fluorescentthings.rainbow_fluorite_block": "Bloc de fluorite arc-en-ciel",
 
   "block.fluorescentthings.fluorescent_torch": "Torche fluorescente",
 
@@ -121,8 +122,10 @@
   "item.fluorescentthings.wernerite_dust": "Poussière de wernerite",
   "item.fluorescentthings.fluorescent_coal": "Charbon fluorescent",
   "item.fluorescentthings.fluonetherite_ingot": "Lingot de fluonétherite",
+  "item.fluorescentthings.rainbow_fluorite_ingot": "Lingot de fluorite arc-en-ciel",
 
   "item.fluorescentthings.fluonetherite_block": "Bloc de fluonétherite",
+  "item.fluorescentthings.rainbow_fluorite_block": "Bloc de fluorite arc-en-ciel",
 
   "item.fluorescentthings.fluorescent_torch": "Torche fluorescente",
 
@@ -203,14 +206,24 @@
   "tooltip.fluorescentthings.chisel.help": "§eMaj + Clic droit§r §7dans l'air pour effacer les données§r",
   "tooltip.fluorescentthings.chisel.shift_up": "§7Appuyer sur§r §eMaj§r§7 pour plus d'informations§r",
   "tooltip.fluorescentthings.chisel.lastchange": "§7Dernier bloc modifié§r %s §7à§r %s §r",
-  "tooltip.fluorescentthings.fluorescent_bow.description": "§7Les flèches tirées avec cet arc appliquent un §9effet lumineux§r pendant 3 secondes aux cibles touchées§r",
+  "tooltip.fluorescentthings.fluorite_bow.description": "§7Les flèches tirées avec cet arc appliquent un §9effet lumineux§r pendant 3 secondes aux cibles touchées§r",
+
+  "tooltip.fluorescentthings.shift_up": "§7Press§r §eShift§r§7 for more Information§r",
+  "tooltip.fluorescentthings.set_title_prefix.autunite": "§b Autunite Armor Set§r",
+  "tooltip.fluorescentthings.set_title_prefix.scheelite": "§b Scheelite Armor Set§r",
+  "tooltip.fluorescentthings.set_title_prefix.agrellite": "§b Agrellite Armor Set§r",
+  "tooltip.fluorescentthings.set_title_prefix.wernerite": "§b Wernerite Armor Set§r",
+  "tooltip.fluorescentthings.set_title_prefix.fluonetherite": "§b Fluonetherite Armor Set§r",
+  "tooltip.fluorescentthings.set_footer": "§7Note: All mineral armor sets from the fluorescent things mod also give the §afluo§r effect",
+  "tooltip.fluorescentthings.set_description": "§7 Full set bonuses :",
+  "tooltip.fluorescentthings.luck": "§7 - §2Luck§r §r",
+  "tooltip.fluorescentthings.water_breathing": "§7 - §9Water Breathing§r §r",
+  "tooltip.fluorescentthings.health_boost": "§7 - §5Health Boost§r §r",
+  "tooltip.fluorescentthings.jump": "§7 - §eJump Boost§r §r",
+  "tooltip.fluorescentthings.night_vision": "§7 - §8Night vision§r §r §r",
+  "tooltip.fluorescentthings.fluo": "§7 - §aFluo§r §r §r",
 
   "sounds.fluorescentthings.chisel_use": "Burin utilisé",
-  "sounds.fluorescentthings.autunite_block_break": "Bloc cassé",
-  "sounds.fluorescentthings.autunite_block_step": "Pas",
-  "sounds.fluorescentthings.autunite_block_place": "Bloc placé",
-  "sounds.fluorescentthings.autunite_block_hit": "Bloc frappé",
-  "sounds.fluorescentthings.autunite_block_fall": "Dégâts de chute",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Disque musical Bagarre de bar",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bagarre de bar (CC0)",
@@ -220,7 +233,7 @@
   "item.minecraft.lingering_potion.effect.fluorescentthings_fluorescence_potion": "Potion de fluorescence persistante",
   "item.minecraft.tipped_arrow.effect.fluorescentthings_fluorescence_potion": "Flèche de fluorescence",
 
-  "painting.fluorescentthings.holy_autunite.title": "Sacrée autunite",
+  "painting.fluorescentthings.holy_fluorite.title": "Sacrée autunite",
   "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo"

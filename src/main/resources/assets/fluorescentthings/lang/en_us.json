@@ -57,6 +57,7 @@
   "block.fluorescentthings.wernerite_block": "Block of Wernerite",
 
   "block.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
+  "block.fluorescentthings.rainbow_fluorite_block": "Block of Rainbow Fluorite",
 
   "block.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
@@ -121,8 +122,10 @@
   "item.fluorescentthings.wernerite_dust": "Wernerite Dust",
   "item.fluorescentthings.fluorescent_coal": "Fluorescent Coal",
   "item.fluorescentthings.fluonetherite_ingot": "Fluonetherite Ingot",
+  "item.fluorescentthings.rainbow_fluorite_ingot": "Rainbow Fluorite Ingot",
 
   "item.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
+  "item.fluorescentthings.rainbow_fluorite_block": "Block of Rainbow Fluorite",
 
   "item.fluorescentthings.fluorescent_torch": "Fluorescent Torch",
 
@@ -220,11 +223,6 @@
   "tooltip.fluorescentthings.fluo": "§7 - §aFluo§r §r §r",
 
   "sounds.fluorescentthings.chisel_use" : "Chisel Used",
-  "sounds.fluorescentthings.fluorite_block_break" : "Block break",
-  "sounds.fluorescentthings.fluorite_block_step" : "footsteps",
-  "sounds.fluorescentthings.fluorite_block_place" : "Block Placed",
-  "sounds.fluorescentthings.fluorite_block_hit" : "Block Hit",
-  "sounds.fluorescentthings.fluorite_block_fall" : "Fall damage",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Bar Brawl Music Disc",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bar Brawl (CC0)",
