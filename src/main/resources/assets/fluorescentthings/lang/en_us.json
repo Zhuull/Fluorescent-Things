@@ -221,6 +221,7 @@
   "tooltip.fluorescentthings.jump": "§7 - §eJump Boost§r §r",
   "tooltip.fluorescentthings.night_vision": "§7 - §8Night vision§r §r §r",
   "tooltip.fluorescentthings.fluo": "§7 - §aFluo§r §r §r",
+  "tooltip.fluorescentthings.hammer_crounching" : "§7Sneak when mining to only break one block§r",
 
   "sounds.fluorescentthings.chisel_use" : "Chisel Used",
 

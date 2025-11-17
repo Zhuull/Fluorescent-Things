@@ -57,7 +57,7 @@ public class ModEvents {
             for (BlockPos pos : HammerItem.getBlocksToMine(hammer.getRange(), initialPos, serverPlayer)) {
                 // ignore intialPos as it has alreeady been destroyed and ignore blocks that are not correct for this tool.
                 // eg : we should absolutly not destroyed a bedrock block that is next to the initali block
-                if (pos == initialPos || !hammer.isCorrectToolForDrops(mainHandItem, e.getLevel().getBlockState(pos))) {
+                if (pos.equals(initialPos) || !hammer.isCorrectToolForDrops(mainHandItem, e.getLevel().getBlockState(pos))) {
                     continue;
                 }
 

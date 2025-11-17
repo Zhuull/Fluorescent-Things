@@ -1,15 +1,18 @@
 package com.zhuul.fluorescentthings.items.tools;
 
-import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.utils.ModTags;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +21,10 @@ import java.util.List;
 public class HammerItem extends DiggerItem {
 
     private final int range;
+    private final float miningSpeedMultiplier;
 
     public int DEFAULT_RANGE = 1;
+    public float DEFAULT_MINING_SPEED_MULTIPLIER = 1f;
     public static float DEFAULT_ATTACK_DAMAGE = 6f;
     public static float DEFAULT_ATTACK_SPEED = -3f;
     public static int DEFAULT_ENCHANTABILITY = 28;
@@ -27,16 +32,31 @@ public class HammerItem extends DiggerItem {
     public HammerItem(ToolMaterial toolMaterial, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
         this.range = DEFAULT_RANGE;
+        this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
         this.range = range;
+        this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
+    }
+
+    public HammerItem(ToolMaterial toolMaterial, int range, float miningSpeedMultiplier, Properties properties) {
+        super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
+        this.range = range;
+        this.miningSpeedMultiplier = miningSpeedMultiplier;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, float attackDamage, float attackSpeed, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, attackDamage, attackSpeed, getProperties(properties));
         this.range = range;
+        this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
+    }
+
+    public HammerItem(ToolMaterial toolMaterial, int range, float miningSpeedMultiplier, float attackDamage, float attackSpeed, Properties properties) {
+        super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, attackDamage, attackSpeed, getProperties(properties));
+        this.range = range;
+        this.miningSpeedMultiplier = miningSpeedMultiplier;
     }
 
     private static Properties getProperties(Properties properties) {
@@ -65,6 +85,12 @@ public class HammerItem extends DiggerItem {
             return pos;
         }
 
+        // if crouching, only destroy the initial block
+        if (player.isCrouching()) {
+            //pos.add(new BlockPos(initialBlock.getX(), initialBlock.getY(), initialBlock.getZ()));
+            return pos;
+        }
+
         // Note : less compact code but better for performances because it only does 3 verifications
         if (traceResult.getDirection() == Direction.DOWN || traceResult.getDirection() == Direction.UP) {
             for (int x = -range; x <= range; x++) {
@@ -87,10 +113,27 @@ public class HammerItem extends DiggerItem {
                 }
             }
         }
-
         return pos;
     }
 
+    @Override
+    public float getDestroySpeed(@NotNull ItemStack stack, @NotNull BlockState state) {
+        return super.getDestroySpeed(stack, state) * getMiningSpeedMultiplier();
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+        if (Screen.hasShiftDown()) {
+            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.hammer_crounching"));
+        } else {
+            tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.shift_up"));
+        }
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    }
+
+    protected float getMiningSpeedMultiplier() {
+        return miningSpeedMultiplier;
+    }
 
     public int getRange() {
         return range;

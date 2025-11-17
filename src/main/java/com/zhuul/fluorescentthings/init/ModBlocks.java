@@ -17,6 +17,7 @@ import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralOreBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -98,7 +99,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> RAINBOW_FLUORITE_BLOCK = register("rainbow_fluorite_block", MineralBlockBlock::new);
 
-    public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new);
+    public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new, true);
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_TORCH = register("fluorescent_torch", FluorescentTorchBlock::new);
@@ -108,6 +109,13 @@ public class ModBlocks {
     private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {
         DeferredBlock<B> block = BLOCKS.registerBlock(name, supplier, BlockBehaviour.Properties.of());
         ModItems.ITEMS.registerSimpleBlockItem(name, block);
+        return block;
+    }
+
+    private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier, Boolean isFireResistant) {
+        DeferredBlock<B> block = BLOCKS.registerBlock(name, supplier, BlockBehaviour.Properties.of());
+        Item.Properties properties = isFireResistant ? new Item.Properties().fireResistant() : new Item.Properties();
+        ModItems.ITEMS.registerSimpleBlockItem(name, block, properties);
         return block;
     }
 

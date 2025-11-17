@@ -6,9 +6,8 @@
     "g": "fluorescentthings:autunite_gem"
   },
   "pattern": [
-    "  g",
-    " / ",
-    "/  "
+    " g",
+    "/ "
   ],
   "result": {
     "count": 1,

@@ -1,4 +1,4 @@
-// 1.21.4	2025-09-27T01:09:23.5254857	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2025-11-17T14:51:16.6868591	Tags for minecraft:item mod id fluorescentthings
 286597d0ecb68429fe5ce6f8e09065559f468169 data/c/tags/item/ingots.json
 31a797ba37af207c3eaab0c01da6fda80ea58dc2 data/fluorescentthings/tags/item/agrellite_tool_materials.json
 2dd183a4566635c65bde63849e18aedd67cbac5f data/fluorescentthings/tags/item/autunite_tool_materials.json
@@ -16,6 +16,9 @@ da811edfaa3c886426a7d10ec52920f8e64a9ec6 data/minecraft/tags/item/chicken_food.j
 477f0bc2ce6d9390126f6d26b1beb9afafe2e5c4 data/minecraft/tags/item/doors.json
 4d0a620c94776c2b8ac126f7678c3c6c31147dc5 data/minecraft/tags/item/enchantable/armor.json
 b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/minecraft/tags/item/enchantable/bow.json
+c7ff52c9040520d7b5a24065f3ef17c09f8f51a8 data/minecraft/tags/item/enchantable/durability.json
+c7ff52c9040520d7b5a24065f3ef17c09f8f51a8 data/minecraft/tags/item/enchantable/mining.json
+c7ff52c9040520d7b5a24065f3ef17c09f8f51a8 data/minecraft/tags/item/enchantable/mining_loot.json
 987d35ab7795a96aa36299ec40c25ed563e61da1 data/minecraft/tags/item/foot_armor.json
 37c3593e1ffd8bb7198e51503303efdc9250972d data/minecraft/tags/item/head_armor.json
 c143638a77c43d2089c27c14e1f4c0e610e8ebc9 data/minecraft/tags/item/hoes.json

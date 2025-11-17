@@ -149,6 +149,18 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.BOW_ENCHANTABLE).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
+        tag(ItemTags.MINING_ENCHANTABLE).add(
+                ModItems.AUTUNITE_HAMMER.get(),
+                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
+        );
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(
+                ModItems.AUTUNITE_HAMMER.get(),
+                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
+        );
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
+                ModItems.AUTUNITE_HAMMER.get(),
+                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
+        );
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
                 ModItems.AUTUNITE_HELMET.get(),
                 ModItems.SCHEELITE_HELMET.get(),

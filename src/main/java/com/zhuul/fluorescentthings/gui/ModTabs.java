@@ -115,8 +115,8 @@ public class ModTabs {
             ModItems.SCHEELITE_AXE,
             ModItems.AGRELLITE_AXE,
             ModItems.WERNERITE_AXE,
-            ModItems.AUTUNITE_HAMER,
-            ModItems.AUTUNITE_NETHERITE_HAMER
+            ModItems.AUTUNITE_HAMMER,
+            ModItems.AUTUNITE_NETHERITE_HAMMER
     );
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(

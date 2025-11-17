@@ -22,6 +22,7 @@ public class FluoNetheriteArmorFactory {
         public Helmet(Properties properties) {
             super(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, ArmorType.HELMET, properties
                     .repairable(ModItems.FLUONETHERITE_INGOT.get())
+                    .fireResistant()
                     .rarity(Rarity.EPIC)
             );
         }
@@ -37,6 +38,7 @@ public class FluoNetheriteArmorFactory {
         public Boots(Properties properties) {
             super(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, ArmorType.BOOTS, properties
                     .repairable(ModItems.FLUONETHERITE_INGOT.get())
+                    .fireResistant()
                     .rarity(Rarity.EPIC)
             );
         }
@@ -52,6 +54,7 @@ public class FluoNetheriteArmorFactory {
         public Chestplate(Properties properties) {
             super(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, ArmorType.CHESTPLATE, properties
                     .repairable(ModItems.FLUONETHERITE_INGOT.get())
+                    .fireResistant()
                     .rarity(Rarity.EPIC)
             );
         }
@@ -67,6 +70,7 @@ public class FluoNetheriteArmorFactory {
         public Leggings(Properties properties) {
             super(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, ArmorType.LEGGINGS, properties
                     .repairable(ModItems.FLUONETHERITE_INGOT.get())
+                    .fireResistant()
                     .rarity(Rarity.EPIC)
             );
         }

@@ -1,4 +1,4 @@
-// 1.21.4	2025-09-27T01:09:23.5184853	My Recipes
+// 1.21.4	2025-11-17T12:46:59.7218525	My Recipes
 9fcc0fd65036a039caad7c3ff61b5c11003f50f0 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks.json
 d89108f3a4fd46000a89f04ab08b8f7c06ee7ecd data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks_crafting.json
 06d982f6dbcedfef6a2c1f968d0c92c652c500c6 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_brick_slab.json
@@ -131,7 +131,7 @@ cc9b6f38b50885dbad640c9d5ada4fa34b395f1c data/fluorescentthings/recipe/agrellite
 a91afbbe85b6a0d81a50fd2b2ece5452afc67bbc data/fluorescentthings/recipe/autunite_block.json
 f5b4180b6d10a7ee27318fc355d12c58b1b8456c data/fluorescentthings/recipe/autunite_boots.json
 2ce762f842448bf5cc896511284e8e075d8bb6ca data/fluorescentthings/recipe/autunite_chestplate.json
-f9a56dcea0e51a7030930cc047a1560c27c2e365 data/fluorescentthings/recipe/autunite_chisel.json
+cc2c0e7be6aff927ff74d3ddf8138be5e3f67585 data/fluorescentthings/recipe/autunite_chisel.json
 15d577507bdea07e2e6db3dcf83322a49cc424be data/fluorescentthings/recipe/autunite_door.json
 4338bb3e18993013119bd439f66812af0e9ca7e4 data/fluorescentthings/recipe/autunite_gem_from_blasting_agrellite_ore.json
 e252d370821de9179e9c0ed156933a3f70e6df27 data/fluorescentthings/recipe/autunite_gem_from_blasting_autunite_ore.json

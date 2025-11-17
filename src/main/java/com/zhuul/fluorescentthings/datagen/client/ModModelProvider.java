@@ -93,8 +93,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.AGRELLITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.WERNERITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
-        itemModels.generateFlatItem(ModItems.AUTUNITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.AUTUNITE_NETHERITE_HAMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AUTUNITE_NETHERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateFlatItem(ModItems.AUTUNITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
 

@@ -91,8 +91,8 @@ public class ModItems {
     public static final DeferredItem<HoeItem> AGRELLITE_HOE = register("agrellite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.AGRELLITE, p));
     public static final DeferredItem<HoeItem> WERNERITE_HOE = register("wernerite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.WERNERITE, p));
 
-    public static final DeferredItem<HammerItem> AUTUNITE_HAMER = register("autunite_hammer", AutuniteHammerItem::new);
-    public static final DeferredItem<HammerItem> AUTUNITE_NETHERITE_HAMER = register("autunite_netherite_hammer", AutuniteNetheriteHammerItem::new);
+    public static final DeferredItem<HammerItem> AUTUNITE_HAMMER = register("autunite_hammer", AutuniteHammerItem::new);
+    public static final DeferredItem<HammerItem> AUTUNITE_NETHERITE_HAMMER = register("autunite_netherite_hammer", AutuniteNetheriteHammerItem::new);
 
     public static final DeferredItem<BowItem> FLUORESCENT_BOW = register("fluorescent_bow", FluorescentBowItem::new);
 
