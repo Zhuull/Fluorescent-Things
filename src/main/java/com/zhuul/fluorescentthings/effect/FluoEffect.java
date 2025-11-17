@@ -41,7 +41,7 @@ public class FluoEffect extends MobEffect {
         entity.setGlowingTag(true);
         // NOTE : Dynamic light is disable because it's causing performance issues and sone bugs at the moment
         // If I can think about a better way to it in the futur, I will update this code
-        // this.createDynamicLight(level, entity, amplifier);
+//         this.createDynamicLight(level, entity, amplifier);
 
         return true;
     }

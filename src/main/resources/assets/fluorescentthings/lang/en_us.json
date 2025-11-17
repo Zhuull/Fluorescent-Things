@@ -236,5 +236,7 @@
   "painting.fluorescentthings.holy_fluorite.title": "Holy fluorite",
   "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
-  "effect.fluorescentthings.fluo": "Fluo"
+  "effect.fluorescentthings.fluo": "Fluo",
+
+  "enchantment.fluorescentthings.fluo": "Fluo"
 }

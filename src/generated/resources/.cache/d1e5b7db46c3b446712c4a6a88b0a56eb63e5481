@@ -1,4 +1,4 @@
-// 1.21.4	2025-11-17T12:46:59.7218525	My Recipes
+// 1.21.4	2025-11-17T17:46:43.3513162	My Recipes
 9fcc0fd65036a039caad7c3ff61b5c11003f50f0 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks.json
 d89108f3a4fd46000a89f04ab08b8f7c06ee7ecd data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_bricks_crafting.json
 06d982f6dbcedfef6a2c1f968d0c92c652c500c6 data/fluorescentthings/advancement/recipes/building_blocks/fluorescent_brick_slab.json
@@ -155,7 +155,7 @@ bf98099254e3052fbd4a5d39a716e3b96c60fa1c data/fluorescentthings/recipe/autunite_
 ec6e6aad3eac5a1b2ba3df105dd40945824a078e data/fluorescentthings/recipe/autunite_horse_armor.json
 2f05b004e069b4f5fce23e4c16022f572eda1dda data/fluorescentthings/recipe/autunite_leggings.json
 7848de446c6c431c7c3d31bf94997b2635575c2f data/fluorescentthings/recipe/autunite_netherite_hammer.json
-e1f7e54b022d8b8c29360e81ce5e925daf65e927 data/fluorescentthings/recipe/autunite_netherite_hammer_upgrade.json
+119b54e522ce0be97bb1238d05b211ce4284ce37 data/fluorescentthings/recipe/autunite_netherite_hammer_upgrade.json
 ef6c74bead1e5cec080bb1f9f25f349a157917a3 data/fluorescentthings/recipe/autunite_pickaxe.json
 66f4ad68d816caa760ee5877c40ba1ee313698db data/fluorescentthings/recipe/autunite_shovel.json
 17d6ea0a2b2b8153ef393e357655bd96471a6523 data/fluorescentthings/recipe/autunite_sword.json

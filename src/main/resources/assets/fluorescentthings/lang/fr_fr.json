@@ -237,5 +237,7 @@
   "painting.fluorescentthings.holy_fluorite.title": "Sacrée autunite",
   "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
-  "effect.fluorescentthings.fluo": "Fluo"
+  "effect.fluorescentthings.fluo": "Fluo",
+
+  "enchantment.fluorescentthings.fluo": "Fluo"
 }
