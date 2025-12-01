@@ -13,6 +13,7 @@ out
 *.iml
 .idea
 .vscode
+.cursor
 
 # gradle
 build
@@ -25,3 +26,5 @@ runs
 run-data
 
 repo
+
+internal-*.md
