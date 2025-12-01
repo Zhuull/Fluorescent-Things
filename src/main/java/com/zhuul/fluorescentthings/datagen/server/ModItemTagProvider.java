@@ -62,6 +62,18 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUONETHERITE_BLOCK.asItem(),
                 ModBlocks.RAINBOW_FLUORITE_BLOCK.asItem()
         );
+        tag(ModTags.Items.FLUORESCENT_GLASS).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem()
+        );
+        tag(ModTags.Items.FLUORESCENT_GLASS_PANE).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.asItem()
+        );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_WOOD.asItem()
         );
@@ -115,6 +127,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(Tags.Items.INGOTS).add(
                 ModItems.RAINBOW_FLUORITE_INGOT.get()
+        );
+        tag(Tags.Items.NUGGETS).add(
+                ModItems.RAINBOW_FLUORITE_NUGGET.get()
         );
         tag(ItemTags.SWORDS).add(
                 ModItems.AUTUNITE_SWORD.get(),

@@ -149,5 +149,4 @@ public class ModEvents {
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.REDSTONE, ModPotions.LONG_FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }
-
 }

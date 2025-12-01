@@ -1,24 +1,36 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.utils.ModTags;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.*;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.BlastingRecipe;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.ItemLike;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
@@ -156,16 +168,40 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("g g")
                 .define('g', ModItems.AUTUNITE_GEM.get())
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), 16)
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get())
+                .unlockedBy("has_fluorescent_glass", has(ModBlocks.AUTUNITE_FLUORESCENT_GLASS)).save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(), 16)
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get())
+                .unlockedBy("has_fluorescent_glass", has(ModBlocks.AGRELLITE_FLUORESCENT_GLASS)).save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), 16)
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get())
+                .unlockedBy("has_fluorescent_glass", has(ModBlocks.SCHEELITE_FLUORESCENT_GLASS)).save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), 16)
+                .pattern("ggg")
+                .pattern("ggg")
+                .define('g', ModBlocks.WERNERITE_FLUORESCENT_GLASS.get())
+                .unlockedBy("has_fluorescent_glass", has(ModBlocks.WERNERITE_FLUORESCENT_GLASS)).save(output);
+
     }
 
     private void buildShapelessRecipes() {
-        //fluonetherite_gem_from_block
+
         shapeless(RecipeCategory.MISC, ModItems.FLUONETHERITE_INGOT.get())
                 .requires(Items.NETHERITE_INGOT, 1)
-                .requires(ModTags.Items.MINERAL_GEM)
-                .requires(ModTags.Items.MINERAL_GEM)
-                .requires(ModTags.Items.MINERAL_GEM)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM))
+                .requires(ModItems.RAINBOW_FLUORITE_INGOT)
+                .unlockedBy("has_rainbow_fluorite_ingot", has(ModItems.RAINBOW_FLUORITE_INGOT))
                 .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
                 .save(output, "fluorescentthings:fluonetherite_ingot_crafting");
 
@@ -262,6 +298,30 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModBlocks.FLUORESCENT_WOOD, 1)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
 
+        // Autunite glass
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get())
+                .requires(ModItems.AUTUNITE_DUST.get())
+                .requires(Items.GLASS, 1)
+                .unlockedBy("has_autunite_dust", has(ModItems.AUTUNITE_DUST)).save(output);
+
+        // Scheelite glass
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get())
+                .requires(ModItems.SCHEELITE_DUST.get())
+                .requires(Items.GLASS, 1)
+                .unlockedBy("has_scheelite_dust", has(ModItems.SCHEELITE_DUST)).save(output);
+
+        // Agrellite glass
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get())
+                .requires(ModItems.AGRELLITE_DUST.get())
+                .requires(Items.GLASS, 1)
+                .unlockedBy("has_agrellite_dust", has(ModItems.AGRELLITE_DUST)).save(output);
+
+        // Wernerite glass
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WERNERITE_FLUORESCENT_GLASS.get())
+                .requires(ModItems.WERNERITE_DUST.get())
+                .requires(Items.GLASS, 1)
+                .unlockedBy("has_wernerite_dust", has(ModItems.WERNERITE_DUST)).save(output);
+
         //fluorite_netherite_hammer
         shapeless(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
                 .requires(ModItems.AUTUNITE_HAMMER.get())
@@ -284,7 +344,7 @@ public class ModRecipeProvider extends RecipeProvider {
         createStorageBlockRecipes(ModBlocks.AGRELLITE_BLOCK.get(), ModItems.AGRELLITE_GEM.get());
         createStorageBlockRecipes(ModBlocks.WERNERITE_BLOCK.get(), ModItems.WERNERITE_GEM.get());
         createStorageBlockRecipes(ModBlocks.FLUONETHERITE_BLOCK.get(), ModItems.FLUONETHERITE_INGOT.get());
-        createStorageBlockRecipes(ModBlocks.RAINBOW_FLUORITE_BLOCK.get(), ModItems.RAINBOW_FLUORITE_INGOT.get());
+        createStorageBlockRecipes(ModBlocks.RAINBOW_FLUORITE_BLOCK.get(), ModItems.RAINBOW_FLUORITE_INGOT.get(), ModItems.RAINBOW_FLUORITE_NUGGET.get());
     }
 
     private void buildArmorRecipes() {

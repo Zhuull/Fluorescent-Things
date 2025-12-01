@@ -1,7 +1,12 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
+import java.util.Set;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -17,9 +22,6 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Set;
 
 public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
@@ -57,6 +59,14 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());
+        dropWhenSilkTouch(ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get());
+        dropWhenSilkTouch(ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get());
+        dropWhenSilkTouch(ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get());
+        dropWhenSilkTouch(ModBlocks.WERNERITE_FLUORESCENT_GLASS.get());
+        dropWhenSilkTouch(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get());
+        dropWhenSilkTouch(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get());
+        dropWhenSilkTouch(ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get());
+        dropWhenSilkTouch(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get());
 
         dropSelf(ModBlocks.FLUORESCENT_BRICK_WALL.get());
         dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());

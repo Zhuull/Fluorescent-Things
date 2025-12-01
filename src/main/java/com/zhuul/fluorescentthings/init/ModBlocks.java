@@ -3,8 +3,36 @@ package com.zhuul.fluorescentthings.init;
 import java.util.function.Function;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-
-import com.zhuul.fluorescentthings.blocks.building.*;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickSlabBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickStairsBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickWallBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentBricksBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentChiseledBricksBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneSlabBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneStairsBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneWallBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentDoorBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentGlassBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentGlassPaneBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentPlanksBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentSlabBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneSlabBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneStairsBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneWallBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentStairsBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentStoneBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentStoneButtonBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentStonePressurePlateBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentTrapDoorBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodButtonBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodPressurePlateBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodSlabBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodStairsBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceBlock;
+import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceGateBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentAttachedMelonStemBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonStemBlock;
@@ -15,14 +43,30 @@ import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralOreBlock;
+
+import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
+import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
+import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModBlocks {
@@ -100,6 +144,16 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RAINBOW_FLUORITE_BLOCK = register("rainbow_fluorite_block", MineralBlockBlock::new);
 
     public static final DeferredBlock<Block> FLUONETHERITE_BLOCK = register("fluonetherite_block", FluonetheriteBlockBlock::new, true);
+
+    // GLASS
+    public static final DeferredBlock<Block> AUTUNITE_FLUORESCENT_GLASS = register("autunite_fluorescent_glass", p -> new FluorescentGlassBlock(MapColor.COLOR_GREEN, p));
+    public static final DeferredBlock<Block> SCHEELITE_FLUORESCENT_GLASS = register("scheelite_fluorescent_glass", p -> new FluorescentGlassBlock(MapColor.COLOR_CYAN, p));
+    public static final DeferredBlock<Block> AGRELLITE_FLUORESCENT_GLASS = register("agrellite_fluorescent_glass", p -> new FluorescentGlassBlock(MapColor.COLOR_PINK, p));
+    public static final DeferredBlock<Block> WERNERITE_FLUORESCENT_GLASS = register("wernerite_fluorescent_glass", p -> new FluorescentGlassBlock(MapColor.COLOR_YELLOW, p));
+    public static final DeferredBlock<IronBarsBlock> AUTUNITE_FLUORESCENT_GLASS_PANE = register("autunite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_GREEN, p));
+    public static final DeferredBlock<IronBarsBlock> SCHEELITE_FLUORESCENT_GLASS_PANE = register("scheelite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_CYAN, p));
+    public static final DeferredBlock<IronBarsBlock> AGRELLITE_FLUORESCENT_GLASS_PANE = register("agrellite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_PINK, p));
+    public static final DeferredBlock<IronBarsBlock> WERNERITE_FLUORESCENT_GLASS_PANE = register("wernerite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_YELLOW, p));
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_TORCH = register("fluorescent_torch", FluorescentTorchBlock::new);

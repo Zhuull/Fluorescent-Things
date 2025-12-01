@@ -1,8 +1,11 @@
 package com.zhuul.fluorescentthings.gui;
 
+import java.util.List;
+
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -15,8 +18,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.List;
 
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
 public class ModTabs {
@@ -70,8 +71,15 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE,
             ModBlocks.FLUORESCENT_WOOD_BUTTON,
             ModBlocks.FLUORESCENT_WOOD_STAIRS,
-            ModBlocks.FLUORESCENT_WOOD_SLAB
-
+            ModBlocks.FLUORESCENT_WOOD_SLAB,
+            ModBlocks.AUTUNITE_FLUORESCENT_GLASS,
+            ModBlocks.AGRELLITE_FLUORESCENT_GLASS,
+            ModBlocks.SCHEELITE_FLUORESCENT_GLASS,
+            ModBlocks.WERNERITE_FLUORESCENT_GLASS,
+            ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE,
+            ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE,
+            ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE,
+            ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE
     );
 
     private static final List<ItemLike> COLORED_BLOCKS_LIST = List.of(
@@ -170,6 +178,7 @@ public class ModTabs {
             ModItems.AGRELLITE_GEM,
             ModItems.WERNERITE_GEM,
             ModItems.RAINBOW_FLUORITE_INGOT,
+            ModItems.RAINBOW_FLUORITE_NUGGET,
             ModItems.FLUORESCENT_COAL,
             ModItems.FLUONETHERITE_INGOT,
             ModItems.FLUORESCENT_SMITHING_TEMPLATE

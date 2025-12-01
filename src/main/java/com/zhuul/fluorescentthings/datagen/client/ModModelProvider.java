@@ -3,6 +3,7 @@ package com.zhuul.fluorescentthings.datagen.client;
 import java.util.stream.Stream;
 
 import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -55,6 +56,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.AGRELLITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.WERNERITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAINBOW_FLUORITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.RAINBOW_FLUORITE_NUGGET.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUONETHERITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
 
@@ -143,6 +145,11 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
+
+        blockModels.createGlassBlocks(ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get());
+        blockModels.createGlassBlocks(ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(), ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get());
+        blockModels.createGlassBlocks(ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get());
+        blockModels.createGlassBlocks(ModBlocks.WERNERITE_FLUORESCENT_GLASS.get(), ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get());
 
         blockModels.createTrivialCube(ModBlocks.AUTUNITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.SCHEELITE_ORE.get());

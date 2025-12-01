@@ -123,6 +123,7 @@
   "item.fluorescentthings.fluorescent_coal": "Fluorescent Coal",
   "item.fluorescentthings.fluonetherite_ingot": "Fluonetherite Ingot",
   "item.fluorescentthings.rainbow_fluorite_ingot": "Rainbow Fluorite Ingot",
+  "item.fluorescentthings.rainbow_fluorite_nugget": "Rainbow Fluorite Nugget",
 
   "item.fluorescentthings.fluonetherite_block": "Block of Fluonetherite",
   "item.fluorescentthings.rainbow_fluorite_block": "Block of Rainbow Fluorite",
@@ -237,6 +238,8 @@
   "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo",
+  "effect.fluorescentthings.fluo.description": "Make an entity shining in the dark",
 
-  "enchantment.fluorescentthings.fluo": "Fluo"
+  "enchantment.fluorescentthings.fluo": "Fluo",
+  "enchantment.fluorescentthings.fluo.desc": "Apply the fluo effect on hit."
 }

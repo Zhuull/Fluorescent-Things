@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -62,6 +63,8 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_TRAPDOOR.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_MELON_STEM.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), RenderType.cutout());
+//            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_GLASS.get(), RenderType.translucent());
+//            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
         });
     }
     

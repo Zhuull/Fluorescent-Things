@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fluorescentthings:agrellite_dust",
+    "minecraft:glass"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:agrellite_fluorescent_glass"
+  }
+}

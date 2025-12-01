@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item.fluorescentthings.rainbow_fluorite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:rainbow_fluorite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:item.fluorescentthings.rainbow_fluorite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_item.fluorescentthings.rainbow_fluorite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:item.fluorescentthings.rainbow_fluorite_ingot_from_nuggets"
+    ]
+  }
+}

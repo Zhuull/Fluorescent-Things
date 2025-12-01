@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_autunite_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:autunite_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:autunite_fluorescent_glass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_autunite_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:autunite_fluorescent_glass"
+    ]
+  }
+}

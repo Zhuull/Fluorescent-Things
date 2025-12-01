@@ -12,10 +12,7 @@ import com.zhuul.fluorescentthings.items.food.FluorescentMelonSeedsBlockItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentMelonSliceItem;
 import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
-import com.zhuul.fluorescentthings.items.ores.FluonetheriteIngotItem;
-import com.zhuul.fluorescentthings.items.ores.MineralDustItem;
-import com.zhuul.fluorescentthings.items.ores.MineralGemItem;
-import com.zhuul.fluorescentthings.items.ores.RainbowIngotItem;
+import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.AutuniteNetheriteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
@@ -49,6 +46,7 @@ public class ModItems {
     public static final DeferredItem<Item> WERNERITE_GEM = register("wernerite_gem", MineralGemItem::new);
 
     public static final DeferredItem<Item> RAINBOW_FLUORITE_INGOT = register("rainbow_fluorite_ingot", RainbowIngotItem::new);
+    public static final DeferredItem<Item> RAINBOW_FLUORITE_NUGGET = register("rainbow_fluorite_nugget", RainbowNuggetItem::new);
 
     public static final DeferredItem<Item> FLUORESCENT_COAL = register("fluorescent_coal", FluorescentCoalItem::new);
     public static final DeferredItem<Item> FLUONETHERITE_INGOT = register("fluonetherite_ingot", FluonetheriteIngotItem::new);

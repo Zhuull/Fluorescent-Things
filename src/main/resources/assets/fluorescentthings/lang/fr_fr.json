@@ -123,6 +123,7 @@
   "item.fluorescentthings.fluorescent_coal": "Charbon fluorescent",
   "item.fluorescentthings.fluonetherite_ingot": "Lingot de fluonétherite",
   "item.fluorescentthings.rainbow_fluorite_ingot": "Lingot de fluorite arc-en-ciel",
+  "item.fluorescentthings.rainbow_fluorite_nugget": "Pépite de fluorite arc-en-ciel",
 
   "item.fluorescentthings.fluonetherite_block": "Bloc de fluonétherite",
   "item.fluorescentthings.rainbow_fluorite_block": "Bloc de fluorite arc-en-ciel",
@@ -238,6 +239,8 @@
   "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo",
+  "effect.fluorescentthings.fluo.description": "Fait briller les entités dans le noir",
 
-  "enchantment.fluorescentthings.fluo": "Fluo"
+  "enchantment.fluorescentthings.fluo": "Fluo",
+  "enchantment.fluorescentthings.fluo.desc": "Applique l'effet fluo à l'impact."
 }

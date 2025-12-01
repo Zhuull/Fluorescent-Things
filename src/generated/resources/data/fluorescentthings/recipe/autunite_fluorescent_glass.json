@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fluorescentthings:autunite_dust",
+    "minecraft:glass"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:autunite_fluorescent_glass"
+  }
+}

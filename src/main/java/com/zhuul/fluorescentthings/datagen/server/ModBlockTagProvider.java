@@ -150,9 +150,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         );
         tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL)
                 .addTag(BlockTags.NEEDS_IRON_TOOL)
-                .add(
-                        ModBlocks.FLUONETHERITE_BLOCK.get()
-                );
+                .add(ModBlocks.FLUONETHERITE_BLOCK.get())
+                .add(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
         tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL)
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
                 .remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL);

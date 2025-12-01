@@ -30,6 +30,8 @@ public class ModTags {
         public static final TagKey<Item> MINERAL_GEM = createTag("mineral_gem");
         public static final TagKey<Item> MINERAL_DUST = createTag("mineral_dust");
         public static final TagKey<Item> MINERAL_BLOCK = createTag("mineral_block");
+        public static final TagKey<Item> FLUORESCENT_GLASS = createTag("fluorescent_glass");
+        public static final TagKey<Item> FLUORESCENT_GLASS_PANE = createTag("fluorescent_glass_pane");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
