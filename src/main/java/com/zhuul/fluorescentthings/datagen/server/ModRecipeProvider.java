@@ -169,30 +169,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('g', ModItems.AUTUNITE_GEM.get())
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
-
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), 16)
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get())
-                .unlockedBy("has_fluorescent_glass", has(ModBlocks.AUTUNITE_FLUORESCENT_GLASS)).save(output);
-
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(), 16)
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get())
-                .unlockedBy("has_fluorescent_glass", has(ModBlocks.AGRELLITE_FLUORESCENT_GLASS)).save(output);
-
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), 16)
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get())
-                .unlockedBy("has_fluorescent_glass", has(ModBlocks.SCHEELITE_FLUORESCENT_GLASS)).save(output);
-
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), 16)
-                .pattern("ggg")
-                .pattern("ggg")
-                .define('g', ModBlocks.WERNERITE_FLUORESCENT_GLASS.get())
-                .unlockedBy("has_fluorescent_glass", has(ModBlocks.WERNERITE_FLUORESCENT_GLASS)).save(output);
+        //glass
+        createGlassRecipes(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModItems.AUTUNITE_DUST.get());
+        createGlassRecipes(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), ModItems.SCHEELITE_DUST.get());
+        createGlassRecipes(ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(), ModItems.AGRELLITE_DUST.get());
+        createGlassRecipes(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.WERNERITE_FLUORESCENT_GLASS.get(), ModItems.WERNERITE_DUST.get());
 
     }
 
@@ -297,30 +278,6 @@ public class ModRecipeProvider extends RecipeProvider {
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get(), 4)
                 .requires(ModBlocks.FLUORESCENT_WOOD, 1)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
-
-        // Autunite glass
-        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get())
-                .requires(ModItems.AUTUNITE_DUST.get())
-                .requires(Items.GLASS, 1)
-                .unlockedBy("has_autunite_dust", has(ModItems.AUTUNITE_DUST)).save(output);
-
-        // Scheelite glass
-        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get())
-                .requires(ModItems.SCHEELITE_DUST.get())
-                .requires(Items.GLASS, 1)
-                .unlockedBy("has_scheelite_dust", has(ModItems.SCHEELITE_DUST)).save(output);
-
-        // Agrellite glass
-        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get())
-                .requires(ModItems.AGRELLITE_DUST.get())
-                .requires(Items.GLASS, 1)
-                .unlockedBy("has_agrellite_dust", has(ModItems.AGRELLITE_DUST)).save(output);
-
-        // Wernerite glass
-        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WERNERITE_FLUORESCENT_GLASS.get())
-                .requires(ModItems.WERNERITE_DUST.get())
-                .requires(Items.GLASS, 1)
-                .unlockedBy("has_wernerite_dust", has(ModItems.WERNERITE_DUST)).save(output);
 
         //fluorite_netherite_hammer
         shapeless(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
@@ -596,6 +553,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_" + block.asItem().getName().getString(), has(block)).save(output, ingot.asItem().getName().getString() + "_from_block");
         shapeless(RecipeCategory.MISC, nugget, 9).requires(ingot)
                 .unlockedBy("has_" + ingot.asItem().getName().getString(), has(ingot)).save(output);
+    }
+
+    protected void createGlassRecipes(ItemLike pane, ItemLike glass, ItemLike dust) {
+        //glass block
+        shaped(RecipeCategory.BUILDING_BLOCKS, glass, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', Items.GLASS).define('D', dust)
+                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(glass)+ "_from_glass");
+        //glass pane
+        shaped(RecipeCategory.BUILDING_BLOCKS, pane, 16).pattern("ggg").pattern("ggg").define('g', glass)
+                .unlockedBy("has_" + glass.asItem().getName().getString(), has(glass)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane)+ "_from_glass");
+        shaped(RecipeCategory.BUILDING_BLOCKS, pane, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', glass).define('D', dust)
+                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane)+ "_from_pane");
+
     }
 
     protected void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {

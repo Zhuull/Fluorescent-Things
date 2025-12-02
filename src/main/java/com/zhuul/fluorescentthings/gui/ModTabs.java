@@ -95,7 +95,8 @@ public class ModTabs {
             ModBlocks.DEEPSLATE_AGRELLITE_ORE,
             ModBlocks.DEEPSLATE_WERNERITE_ORE,
             ModBlocks.FLUORESCENT_MELON,
-            ModItems.FLUORESCENT_MELON_SEEDS
+            ModItems.FLUORESCENT_MELON_SEEDS,
+            ModBlocks.FLUORESCENT_FARMLAND
     );
 
     private static final List<ItemLike> FUNCTIONAL_BLOCKS_LIST = List.of(

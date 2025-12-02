@@ -34,6 +34,7 @@ import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodStairsBlock;
 import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceBlock;
 import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceGateBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentAttachedMelonStemBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentFarmlandBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonStemBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
@@ -43,10 +44,6 @@ import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralOreBlock;
-
-import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
-import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
-import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -66,7 +63,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModBlocks {
@@ -115,6 +111,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FLUORESCENT_MELON = register("fluorescent_melon", FluorescentMelonBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_MELON_STEM = register("fluorescent_melon_stem", FluorescentMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_ATTACHED_MELON_STEM = register("fluorescent_attached_melon_stem", FluorescentAttachedMelonStemBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_FARMLAND = register("fluorescent_farmland", FluorescentFarmlandBlock::new);
 
     public static final DeferredBlock<DoorBlock> AUTUNITE_DOOR = register("autunite_door", FluorescentDoorBlock::new);
     public static final DeferredBlock<DoorBlock> SCHEELITE_DOOR = register("scheelite_door", FluorescentDoorBlock::new);

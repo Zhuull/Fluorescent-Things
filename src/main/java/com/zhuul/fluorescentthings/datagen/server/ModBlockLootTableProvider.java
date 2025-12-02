@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.datagen.server;
 
 import java.util.Set;
 
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
@@ -80,6 +81,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block,ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
         add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
         add(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), block -> createAttachedStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
+        add(ModBlocks.FLUORESCENT_FARMLAND.get(), block -> createSingleItemTable(Blocks.DIRT));
 
         add(ModBlocks.FLUORESCENT_WALL_TORCH.get(), block -> createOreDrop(block, ModBlocks.FLUORESCENT_TORCH.asItem()));
 

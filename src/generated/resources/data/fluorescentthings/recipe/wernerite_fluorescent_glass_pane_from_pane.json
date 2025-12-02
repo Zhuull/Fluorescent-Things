@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "fluorescentthings:wernerite_dust",
+    "g": "fluorescentthings:wernerite_fluorescent_glass"
+  },
+  "pattern": [
+    "ggg",
+    "gDg",
+    "ggg"
+  ],
+  "result": {
+    "count": 8,
+    "id": "fluorescentthings:wernerite_fluorescent_glass_pane"
+  }
+}

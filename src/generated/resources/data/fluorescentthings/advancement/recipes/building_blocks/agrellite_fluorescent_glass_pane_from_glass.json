@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_autunite_dust": {
+    "has_block.fluorescentthings.agrellite_fluorescent_glass": {
       "conditions": {
         "items": [
           {
-            "items": "fluorescentthings:autunite_dust"
+            "items": "fluorescentthings:agrellite_fluorescent_glass"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fluorescentthings:autunite_fluorescent_glass"
+        "recipe": "fluorescentthings:agrellite_fluorescent_glass_pane_from_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_autunite_dust"
+      "has_block.fluorescentthings.agrellite_fluorescent_glass"
     ]
   ],
   "rewards": {
     "recipes": [
-      "fluorescentthings:autunite_fluorescent_glass"
+      "fluorescentthings:agrellite_fluorescent_glass_pane_from_glass"
     ]
   }
 }

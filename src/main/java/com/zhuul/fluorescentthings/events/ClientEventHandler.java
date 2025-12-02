@@ -63,8 +63,14 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_TRAPDOOR.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_MELON_STEM.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), RenderType.cutout());
-//            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_GLASS.get(), RenderType.translucent());
-//            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_FLUORESCENT_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
         });
     }
     

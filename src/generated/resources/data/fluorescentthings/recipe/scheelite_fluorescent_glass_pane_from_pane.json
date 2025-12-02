@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "fluorescentthings:scheelite_dust",
+    "g": "fluorescentthings:scheelite_fluorescent_glass"
+  },
+  "pattern": [
+    "ggg",
+    "gDg",
+    "ggg"
+  ],
+  "result": {
+    "count": 8,
+    "id": "fluorescentthings:scheelite_fluorescent_glass_pane"
+  }
+}

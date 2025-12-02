@@ -125,6 +125,18 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.WOODEN_PRESSURE_PLATES).add(
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.asItem()
         );
+        tag(Tags.Items.GLASS_BLOCKS).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem()
+        );
+        tag(Tags.Items.GLASS_BLOCKS_CHEAP).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem()
+        );
         tag(Tags.Items.INGOTS).add(
                 ModItems.RAINBOW_FLUORITE_INGOT.get()
         );

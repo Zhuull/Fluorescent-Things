@@ -2,8 +2,16 @@ package com.zhuul.fluorescentthings.datagen.client;
 
 import java.util.stream.Stream;
 
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.blockstates.Variant;
+import net.minecraft.client.data.models.blockstates.VariantProperties;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.lighting.BlockLightEngine;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -15,8 +23,6 @@ import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ConditionalItemModel;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -164,7 +170,10 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
         blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
 
+        createFarmland(ModBlocks.FLUORESCENT_FARMLAND.get(), blockModels);
+
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
+
 
         blockModels.family(ModBlocks.FLUORESCENT_SMOOTH_STONE.get())
                 .stairs(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get())
@@ -212,5 +221,30 @@ public class ModModelProvider extends ModelProvider {
     @Override
     protected @NotNull Stream<? extends Holder<Item>> getKnownItems() {
         return ModItems.ITEMS.getEntries().stream();
+    }
+
+    public void createFarmland(Block block, BlockModelGenerators blockModels) {
+        final ResourceLocation FLUORESCENT_FARMLAND_SIDE_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "block/fluorescent_farmland_dirt");
+        TextureMapping texturemapping = new TextureMapping()
+                .put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE)
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block));
+        TextureMapping texturemapping1 = new TextureMapping()
+                .put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE)
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_moist"));
+        ResourceLocation resourcelocation = ModelTemplates.FARMLAND.create(block, texturemapping, blockModels.modelOutput);
+        ResourceLocation resourcelocation1 = ModelTemplates.FARMLAND.create(TextureMapping.getBlockTexture(block, "_moist"), texturemapping1, blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(block)
+                        .with(createEmptyOrFullDispatch(BlockStateProperties.MOISTURE, 7, resourcelocation1, resourcelocation))
+        );
+    }
+
+    public static <T extends Comparable<T>> PropertyDispatch createEmptyOrFullDispatch(Property<T> property, T minimumValueForFullVariant, ResourceLocation fullVariantModelLocation, ResourceLocation emptyVariantModelLocation) {
+        Variant variant = Variant.variant().with(VariantProperties.MODEL, fullVariantModelLocation);
+        Variant variant1 = Variant.variant().with(VariantProperties.MODEL, emptyVariantModelLocation);
+        return PropertyDispatch.property(property).generate(p -> {
+            boolean flag = p.compareTo(minimumValueForFullVariant) >= 0;
+            return flag ? variant : variant1;
+        });
     }
 }

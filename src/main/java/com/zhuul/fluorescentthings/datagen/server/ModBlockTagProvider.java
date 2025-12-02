@@ -72,6 +72,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get(),
                 ModBlocks.FLUORESCENT_MELON.get()
         );
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
+                ModBlocks.FLUORESCENT_FARMLAND.get()
+        );
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ModBlocks.FLUORESCENT_STONE.get(),
                 ModBlocks.FLUORESCENT_STAIRS.get(),
@@ -138,6 +141,24 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.WOODEN_FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.PLANKS).add(ModBlocks.FLUORESCENT_PLANKS.get());
         tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get());
+        tag(Tags.Blocks.GLASS_BLOCKS).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.get()
+        );
+        tag(Tags.Blocks.GLASS_BLOCKS_CHEAP).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.get()
+        );
+        tag(Tags.Blocks.VILLAGER_FARMLANDS).add(
+                ModBlocks.FLUORESCENT_FARMLAND.get()
+        );
+        tag(BlockTags.BIG_DRIPLEAF_PLACEABLE).add(
+                ModBlocks.FLUORESCENT_FARMLAND.get()
+        );
         tag(BlockTags.WALLS).add(
                 ModBlocks.FLUORESCENT_BRICK_WALL.get(),
                 ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(),

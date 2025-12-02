@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "fluorescentthings:agrellite_dust",
+    "g": "minecraft:glass"
+  },
+  "pattern": [
+    "ggg",
+    "gDg",
+    "ggg"
+  ],
+  "result": {
+    "count": 8,
+    "id": "fluorescentthings:agrellite_fluorescent_glass"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "fluorescentthings:autunite_dust",
+    "g": "minecraft:glass"
+  },
+  "pattern": [
+    "ggg",
+    "gDg",
+    "ggg"
+  ],
+  "result": {
+    "count": 8,
+    "id": "fluorescentthings:autunite_fluorescent_glass"
+  }
+}

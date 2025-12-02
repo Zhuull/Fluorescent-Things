@@ -31,6 +31,7 @@
   "block.fluorescentthings.fluorescent_melon": "Pastèque fluorescente",
   "block.fluorescentthings.fluorescent_attached_melon_stem": "Tige de pastèque fluorescente attachée",
   "block.fluorescentthings.fluorescent_melon_stem": "Tige de pastèque fluorescente",
+  "block.fluorescentthings.fluorescent_farmland": "Terre labourée fluorescente",
 
   "block.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
 
@@ -60,6 +61,15 @@
   "block.fluorescentthings.rainbow_fluorite_block": "Bloc de fluorite arc-en-ciel",
 
   "block.fluorescentthings.fluorescent_torch": "Torche fluorescente",
+
+  "block.fluorescentthings.autunite_fluorescent_glass": "Verre fluorescent d'Autunite",
+  "block.fluorescentthings.scheelite_fluorescent_glass": "Verre fluorescent de Scheelite",
+  "block.fluorescentthings.agrellite_fluorescent_glass": "Verre fluorescent d'Agrellite",
+  "block.fluorescentthings.wernerite_fluorescent_glass": "Verre fluorescent de Wernerite",
+  "block.fluorescentthings.autunite_fluorescent_glass_pane": "Panneau de verre fluorescent d'Autunite",
+  "block.fluorescentthings.scheelite_fluorescent_glass_pane": "Panneau de verre fluorescent de Scheelite",
+  "block.fluorescentthings.agrellite_fluorescent_glass_pane": "Panneau de verre fluorescent d'Agrellite",
+  "block.fluorescentthings.wernerite_fluorescent_glass_pane": "Panneau de verre fluorescent de Wernerite",
 
   "item.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
   "item.fluorescentthings.fluorescent_stairs": "Escaliers fluorescents",
@@ -138,6 +148,7 @@
   "item.fluorescentthings.fluorescent_melon_seeds": "Graines de pastèque fluorescente",
   "item.fluorescentthings.fluorescent_attached_melon_stem": "Tige de pastèque fluorescente attachée",
   "item.fluorescentthings.fluorescent_melon_stem": "Tige de pastèque fluorescente",
+  "item.fluorescentthings.fluorescent_farmland": "Terre labourée fluorescente",
 
 
   "item.fluorescentthings.autunite_chisel": "Burin en autunite",
