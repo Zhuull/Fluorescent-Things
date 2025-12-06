@@ -27,6 +27,7 @@ public class ModTags {
         public static final TagKey<Item> SCHEELITE_TOOL_MATERIALS = createTag("scheelite_tool_materials");
         public static final TagKey<Item> AGRELLITE_TOOL_MATERIALS = createTag("agrellite_tool_materials");
         public static final TagKey<Item> WERNERITE_TOOL_MATERIALS = createTag("warnerite_tool_materials");
+        public static final TagKey<Item> FLUONETHERITE_TOOL_MATERIALS = createTag("fluonetherite_tool_materials");
         public static final TagKey<Item> MINERAL_GEM = createTag("mineral_gem");
         public static final TagKey<Item> MINERAL_DUST = createTag("mineral_dust");
         public static final TagKey<Item> MINERAL_BLOCK = createTag("mineral_block");

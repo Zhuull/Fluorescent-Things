@@ -71,6 +71,8 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_WHEAT.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), RenderType.cutout());
         });
     }
     

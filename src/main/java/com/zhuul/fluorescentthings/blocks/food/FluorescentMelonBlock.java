@@ -23,7 +23,8 @@ public class FluorescentMelonBlock extends Block {
 
     @Override
     public int getLightEmission(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
-        return (int) (Config.DEFAULT_LIGHT_LEVEL.get() * 0.6);
+        return (int) (Config.DEFAULT_LIGHT_LEVEL.get() * 0.7);
     }
+
 
 }

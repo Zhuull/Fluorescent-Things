@@ -8,7 +8,8 @@ public enum MineralColor implements StringRepresentable {
     SCHEELITE("scheelite", 0x4a9eff),
     AGRELLITE("agrellite", 0xff4a9e),
     //    PURPLE("purple", 0x9e4aff),
-    WERNERITE("wernerite", 0xffff4a);
+    WERNERITE("wernerite", 0xffff4a),
+    FLUONETHERITE("fluonetherite", 0x1a1a1a);
 
     private final String name;
     private final int color;

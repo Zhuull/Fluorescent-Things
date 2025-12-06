@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.items.combat;
 
 import com.google.common.collect.ImmutableMap;
 import com.zhuul.fluorescentthings.effect.ModEffects;
+import com.zhuul.fluorescentthings.items.armor.ModArmorMaterials;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -26,6 +27,10 @@ public class ModArmorItem extends ArmorItem {
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
                             new MobEffectInstance(MobEffects.LUCK, 400, 0, false, false)
                     ))
+                    .put(ModArmorMaterials.WERNERITE_ARMOR_MATERIAL, List.of(
+                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
+                            new MobEffectInstance(MobEffects.JUMP, 400, 0, false, false)
+                    ))
                     .put(ModArmorMaterials.SCHEELITE_ARMOR_MATERIAL, List.of(
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
                             new MobEffectInstance(MobEffects.WATER_BREATHING, 400, 0, false, false)
@@ -33,10 +38,6 @@ public class ModArmorItem extends ArmorItem {
                     .put(ModArmorMaterials.AGRELLITE_ARMOR_MATERIAL, List.of(
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
                             new MobEffectInstance(MobEffects.HEALTH_BOOST, 400, 0, false, false)
-                    ))
-                    .put(ModArmorMaterials.WERNERITE_ARMOR_MATERIAL, List.of(
-                            new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 0, false, false),
-                            new MobEffectInstance(MobEffects.JUMP, 400, 0, false, false)
                     ))
                     .put(ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL, List.of(
                             new MobEffectInstance(ModEffects.FLUO_EFFECT, 400, 1, false, false),

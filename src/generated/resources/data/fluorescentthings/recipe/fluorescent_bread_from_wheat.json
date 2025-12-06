@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "w": "fluorescentthings:fluorescent_wheat"
+  },
+  "pattern": [
+    "www"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_bread"
+  }
+}

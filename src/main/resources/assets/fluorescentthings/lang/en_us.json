@@ -32,6 +32,8 @@
   "block.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
   "block.fluorescentthings.fluorescent_melon_stem": "Fluorescent Melon Stem",
   "block.fluorescentthings.fluorescent_farmland": "Fluorescent Farmland",
+  "block.fluorescentthings.fluorescent_wheat_crops": "Fluorescent Wheat",
+  "block.fluorescentthings.fluorescent_berry_bush": "Fluorescent Berries Bush",
 
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent Lamp",
 
@@ -149,6 +151,10 @@
   "item.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
   "item.fluorescentthings.fluorescent_melon_stem": "Fluorescent Melon Stem",
   "item.fluorescentthings.fluorescent_farmland": "Fluorescent Farmland",
+  "item.fluorescentthings.fluorescent_wheat": "Fluorescent Wheat",
+  "item.fluorescentthings.fluorescent_wheat_seeds": "Fluorescent Wheat Seeds",
+  "item.fluorescentthings.fluorescent_berry_bush": "Fluorescent Berries Bush",
+  "item.fluorescentthings.fluorescent_berry": "Fluorescent Berries",
 
   "item.fluorescentthings.autunite_chisel": "Autunite Chisel",
   "item.fluorescentthings.autunite_sword": "Autunite Sword",

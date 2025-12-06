@@ -59,7 +59,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.AGRELLITE_BLOCK.get(),
                 ModBlocks.WERNERITE_BLOCK.get(),
                 ModBlocks.RAINBOW_FLUORITE_BLOCK.get(),
-                ModBlocks.FLUONETHERITE_BLOCK.get()
+                ModBlocks.FLUONETHERITE_BLOCK.get(),
+                ModBlocks.FLUORESCENT_BERRY_BUSH.get()
         );
         tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ModBlocks.FLUORESCENT_WOOD.get(),
@@ -181,7 +182,14 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_MELON.get()
         );
         tag(BlockTags.SWORD_EFFICIENT).add(
-                ModBlocks.FLUORESCENT_MELON.get()
+                ModBlocks.FLUORESCENT_MELON.get(),
+                ModBlocks.FLUORESCENT_BERRY_BUSH.get()
+        );
+        tag(BlockTags.FALL_DAMAGE_RESETTING).add(
+                ModBlocks.FLUORESCENT_BERRY_BUSH.get()
+        );
+        tag(BlockTags.BEE_GROWABLES).add(
+                ModBlocks.FLUORESCENT_BERRY_BUSH.get()
         );
     }
 }

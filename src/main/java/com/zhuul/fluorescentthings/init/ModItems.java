@@ -7,10 +7,7 @@ import com.zhuul.fluorescentthings.items.armor.AutuniteHorseArmorItem;
 import com.zhuul.fluorescentthings.items.armor.FluoNetheriteArmorFactory;
 import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
 import com.zhuul.fluorescentthings.items.combat.*;
-import com.zhuul.fluorescentthings.items.food.FluorescentBreadItem;
-import com.zhuul.fluorescentthings.items.food.FluorescentMelonSeedsBlockItem;
-import com.zhuul.fluorescentthings.items.food.FluorescentMelonSliceItem;
-import com.zhuul.fluorescentthings.items.food.FluorescentSteakItem;
+import com.zhuul.fluorescentthings.items.food.*;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
@@ -19,15 +16,7 @@ import com.zhuul.fluorescentthings.items.tools.ChiselItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.item.SmithingTemplateItem;
-import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -58,6 +47,9 @@ public class ModItems {
     public static final DeferredItem<Item> FLUORESCENT_BREAD = register("fluorescent_bread", FluorescentBreadItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SLICE = register("fluorescent_melon_slice", FluorescentMelonSliceItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SEEDS = register("fluorescent_melon_seeds", FluorescentMelonSeedsBlockItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_WHEAT = register("fluorescent_wheat", FluorescentWheatItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_WHEAT_SEEDS = register("fluorescent_wheat_seeds", p -> new BlockItem(ModBlocks.FLUORESCENT_WHEAT.get(), p));
+    public static final DeferredItem<Item> FLUORESCENT_BERRY = register("fluorescent_berry", FluorescentBerryItem::new);
 
     //Swords
     public static final DeferredItem<SwordItem> AUTUNITE_SWORD = register("autunite_sword", p -> new MineralToolFactory.Sword(MineralColor.AUTUNITE, p));

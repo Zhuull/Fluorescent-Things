@@ -2,7 +2,15 @@ package com.zhuul.fluorescentthings.datagen.server;
 
 import java.util.Set;
 
+import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
@@ -78,14 +86,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.AGRELLITE_TRAPDOOR.get());
         dropSelf(ModBlocks.WERNERITE_TRAPDOOR.get());
 
-        add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block,ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
-        add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
-        add(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), block -> createAttachedStemDrops(block,ModItems.FLUORESCENT_MELON_SEEDS.get()));
+        add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
+        add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block, ModItems.FLUORESCENT_MELON_SEEDS.get()));
+        add(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), block -> createAttachedStemDrops(block, ModItems.FLUORESCENT_MELON_SEEDS.get()));
         add(ModBlocks.FLUORESCENT_FARMLAND.get(), block -> createSingleItemTable(Blocks.DIRT));
+        add(ModBlocks.FLUORESCENT_WHEAT.get(), block -> createCrops(ModBlocks.FLUORESCENT_WHEAT.get(), ModItems.FLUORESCENT_WHEAT.get(), ModItems.FLUORESCENT_WHEAT_SEEDS.get(), FluorescentWheatBlock.MAX_AGE));
+        add(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), block -> createBerryBush(block,ModItems.FLUORESCENT_BERRY.get(), FluorescentBerryBushBlock.AGE));
 
         add(ModBlocks.FLUORESCENT_WALL_TORCH.get(), block -> createOreDrop(block, ModBlocks.FLUORESCENT_TORCH.asItem()));
 
-        add(ModBlocks.FLUORESCENT_STONE.get(), block -> createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,LootItem.lootTableItem(ModBlocks.FLUORESCENT_COBBLESTONE.get()))));
+        add(ModBlocks.FLUORESCENT_STONE.get(), block -> createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(ModBlocks.FLUORESCENT_COBBLESTONE.get()))));
 
         add(ModBlocks.AUTUNITE_ORE.get(), block -> createOreDrop(block, ModItems.AUTUNITE_GEM.get()));
         add(ModBlocks.SCHEELITE_ORE.get(), block -> createOreDrop(block, ModItems.SCHEELITE_GEM.get()));
@@ -119,6 +129,31 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 .apply(ApplyBonusCount.addOreBonusCount(registryLookup.getOrThrow(Enchantments.FORTUNE)))
                 )
         );
+    }
+
+    private LootTable.Builder createCrops(Block crops, Item food, Item seeds, int maxAge) {
+        LootItemCondition.Builder lootConditionBuilder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crops)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FluorescentWheatBlock.AGE, maxAge));
+        return this.createCropDrops(crops, food, seeds, lootConditionBuilder);
+    }
+
+
+    private LootTable.Builder createBerryBush(Block bush, Item berry, Property<Integer> age) {
+        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.applyExplosionDecay(bush, LootTable.lootTable()
+                .withPool(
+                    LootPool.lootPool().when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(bush).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(age, 3)))
+                            .add(LootItem.lootTableItem(berry))
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
+                            .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                )
+                .withPool(
+                    LootPool.lootPool()
+                            .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(bush).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(age, 2)))
+                            .add(LootItem.lootTableItem(berry))
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                ));
     }
 
     @Override

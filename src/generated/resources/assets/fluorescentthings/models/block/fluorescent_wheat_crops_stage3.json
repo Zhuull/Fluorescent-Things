@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "fluorescentthings:block/fluorescent_wheat_crops_stage3"
+  }
+}

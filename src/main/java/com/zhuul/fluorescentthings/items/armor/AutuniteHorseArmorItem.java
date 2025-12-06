@@ -1,7 +1,6 @@
 package com.zhuul.fluorescentthings.items.armor;
 
 import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.Rarity;
 

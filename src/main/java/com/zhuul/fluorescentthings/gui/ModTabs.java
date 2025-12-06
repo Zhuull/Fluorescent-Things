@@ -27,7 +27,8 @@ public class ModTabs {
     private static final List<String> EXCLUDED_BLOCKS = List.of(
             ModBlocks.FLUORESCENT_WALL_TORCH.getRegisteredName(),
             ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.getRegisteredName(),
-            ModBlocks.FLUORESCENT_MELON_STEM.getRegisteredName()
+            ModBlocks.FLUORESCENT_MELON_STEM.getRegisteredName(),
+            ModBlocks.FLUORESCENT_BERRY_BUSH.getRegisteredName()
     );
 
     private static final List<ItemLike> buildingBlocks = List.of(
@@ -96,7 +97,9 @@ public class ModTabs {
             ModBlocks.DEEPSLATE_WERNERITE_ORE,
             ModBlocks.FLUORESCENT_MELON,
             ModItems.FLUORESCENT_MELON_SEEDS,
-            ModBlocks.FLUORESCENT_FARMLAND
+            ModBlocks.FLUORESCENT_FARMLAND,
+            ModItems.FLUORESCENT_WHEAT,
+            ModItems.FLUORESCENT_WHEAT_SEEDS
     );
 
     private static final List<ItemLike> FUNCTIONAL_BLOCKS_LIST = List.of(
@@ -166,7 +169,9 @@ public class ModTabs {
             ModItems.FLUORESCENT_STEAK,
             ModItems.FLUORESCENT_COOKED_STEAK,
             ModItems.FLUORESCENT_BREAD,
-            ModItems.FLUORESCENT_MELON_SLICE
+            ModItems.FLUORESCENT_MELON_SLICE,
+            ModItems.FLUORESCENT_WHEAT,
+            ModItems.FLUORESCENT_BERRY
     );
 
     private static final List<ItemLike> INGREDIENTS_BLOCKS_LIST = List.of(

@@ -32,6 +32,8 @@
   "block.fluorescentthings.fluorescent_attached_melon_stem": "Tige de pastèque fluorescente attachée",
   "block.fluorescentthings.fluorescent_melon_stem": "Tige de pastèque fluorescente",
   "block.fluorescentthings.fluorescent_farmland": "Terre labourée fluorescente",
+  "block.fluorescentthings.fluorescent_wheat_crops": "Blé fluorescent",
+  "block.fluorescentthings.fluorescent_berry_bush": "Buisson à baies fluorescentes",
 
   "block.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
 
@@ -149,6 +151,10 @@
   "item.fluorescentthings.fluorescent_attached_melon_stem": "Tige de pastèque fluorescente attachée",
   "item.fluorescentthings.fluorescent_melon_stem": "Tige de pastèque fluorescente",
   "item.fluorescentthings.fluorescent_farmland": "Terre labourée fluorescente",
+  "item.fluorescentthings.fluorescent_wheat": "Blé fluorescent",
+  "item.fluorescentthings.fluorescent_wheat_seeds": "Graines de blé fluorescentes",
+  "item.fluorescentthings.fluorescent_berry_bush": "Buisson à baies fluorescentes",
+  "item.fluorescentthings.fluorescent_berry": "Baies fluorescentes",
 
 
   "item.fluorescentthings.autunite_chisel": "Burin en autunite",

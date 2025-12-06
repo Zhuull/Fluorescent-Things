@@ -83,6 +83,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
+        //fluorite_chisel
+        shaped(RecipeCategory.FOOD, ModItems.FLUORESCENT_BREAD.get())
+                .pattern("www")
+                .define('w', ModItems.FLUORESCENT_WHEAT.get())
+                .unlockedBy("has_fluorescent_wheat", has(ModItems.FLUORESCENT_WHEAT)).save(output, "fluorescentthings:fluorescent_bread_from_wheat");
+
         //fluorite_bow
         shaped(RecipeCategory.COMBAT, ModItems.FLUORESCENT_BOW.get())
                 .pattern(" gs")

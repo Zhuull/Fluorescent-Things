@@ -117,6 +117,7 @@ public class MineralToolFactory {
             case SCHEELITE -> ModItems.SCHEELITE_GEM.get();
             case AGRELLITE -> ModItems.AGRELLITE_GEM.get();
             case WERNERITE -> ModItems.WERNERITE_GEM.get();
+            case FLUONETHERITE -> ModItems.FLUONETHERITE_INGOT.get();
         };
     }
 
@@ -126,14 +127,17 @@ public class MineralToolFactory {
             case SCHEELITE -> ModToolTiers.SCHEELITE;
             case AGRELLITE -> ModToolTiers.AGRELLITE;
             case WERNERITE -> ModToolTiers.WERNERITE;
+            case FLUONETHERITE -> ModToolTiers.FLUONETHERITE;
         };
     }
 
     private static float getMineralMultiplier(MineralColor color, float baseValue) {
         return switch (color) {
             case AUTUNITE -> baseValue;
-            case SCHEELITE -> baseValue * 1.25f;
-            case AGRELLITE, WERNERITE -> baseValue * 1.4f;
+            case WERNERITE -> baseValue * 1.25f;
+            case AGRELLITE -> baseValue * 1.4f;
+            case SCHEELITE -> baseValue * 1.5f;
+            case FLUONETHERITE -> baseValue * 1.7f;
         };
     }
 }

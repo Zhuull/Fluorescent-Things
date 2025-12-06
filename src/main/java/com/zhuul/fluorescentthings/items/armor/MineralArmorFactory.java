@@ -2,7 +2,6 @@ package com.zhuul.fluorescentthings.items.armor;
 
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -119,6 +118,7 @@ public class MineralArmorFactory {
             case SCHEELITE -> ModArmorMaterials.SCHEELITE_ARMOR_MATERIAL;
             case AGRELLITE -> ModArmorMaterials.AGRELLITE_ARMOR_MATERIAL;
             case WERNERITE -> ModArmorMaterials.WERNERITE_ARMOR_MATERIAL;
+            case FLUONETHERITE -> ModArmorMaterials.FLUONETHERITE_ARMOR_MATERIAL;
         };
     }
 
@@ -128,6 +128,7 @@ public class MineralArmorFactory {
             case SCHEELITE -> ModItems.SCHEELITE_GEM.get();
             case AGRELLITE -> ModItems.AGRELLITE_GEM.get();
             case WERNERITE -> ModItems.WERNERITE_GEM.get();
+            case FLUONETHERITE -> ModItems.FLUONETHERITE_INGOT.get();
         };
     }
 }

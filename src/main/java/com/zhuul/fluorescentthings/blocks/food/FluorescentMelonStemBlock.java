@@ -33,7 +33,7 @@ public class FluorescentMelonStemBlock extends StemBlock {
 
     @Override
     public int getLightEmission(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
-        return (int) (Config.DEFAULT_LIGHT_LEVEL.get() * 0.5);
+        return (int) (Config.DEFAULT_LIGHT_LEVEL.get() * 0.6);
     }
 
 }

@@ -32,6 +32,9 @@ public class ModDataMapProvider extends DataMapProvider {
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(ModItems.FLUORESCENT_MELON_SEEDS.getId(), new Compostable(0.4f),false)
                 .add(ModItems.FLUORESCENT_MELON_SLICE.getId(), new Compostable(0.6f),false)
-                .add(ModBlocks.FLUORESCENT_MELON.getId(), new Compostable(0.7f),false);
+                .add(ModBlocks.FLUORESCENT_MELON.getId(), new Compostable(0.7f),false)
+                .add(ModItems.FLUORESCENT_WHEAT.getId(), new Compostable(0.6f),false)
+                .add(ModItems.FLUORESCENT_WHEAT_SEEDS.getId(), new Compostable(0.4f),false)
+                .add(ModItems.FLUORESCENT_BERRY.getId(), new Compostable(0.3f),false);
     }
 }

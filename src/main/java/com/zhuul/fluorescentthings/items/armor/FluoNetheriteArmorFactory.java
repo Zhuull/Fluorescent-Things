@@ -6,7 +6,6 @@ import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.ModArmorItem;
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;

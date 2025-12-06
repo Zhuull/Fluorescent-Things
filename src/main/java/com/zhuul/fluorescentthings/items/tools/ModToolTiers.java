@@ -5,11 +5,13 @@ import net.minecraft.world.item.ToolMaterial;
 
 public class ModToolTiers {
     public static final ToolMaterial AUTUNITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
-            1300, 7f, 3f, 28, ModTags.Items.AUTUNITE_TOOL_MATERIALS);
-    public static final ToolMaterial SCHEELITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
-            1400, 7f, 3f, 28, ModTags.Items.SCHEELITE_TOOL_MATERIALS);
-    public static final ToolMaterial AGRELLITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
-            1500, 7f, 3f, 28, ModTags.Items.AGRELLITE_TOOL_MATERIALS);
+            600, 7f, 3f, 28, ModTags.Items.AUTUNITE_TOOL_MATERIALS);
     public static final ToolMaterial WERNERITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
-            1600, 7f, 3f, 28, ModTags.Items.WERNERITE_TOOL_MATERIALS);
+            1200, 7f, 3f, 28, ModTags.Items.WERNERITE_TOOL_MATERIALS);
+    public static final ToolMaterial SCHEELITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
+            1800, 7f, 3f, 28, ModTags.Items.SCHEELITE_TOOL_MATERIALS);
+    public static final ToolMaterial AGRELLITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
+            2000, 7f, 3f, 28, ModTags.Items.AGRELLITE_TOOL_MATERIALS);
+    public static final ToolMaterial FLUONETHERITE = new ToolMaterial(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL,
+            2200, 7f, 3f, 28, ModTags.Items.FLUONETHERITE_TOOL_MATERIALS);
 }

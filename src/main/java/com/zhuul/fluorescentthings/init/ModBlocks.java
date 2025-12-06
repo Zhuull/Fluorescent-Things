@@ -33,10 +33,7 @@ import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodSlabBlock;
 import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodStairsBlock;
 import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceBlock;
 import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceGateBlock;
-import com.zhuul.fluorescentthings.blocks.food.FluorescentAttachedMelonStemBlock;
-import com.zhuul.fluorescentthings.blocks.food.FluorescentFarmlandBlock;
-import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonBlock;
-import com.zhuul.fluorescentthings.blocks.food.FluorescentMelonStemBlock;
+import com.zhuul.fluorescentthings.blocks.food.*;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
@@ -108,10 +105,14 @@ public class ModBlocks {
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_LAMP = register("fluorescent_lamp", FluorescentLampBlock::new);
+
+    // FOOD
     public static final DeferredBlock<Block> FLUORESCENT_MELON = register("fluorescent_melon", FluorescentMelonBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_MELON_STEM = register("fluorescent_melon_stem", FluorescentMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_ATTACHED_MELON_STEM = register("fluorescent_attached_melon_stem", FluorescentAttachedMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_FARMLAND = register("fluorescent_farmland", FluorescentFarmlandBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_WHEAT = registerWithoutItem("fluorescent_wheat_crops", FluorescentWheatBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_BERRY_BUSH = registerWithoutItem("fluorescent_berry_bush", FluorescentBerryBushBlock::new);
 
     public static final DeferredBlock<DoorBlock> AUTUNITE_DOOR = register("autunite_door", FluorescentDoorBlock::new);
     public static final DeferredBlock<DoorBlock> SCHEELITE_DOOR = register("scheelite_door", FluorescentDoorBlock::new);
@@ -161,6 +162,10 @@ public class ModBlocks {
         DeferredBlock<B> block = BLOCKS.registerBlock(name, supplier, BlockBehaviour.Properties.of());
         ModItems.ITEMS.registerSimpleBlockItem(name, block);
         return block;
+    }
+    // unique register function for all blocks
+    private static <B extends Block> DeferredBlock<B> registerWithoutItem(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {
+        return BLOCKS.registerBlock(name, supplier, BlockBehaviour.Properties.of());
     }
 
     private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier, Boolean isFireResistant) {

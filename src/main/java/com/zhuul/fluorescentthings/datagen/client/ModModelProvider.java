@@ -1,24 +1,28 @@
 package com.zhuul.fluorescentthings.datagen.client;
 
+import java.util.function.Function;
 import java.util.stream.Stream;
 
+import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.blockstates.Variant;
 import net.minecraft.client.data.models.blockstates.VariantProperties;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.lighting.BlockLightEngine;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.combat.ModArmorMaterials;
+import com.zhuul.fluorescentthings.items.armor.ModArmorMaterials;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -51,6 +55,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FLUORESCENT_BREAD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SLICE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SEEDS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_WHEAT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_BERRY.get(), ModelTemplates.FLAT_ITEM);
 
         //ingredients
         itemModels.generateFlatItem(ModItems.AUTUNITE_DUST.get(), ModelTemplates.FLAT_ITEM);
@@ -174,6 +180,8 @@ public class ModModelProvider extends ModelProvider {
 
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
 
+        blockModels.createCropBlock(ModBlocks.FLUORESCENT_WHEAT.get(), FluorescentWheatBlock.AGE, 0, 1, 2, 3, 4, 5, 6, 7);
+        createCrossCropBlock(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), FluorescentBerryBushBlock.AGE, blockModels);
 
         blockModels.family(ModBlocks.FLUORESCENT_SMOOTH_STONE.get())
                 .stairs(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get())
@@ -246,5 +254,16 @@ public class ModModelProvider extends ModelProvider {
             boolean flag = p.compareTo(minimumValueForFullVariant) >= 0;
             return flag ? variant : variant1;
         });
+    }
+
+    private void createCrossCropBlock(Block block, IntegerProperty ageProperty, BlockModelGenerators blockModels) {
+        PropertyDispatch properties = PropertyDispatch.property(ageProperty).generate(
+                p -> Variant.variant().with(VariantProperties.MODEL, this.createSuffixedVariant(block, "_stage" + p, ModelTemplates.CROSS, TextureMapping::cross, blockModels))
+        );
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(properties));
+    }
+
+    public ResourceLocation createSuffixedVariant(Block block, String suffix, ModelTemplate modelTemplate, Function<ResourceLocation, TextureMapping> textureMappingGetter, BlockModelGenerators blockModels) {
+        return modelTemplate.createWithSuffix(block, suffix, textureMappingGetter.apply(TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput);
     }
 }

@@ -36,6 +36,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.SCHEELITE_TOOL_MATERIALS).add(ModItems.SCHEELITE_GEM.get());
         tag(ModTags.Items.AGRELLITE_TOOL_MATERIALS).add(ModItems.AGRELLITE_GEM.get());
         tag(ModTags.Items.WERNERITE_TOOL_MATERIALS).add(ModItems.WERNERITE_GEM.get());
+        tag(ModTags.Items.FLUONETHERITE_TOOL_MATERIALS).add(ModItems.FLUONETHERITE_INGOT.get());
         tag(ModTags.Items.MINERAL_REPAIRABLE).add(
                 ModItems.AUTUNITE_GEM.get(),
                 ModItems.SCHEELITE_GEM.get(),
@@ -263,10 +264,32 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.WERNERITE_GEM.get()
         );
         tag(ItemTags.PARROT_FOOD).add(
-                ModItems.FLUORESCENT_MELON_SEEDS.get()
+                ModItems.FLUORESCENT_MELON_SEEDS.get(),
+                ModItems.FLUORESCENT_WHEAT_SEEDS.get()
         );
         tag(ItemTags.CHICKEN_FOOD).add(
-                ModItems.FLUORESCENT_MELON_SEEDS.get()
+                ModItems.FLUORESCENT_MELON_SEEDS.get(),
+                ModItems.FLUORESCENT_WHEAT_SEEDS.get()
+        );
+        tag(Tags.Items.CROPS).add(
+                ModBlocks.FLUORESCENT_MELON.asItem(),
+                ModItems.FLUORESCENT_WHEAT_SEEDS.get()
+        );
+        tag(Tags.Items.FOODS_FRUIT).add(
+                ModItems.FLUORESCENT_MELON_SLICE.get()
+        );
+        tag(ItemTags.FOX_FOOD).add(
+                ModItems.FLUORESCENT_BERRY.get()
+        );
+        tag(Tags.Items.FOODS_BERRY).add(
+                ModItems.FLUORESCENT_BERRY.get()
+        );
+        tag(Tags.Items.FOODS).add(
+                ModItems.FLUORESCENT_WHEAT.get()
+        );
+        tag(Tags.Items.SEEDS).add(
+                ModItems.FLUORESCENT_MELON_SEEDS.get(),
+                ModItems.FLUORESCENT_WHEAT_SEEDS.get()
         );
     }
 }
