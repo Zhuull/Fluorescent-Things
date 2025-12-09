@@ -35,6 +35,8 @@ public class FluorescentThings {
 
         // Register the Deferred Register to the mod event bus so tabs get registered
         ModTabs.REGISTRY.register(modEventBus);
+//        ModFluids.FLUID_TYPES.register(modEventBus);
+//        ModFluids.FLUIDS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModDataComponents.register(modEventBus);

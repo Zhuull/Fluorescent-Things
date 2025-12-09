@@ -52,7 +52,14 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
         dropSelf(ModBlocks.FLUONETHERITE_BLOCK.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD.get());
+        dropSelf(ModBlocks.FLUORESCENT_LOG.get());
+        dropSelf(ModBlocks.FLUORESCENT_STRIPPED_LOG.get());
+        dropSelf(ModBlocks.FLUORESCENT_STRIPPED_WOOD.get());
+        dropSelf(ModBlocks.FLUORESCENT_SAPLING.get());
         dropSelf(ModBlocks.FLUORESCENT_PLANKS.get());
+
+        add(ModBlocks.FLUORESCENT_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.FLUORESCENT_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+
         dropSelf(ModBlocks.FLUORESCENT_TORCH.get());
 
         dropSelf(ModBlocks.FLUORESCENT_STAIRS.get());
@@ -102,8 +109,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.AGRELLITE_ORE.get(), block -> createOreDrop(block, ModItems.AGRELLITE_GEM.get()));
         add(ModBlocks.WERNERITE_ORE.get(), block -> createOreDrop(block, ModItems.WERNERITE_GEM.get()));
         add(ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.AUTUNITE_GEM.get(), 1, 3));
-        add(ModBlocks.DEEPSLATE_SCHEELITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.SCHEELITE_GEM.get(), 1, 3));
-        add(ModBlocks.DEEPSLATE_AGRELLITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.AGRELLITE_GEM.get(), 1, 3));
         add(ModBlocks.DEEPSLATE_WERNERITE_ORE.get(), block -> createMultipleOreDrops(block, ModItems.WERNERITE_GEM.get(), 1, 3));
 
         add(ModBlocks.AUTUNITE_DOOR.get(), this::createDoorTable);

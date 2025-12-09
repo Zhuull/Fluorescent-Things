@@ -20,6 +20,11 @@
   "block.fluorescentthings.fluorescent_brick_slab": "Dalle en briques fluorescentes",
   "block.fluorescentthings.fluorescent_brick_wall": "Mur en briques fluorescentes",
   "block.fluorescentthings.fluorescent_wood": "Bois fluorescent",
+  "block.fluorescentthings.fluorescent_stripped_wood": "Bois fluorescent écorcé",
+  "block.fluorescentthings.fluorescent_log": "Bûche fluorescente",
+  "block.fluorescentthings.fluorescent_stripped_log": "Bûche fluorescente écorcé",
+  "block.fluorescentthings.fluorescent_leaves": "Feuilles fluorescentes",
+  "block.fluorescentthings.fluorescent_sapling": "Pousse d'arbre fluorescente",
   "block.fluorescentthings.fluorescent_planks": "Planches fluorescentes",
   "block.fluorescentthings.fluorescent_wood_stairs": "Escaliers en bois fluorescent",
   "block.fluorescentthings.fluorescent_wood_slab": "Dalle en bois fluorescent",
@@ -37,6 +42,9 @@
 
   "block.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
 
+  "block.fluorescentthings.fluorescent_water": "Eau fluorescente",
+  "block.fluorescentthings.fluorescent_water_flowing": "Eau fluorescente coulante",
+
   "block.fluorescentthings.autunite_door": "Porte en autunite",
   "block.fluorescentthings.scheelite_door": "Porte en scheelite",
   "block.fluorescentthings.agrellite_door": "Porte en agrellite",
@@ -51,8 +59,6 @@
   "block.fluorescentthings.agrellite_ore": "Minerai d'agrellite",
   "block.fluorescentthings.wernerite_ore": "Minerai de wernerite",
   "block.fluorescentthings.deepslate_autunite_ore": "Minerai d'autunite des abîmes",
-  "block.fluorescentthings.deepslate_scheelite_ore": "Minerai de scheelite des abîmes",
-  "block.fluorescentthings.deepslate_agrellite_ore": "Minerai d'agrellite des abîmes",
   "block.fluorescentthings.deepslate_wernerite_ore": "Minerai de wernerite des abîmes",
   "block.fluorescentthings.autunite_block": "Bloc d'autunite",
   "block.fluorescentthings.scheelite_block": "Bloc de scheelite",
@@ -92,6 +98,11 @@
   "item.fluorescentthings.fluorescent_brick_slab": "Dalle en briques fluorescentes",
   "item.fluorescentthings.fluorescent_brick_wall": "Mur en briques fluorescentes",
   "item.fluorescentthings.fluorescent_wood": "Bois fluorescent",
+  "item.fluorescentthings.fluorescent_stripped_wood": "Bois fluorescent écorcé",
+  "item.fluorescentthings.fluorescent_log": "Bûche fluorescente",
+  "item.fluorescentthings.fluorescent_stripped_log": "Bûche fluorescente écorcé",
+  "item.fluorescentthings.fluorescent_leaves": "Feuilles fluorescentes",
+  "item.fluorescentthings.fluorescent_sapling": "Pousse d'arbre fluorescente",
   "item.fluorescentthings.fluorescent_planks": "Planches fluorescentes",
   "item.fluorescentthings.fluorescent_wood_pressure_plate": "Plaque de pression en bois fluorescent",
   "item.fluorescentthings.fluorescent_wood_button": "Bouton en bois fluorescent",
@@ -101,6 +112,10 @@
   "item.fluorescentthings.fluorescent_wooden_fence_gate": "Portique en bois fluorescent",
 
   "item.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
+
+  "item.fluorescentthings.fluorescent_water": "Eau fluorescente",
+  "item.fluorescentthings.fluorescent_water_flowing": "Eau fluorescente coulante",
+  "item.fluorescentthings.fluorescent_water_bucket": "Seau d'eau fluorescente",
 
   "item.fluorescentthings.autunite_door": "Porte en autunite",
   "item.fluorescentthings.scheelite_door": "Porte en scheelite",
@@ -116,8 +131,6 @@
   "item.fluorescentthings.agrellite_ore": "Minerai d'agrellite",
   "item.fluorescentthings.wernerite_ore": "Minerai de wernerite",
   "item.fluorescentthings.deepslate_autunite_ore": "Minerai d'autunite des abîmes",
-  "item.fluorescentthings.deepslate_scheelite_ore": "Minerai de scheelite des abîmes",
-  "item.fluorescentthings.deepslate_agrellite_ore": "Minerai d'agrellite des abîmes",
   "item.fluorescentthings.deepslate_wernerite_ore": "Minerai de wernerite des abîmes",
   "item.fluorescentthings.autunite_block": "Bloc d'autunite",
   "item.fluorescentthings.scheelite_block": "Bloc de scheelite",
@@ -252,8 +265,8 @@
   "item.minecraft.lingering_potion.effect.fluorescentthings_fluorescence_potion": "Potion de fluorescence persistante",
   "item.minecraft.tipped_arrow.effect.fluorescentthings_fluorescence_potion": "Flèche de fluorescence",
 
-  "painting.fluorescentthings.holy_fluorite.title": "Sacrée autunite",
-  "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
+  "painting.fluorescentthings.holy_dust.title": "Sacrée autunite",
+  "painting.fluorescentthings.holy_dust.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo",
   "effect.fluorescentthings.fluo.description": "Fait briller les entités dans le noir",

@@ -1,7 +1,13 @@
-// 1.21.4	2025-12-06T23:55:39.061189	Tags for minecraft:block mod id fluorescentthings
+// 1.21.4	2025-12-08T22:59:37.7492869	Tags for minecraft:block mod id fluorescentthings
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks.json
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks/cheap.json
+3e2d53f223b9c285c659b57bc485b47e6a0dce36 data/c/tags/block/ores.json
+d30eaabd7b9c781bfd46b363d8d348bdfa06b22a data/c/tags/block/ores_in_ground/deepslate.json
+912992b9ab071f41ec622aad8ebc8d97dd1adf07 data/c/tags/block/ores_in_ground/netherrack.json
+912992b9ab071f41ec622aad8ebc8d97dd1adf07 data/c/tags/block/ores_in_ground/stone.json
 3fd7dcf970d8c206a582f2c873288f3676b4ba65 data/c/tags/block/storage_blocks.json
+bc560ff0f456c7907091b474a421e66680925b4b data/c/tags/block/stripped_logs.json
+c209c47aee58fae1993695201c80e863ffe5a056 data/fluorescentthings/tags/block/fluorescent_logs.json
 91b8d7058c0dfe8f619d349fa37cf4f3154ba21d data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool.json
 3f51c9352c42d67f8c25a155d6ca1b107b772119 data/fluorescentthings/tags/block/needs_fluorescent_tool.json
 afba31de918e4630f18831d81280ed400ded178a data/fluorescentthings/tags/block/transformable_blocks.json
@@ -12,14 +18,20 @@ c5a9f99b3fb05e7d9288410380f7d83552ab9475 data/minecraft/tags/block/big_dripleaf_
 ba68a014211b0c05840bdbea1ea17f40cf6907e8 data/minecraft/tags/block/fall_damage_resetting.json
 340c3afcc4e88f56a438a5907a5518727995441d data/minecraft/tags/block/fences.json
 6749e37bd192d191dbc03b51a21176f6abeda0ad data/minecraft/tags/block/fence_gates.json
-b1e18f50505a8877462338793604f1cce5a0498c data/minecraft/tags/block/logs.json
+f170709e2aa122f4b21976d95c683e058bdb1d62 data/minecraft/tags/block/leaves.json
+23919352d5987aa79d507f0592198568b56a2dd0 data/minecraft/tags/block/logs.json
+c209c47aee58fae1993695201c80e863ffe5a056 data/minecraft/tags/block/logs_that_burn.json
 36329a3d4e4a1b7d688a26cb1aad6513aef8718d data/minecraft/tags/block/mineable/axe.json
-854512bf6497b4f53041f9023b267ed13f2abf12 data/minecraft/tags/block/mineable/pickaxe.json
+f170709e2aa122f4b21976d95c683e058bdb1d62 data/minecraft/tags/block/mineable/hoe.json
+2b76ed1e9c482671eb358852ea263b76202d61b1 data/minecraft/tags/block/mineable/pickaxe.json
 c5a9f99b3fb05e7d9288410380f7d83552ab9475 data/minecraft/tags/block/mineable/shovel.json
 d9c26b886d04943c764aa4eb643ffb2f5011fdfb data/minecraft/tags/block/needs_diamond_tool.json
-cb77b3d86a94a5c3d5ea279377a8d46177684731 data/minecraft/tags/block/needs_iron_tool.json
+7b1eb19e417e9467bba39e272d1129f5d2f4ec3e data/minecraft/tags/block/needs_iron_tool.json
 66d50d6d1e70eed23cbeb2f44b0318d646026be4 data/minecraft/tags/block/needs_stone_tool.json
+a4af48f360b6beb35b41cf95393c6c407ec41147 data/minecraft/tags/block/overworld_natural_logs.json
 22f55b552fcfea192bffcff874fdfab87e1545bc data/minecraft/tags/block/planks.json
+d79c07895391ec75a97605147d527653a4d4a832 data/minecraft/tags/block/saplings.json
+a4af48f360b6beb35b41cf95393c6c407ec41147 data/minecraft/tags/block/snaps_goat_horn.json
 4473566652afb73ad54e5456b2ee9e4ff60b3801 data/minecraft/tags/block/sword_efficient.json
 0b3f93ebcae3c637aee7ef8bf827486cd98b9ac7 data/minecraft/tags/block/walls.json
 340c3afcc4e88f56a438a5907a5518727995441d data/minecraft/tags/block/wooden_fences.json

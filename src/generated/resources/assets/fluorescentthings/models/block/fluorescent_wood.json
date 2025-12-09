@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "fluorescentthings:block/fluorescent_wood"
+    "end": "fluorescentthings:block/fluorescent_log",
+    "side": "fluorescentthings:block/fluorescent_log"
   }
 }

@@ -37,6 +37,14 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.AGRELLITE_TOOL_MATERIALS).add(ModItems.AGRELLITE_GEM.get());
         tag(ModTags.Items.WERNERITE_TOOL_MATERIALS).add(ModItems.WERNERITE_GEM.get());
         tag(ModTags.Items.FLUONETHERITE_TOOL_MATERIALS).add(ModItems.FLUONETHERITE_INGOT.get());
+        tag(ItemTags.BEACON_PAYMENT_ITEMS).add(
+                ModItems.FLUONETHERITE_INGOT.get(),
+                ModItems.RAINBOW_FLUORITE_INGOT.get()
+        );
+        tag(Tags.Items.INGOTS).add(
+                ModItems.FLUONETHERITE_INGOT.get(),
+                ModItems.RAINBOW_FLUORITE_INGOT.get()
+        );
         tag(ModTags.Items.MINERAL_REPAIRABLE).add(
                 ModItems.AUTUNITE_GEM.get(),
                 ModItems.SCHEELITE_GEM.get(),
@@ -63,6 +71,22 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUONETHERITE_BLOCK.asItem(),
                 ModBlocks.RAINBOW_FLUORITE_BLOCK.asItem()
         );
+        tag(Tags.Items.ORES).add(
+                ModBlocks.AUTUNITE_ORE.asItem(),
+                ModBlocks.SCHEELITE_ORE.asItem(),
+                ModBlocks.AGRELLITE_ORE.asItem(),
+                ModBlocks.WERNERITE_ORE.asItem(),
+                ModBlocks.DEEPSLATE_AUTUNITE_ORE.asItem(),
+                ModBlocks.DEEPSLATE_WERNERITE_ORE.asItem()
+        );
+        tag(Tags.Items.ORES_IN_GROUND_STONE).add(
+                ModBlocks.AUTUNITE_ORE.asItem(),
+                ModBlocks.WERNERITE_ORE.asItem()
+        );
+        tag(Tags.Items.ORES_IN_GROUND_DEEPSLATE).add(
+                ModBlocks.DEEPSLATE_AUTUNITE_ORE.asItem(),
+                ModBlocks.DEEPSLATE_WERNERITE_ORE.asItem()
+        );
         tag(ModTags.Items.FLUORESCENT_GLASS).add(
                 ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
                 ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
@@ -76,7 +100,26 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.asItem()
         );
         tag(ItemTags.LOGS).add(
+                ModBlocks.FLUORESCENT_LOG.asItem(),
                 ModBlocks.FLUORESCENT_WOOD.asItem()
+        );
+        tag(ItemTags.LOGS_THAT_BURN).add(
+                ModBlocks.FLUORESCENT_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_LOG.asItem(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.asItem()
+        );
+        tag(Tags.Items.STRIPPED_LOGS).add(
+                ModBlocks.FLUORESCENT_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_LOG.asItem(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.asItem()
+        );
+        tag(ItemTags.SAPLINGS).add(
+                ModBlocks.FLUORESCENT_SAPLING.asItem()
+        );
+        tag(ItemTags.LEAVES).add(
+                ModBlocks.FLUORESCENT_LEAVES.asItem()
         );
         tag(ItemTags.PLANKS).add(
                 ModBlocks.FLUORESCENT_PLANKS.asItem()
@@ -150,6 +193,16 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AGRELLITE_SWORD.get(),
                 ModItems.WERNERITE_SWORD.get()
         );
+        tag(Tags.Items.MELEE_WEAPON_TOOLS).add(
+                ModItems.AUTUNITE_SWORD.get(),
+                ModItems.SCHEELITE_SWORD.get(),
+                ModItems.AGRELLITE_SWORD.get(),
+                ModItems.WERNERITE_SWORD.get(),
+                ModItems.AUTUNITE_AXE.get(),
+                ModItems.SCHEELITE_AXE.get(),
+                ModItems.AGRELLITE_AXE.get(),
+                ModItems.WERNERITE_AXE.get()
+        );
         tag(ItemTags.PICKAXES).add(
                 ModItems.AUTUNITE_PICKAXE.get(),
                 ModItems.SCHEELITE_PICKAXE.get(),
@@ -174,7 +227,25 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AGRELLITE_HOE.get(),
                 ModItems.WERNERITE_HOE.get()
         );
+//        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
+//                ModItems.FLUORESCENT_BOW.get()
+//        );
         tag(ItemTags.BOW_ENCHANTABLE).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(ItemTags.SKELETON_PREFERRED_WEAPONS).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(Tags.Items.SKELETON_USABLE_BOWS).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(Tags.Items.RANGED_WEAPON_TOOLS).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(Tags.Items.TOOLS_BOW).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(ItemTags.WITHER_SKELETON_DISLIKED_WEAPONS).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
         tag(ItemTags.MINING_ENCHANTABLE).add(

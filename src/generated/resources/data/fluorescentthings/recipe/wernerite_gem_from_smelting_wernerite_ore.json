@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.4,
+  "group": "mineral_gem",
+  "ingredient": "fluorescentthings:wernerite_ore",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:wernerite_gem"
+  }
+}

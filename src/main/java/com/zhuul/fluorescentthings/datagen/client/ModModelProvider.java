@@ -11,8 +11,6 @@ import net.minecraft.client.data.models.blockstates.Variant;
 import net.minecraft.client.data.models.blockstates.VariantProperties;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -155,7 +153,6 @@ public class ModModelProvider extends ModelProvider {
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_LAMP.get());
         blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_WOOD.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
 
         blockModels.createGlassBlocks(ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get());
@@ -168,8 +165,6 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.AGRELLITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.WERNERITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_AUTUNITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_SCHEELITE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_AGRELLITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_WERNERITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
 
@@ -212,6 +207,12 @@ public class ModModelProvider extends ModelProvider {
         blockModels.family(ModBlocks.WERNERITE_BLOCK.get())
                 .door(ModBlocks.WERNERITE_DOOR.get())
                 .trapdoor(ModBlocks.WERNERITE_TRAPDOOR.get());
+
+        blockModels.woodProvider(ModBlocks.FLUORESCENT_LOG.get()).logWithHorizontal(ModBlocks.FLUORESCENT_LOG.get()).wood(ModBlocks.FLUORESCENT_WOOD.get());
+        blockModels.woodProvider(ModBlocks.FLUORESCENT_STRIPPED_LOG.get()).logWithHorizontal(ModBlocks.FLUORESCENT_STRIPPED_LOG.get()).wood(ModBlocks.FLUORESCENT_STRIPPED_WOOD.get());
+        blockModels.createTintedLeaves(ModBlocks.FLUORESCENT_LEAVES.get(), TexturedModel.LEAVES, 0x95FFDAFF);
+        blockModels.createCrossBlockWithDefaultItem(ModBlocks.FLUORESCENT_SAPLING.get(), BlockModelGenerators.PlantType.TINTED);
+
         blockModels.family(ModBlocks.FLUORESCENT_PLANKS.get())
                 .fence(ModBlocks.FLUORESCENT_WOODEN_FENCE.get())
                 .fenceGate(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get())

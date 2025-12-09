@@ -26,6 +26,8 @@ public class MineralBlockBlock extends Block {
                         .requiresCorrectToolForDrops()
         );
 
+        //TODO : for the rainbow fluorite, add rarity(Rarity.EPIC)
+
         this.registerDefaultState(this.stateDefinition.any().setValue(COLOR, MineralColor.AUTUNITE)); //default color : green
     }
 

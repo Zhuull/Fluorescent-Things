@@ -27,11 +27,11 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onComputeFovModifierEvent(ComputeFovModifierEvent event) {
         //Adjust FOV on using a FLUORESCENT_BOW
-        if(event.getPlayer().isUsingItem() && event.getPlayer().getUseItem().getItem() == ModItems.FLUORESCENT_BOW.get()) {
+        if (event.getPlayer().isUsingItem() && event.getPlayer().getUseItem().getItem() == ModItems.FLUORESCENT_BOW.get()) {
             float fovModifier = 1f;
             int ticksUsingItem = event.getPlayer().getTicksUsingItem();
-            float deltaTicks = (float)ticksUsingItem / 20f; // divide by 20 ticks = 1 second
-            if(deltaTicks > 1f) {
+            float deltaTicks = (float) ticksUsingItem / 20f; // divide by 20 ticks = 1 second
+            if (deltaTicks > 1f) {
                 deltaTicks = 1f;
             } else {
                 deltaTicks *= deltaTicks;
@@ -42,12 +42,11 @@ public class ClientEventHandler {
     }
 
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event)
-    {
+    public static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
         LOGGER.info("HELLO FROM CLIENT SETUP");
         LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-        
+
         // Configure render types for blocks with transparency
         // Note: Even though setRenderLayer is deprecated, it still works for now
         // This is the simplest way to set cutout render type for transparency
@@ -73,9 +72,11 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_WHEAT.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_LEAVES.get(), RenderType.cutoutMipped());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_SAPLING.get(), RenderType.cutout());
         });
     }
-    
+
     @SubscribeEvent
     public static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
         // Register color handlers for fluorescent melon stems

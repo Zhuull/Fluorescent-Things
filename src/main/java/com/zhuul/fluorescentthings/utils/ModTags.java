@@ -14,6 +14,7 @@ public class ModTags {
         public static final TagKey<Block> TRANSFORMABLE_BLOCKS = createTag("transformable_blocks");
         public static final TagKey<Block> NEEDS_FLUORESCENT_TOOL = createTag("needs_fluorescent_tool");
         public static final TagKey<Block> INCORRECT_FOR_FLUORESCENT_TOOL = createTag("incorrect_for_fluorescent_tool");
+        public static final TagKey<Block> FLUORESCENT_LOGS = createTag("fluorescent_logs");
 
         private static TagKey<Block> createTag(String name) {
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
@@ -33,6 +34,7 @@ public class ModTags {
         public static final TagKey<Item> MINERAL_BLOCK = createTag("mineral_block");
         public static final TagKey<Item> FLUORESCENT_GLASS = createTag("fluorescent_glass");
         public static final TagKey<Item> FLUORESCENT_GLASS_PANE = createTag("fluorescent_glass_pane");
+        public static final TagKey<Item> FLUORESCENT_LOGS = createTag("fluorescent_logs");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));

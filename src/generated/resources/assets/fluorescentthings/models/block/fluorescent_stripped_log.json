@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fluorescentthings:block/fluorescent_stripped_log_top",
+    "side": "fluorescentthings:block/fluorescent_stripped_log"
+  }
+}

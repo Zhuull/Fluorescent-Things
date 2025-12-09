@@ -20,6 +20,11 @@
   "block.fluorescentthings.fluorescent_brick_slab": "Fluorescent Brick Slab",
   "block.fluorescentthings.fluorescent_brick_wall": "Fluorescent Brick Wall",
   "block.fluorescentthings.fluorescent_wood": "Fluorescent Wood",
+  "block.fluorescentthings.fluorescent_stripped_wood": "Fluorescent Stripped Wood",
+  "block.fluorescentthings.fluorescent_log": "Fluorescent Log",
+  "block.fluorescentthings.fluorescent_stripped_log": "Fluorescent Stripped Log",
+  "block.fluorescentthings.fluorescent_leaves": "Fluorescent Leaves",
+  "block.fluorescentthings.fluorescent_sapling": "Fluorescent Sapling",
   "block.fluorescentthings.fluorescent_planks": "Fluorescent Planks",
   "block.fluorescentthings.fluorescent_wood_stairs": "Fluorescent Wood Stairs",
   "block.fluorescentthings.fluorescent_wood_slab": "Fluorescent Wood Slab",
@@ -37,6 +42,9 @@
 
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent Lamp",
 
+  "block.fluorescentthings.fluorescent_water": "Fluorescent Water",
+  "block.fluorescentthings.fluorescent_water_flowing": "Fluorescent Flowing Water",
+
   "block.fluorescentthings.autunite_door": "Autunite Door",
   "block.fluorescentthings.scheelite_door": "Scheelite Door",
   "block.fluorescentthings.agrellite_door": "Agrellite Door",
@@ -51,8 +59,6 @@
   "block.fluorescentthings.agrellite_ore": "Agrellite Ore",
   "block.fluorescentthings.wernerite_ore": "Wernerite Ore",
   "block.fluorescentthings.deepslate_autunite_ore": "Deepslate Autunite Ore",
-  "block.fluorescentthings.deepslate_scheelite_ore": "Deepslate Scheelite Ore",
-  "block.fluorescentthings.deepslate_agrellite_ore": "Deepslate Agrellite Ore",
   "block.fluorescentthings.deepslate_wernerite_ore": "Deepslate Wernerite Ore",
   "block.fluorescentthings.autunite_block": "Block of Autunite",
   "block.fluorescentthings.scheelite_block": "Block of Scheelite",
@@ -92,6 +98,11 @@
   "item.fluorescentthings.fluorescent_brick_slab": "Fluorescent Brick Slab",
   "item.fluorescentthings.fluorescent_brick_wall": "Fluorescent Brick Wall",
   "item.fluorescentthings.fluorescent_wood": "Fluorescent Wood",
+  "item.fluorescentthings.fluorescent_stripped_wood": "Fluorescent Stripped Wood",
+  "item.fluorescentthings.fluorescent_log": "Fluorescent Log",
+  "item.fluorescentthings.fluorescent_stripped_log": "Fluorescent Stripped Log",
+  "item.fluorescentthings.fluorescent_leaves": "Fluorescent Leaves",
+  "item.fluorescentthings.fluorescent_sapling": "Fluorescent Sapling",
   "item.fluorescentthings.fluorescent_planks": "Fluorescent Planks",
   "item.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
   "item.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
@@ -101,6 +112,10 @@
   "item.fluorescentthings.fluorescent_wooden_fence_gate": "Fluorescent Fence gate",
 
   "item.fluorescentthings.fluorescent_lamp": "Fluorescent lamp",
+
+  "item.fluorescentthings.fluorescent_water": "Fluorescent Water",
+  "item.fluorescentthings.fluorescent_water_flowing": "Fluorescent Flowing Water",
+  "item.fluorescentthings.fluorescent_water_bucket": "Fluorescent Water Bucket",
 
   "item.fluorescentthings.autunite_door": "Autunite Door",
   "item.fluorescentthings.scheelite_door": "Scheelite Door",
@@ -116,8 +131,6 @@
   "item.fluorescentthings.agrellite_ore": "Agrellite Ore",
   "item.fluorescentthings.wernerite_ore": "Wernerite Ore",
   "item.fluorescentthings.deepslate_autunite_ore": "Deepslate Autunite Ore",
-  "item.fluorescentthings.deepslate_scheelite_ore": "Deepslate Scheelite Ore",
-  "item.fluorescentthings.deepslate_agrellite_ore": "Deepslate Agrellite Ore",
   "item.fluorescentthings.deepslate_wernerite_ore": "Deepslate Wernerite Ore",
   "item.fluorescentthings.autunite_block": "Block of Autunite",
   "item.fluorescentthings.scheelite_block": "Block of Scheelite",
@@ -251,8 +264,8 @@
   "item.minecraft.lingering_potion.effect.fluorescentthings_fluorescence_potion": "Lingering Potion of Fluorescence",
   "item.minecraft.tipped_arrow.effect.fluorescentthings_fluorescence_potion": "Arrow of Fluorescence",
 
-  "painting.fluorescentthings.holy_fluorite.title": "Holy fluorite",
-  "painting.fluorescentthings.holy_fluorite.author": "Zhuul",
+  "painting.fluorescentthings.holy_dust.title": "Holy fluorite",
+  "painting.fluorescentthings.holy_dust.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo",
   "effect.fluorescentthings.fluo.description": "Make an entity shining in the dark",

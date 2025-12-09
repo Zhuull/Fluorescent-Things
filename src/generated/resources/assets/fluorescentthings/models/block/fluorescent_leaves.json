@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "fluorescentthings:block/fluorescent_leaves"
+  }
+}

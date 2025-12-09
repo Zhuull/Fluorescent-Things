@@ -51,8 +51,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.AGRELLITE_ORE.get(),
                 ModBlocks.WERNERITE_ORE.get(),
                 ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(),
-                ModBlocks.DEEPSLATE_SCHEELITE_ORE.get(),
-                ModBlocks.DEEPSLATE_AGRELLITE_ORE.get(),
                 ModBlocks.DEEPSLATE_WERNERITE_ORE.get(),
                 ModBlocks.AUTUNITE_BLOCK.get(),
                 ModBlocks.SCHEELITE_BLOCK.get(),
@@ -75,6 +73,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         );
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 ModBlocks.FLUORESCENT_FARMLAND.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_HOE).add(
+                ModBlocks.FLUORESCENT_LEAVES.get()
         );
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ModBlocks.FLUORESCENT_STONE.get(),
@@ -102,8 +103,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.AGRELLITE_ORE.get(),
                 ModBlocks.WERNERITE_ORE.get(),
                 ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(),
-                ModBlocks.DEEPSLATE_SCHEELITE_ORE.get(),
-                ModBlocks.DEEPSLATE_AGRELLITE_ORE.get(),
                 ModBlocks.DEEPSLATE_WERNERITE_ORE.get(),
                 ModBlocks.AUTUNITE_BLOCK.get(),
                 ModBlocks.SCHEELITE_BLOCK.get(),
@@ -137,11 +136,59 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.WERNERITE_BLOCK.get(),
                 ModBlocks.RAINBOW_FLUORITE_BLOCK.get()
         );
+        tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(
+                ModBlocks.AGRELLITE_ORE.get()
+        );
+        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(
+                ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(),
+                ModBlocks.DEEPSLATE_WERNERITE_ORE.get()
+        );
+        tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(
+                ModBlocks.AGRELLITE_ORE.get()
+        );
+        tag(Tags.Blocks.ORES).add(
+                ModBlocks.AUTUNITE_ORE.get(),
+                ModBlocks.SCHEELITE_ORE.get(),
+                ModBlocks.AGRELLITE_ORE.get(),
+                ModBlocks.WERNERITE_ORE.get(),
+                ModBlocks.DEEPSLATE_AUTUNITE_ORE.get(),
+                ModBlocks.DEEPSLATE_WERNERITE_ORE.get()
+        );
         tag(BlockTags.FENCE_GATES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());
         tag(BlockTags.FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.WOODEN_FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.PLANKS).add(ModBlocks.FLUORESCENT_PLANKS.get());
-        tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get());
+        tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get(),ModBlocks.FLUORESCENT_LOG.get());
+        tag(Tags.Blocks.STRIPPED_LOGS).add(
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.get()
+        );
+        tag(BlockTags.LOGS_THAT_BURN).add(
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),
+                ModBlocks.FLUORESCENT_WOOD.get(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.get(),
+                ModBlocks.FLUORESCENT_LOG.get()
+        );
+        tag(ModTags.Blocks.FLUORESCENT_LOGS).add(
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),
+                ModBlocks.FLUORESCENT_WOOD.get(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.get(),
+                ModBlocks.FLUORESCENT_LOG.get()
+        );
+        tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(
+                ModBlocks.FLUORESCENT_LOG.get()
+        );
+        tag(BlockTags.SAPLINGS).add(
+                ModBlocks.FLUORESCENT_SAPLING.get()
+        );
+        tag(BlockTags.LEAVES).add(
+                ModBlocks.FLUORESCENT_LEAVES.get()
+        );
+
+        tag(BlockTags.SNAPS_GOAT_HORN).add(
+                ModBlocks.FLUORESCENT_LOG.get()
+        );
+
         tag(Tags.Blocks.GLASS_BLOCKS).add(
                 ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(),
                 ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(),

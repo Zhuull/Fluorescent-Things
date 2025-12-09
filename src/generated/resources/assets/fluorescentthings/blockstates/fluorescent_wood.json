@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "fluorescentthings:block/fluorescent_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "fluorescentthings:block/fluorescent_wood"
+    },
+    "axis=z": {
+      "model": "fluorescentthings:block/fluorescent_wood",
+      "x": 90
     }
   }
 }

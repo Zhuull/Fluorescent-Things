@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fluorescentthings:block/fluorescent_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "fluorescentthings:block/fluorescent_log"
+    },
+    "axis=z": {
+      "model": "fluorescentthings:block/fluorescent_log_horizontal",
+      "x": 90
+    }
+  }
+}

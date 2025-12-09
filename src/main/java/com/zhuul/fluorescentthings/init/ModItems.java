@@ -70,10 +70,10 @@ public class ModItems {
     public static final DeferredItem<ShovelItem> WERNERITE_SHOVEL = register("wernerite_shovel", p -> new MineralToolFactory.Shovel(MineralColor.WERNERITE, p));
 
     //Axe
-    public static final DeferredItem<AxeItem> AUTUNITE_AXE = register("autunite_axe",p -> new MineralToolFactory.Axe(MineralColor.AUTUNITE, p));
-    public static final DeferredItem<AxeItem> SCHEELITE_AXE = register("scheelite_axe",p -> new MineralToolFactory.Axe(MineralColor.SCHEELITE, p));
-    public static final DeferredItem<AxeItem> AGRELLITE_AXE = register("agrellite_axe",p -> new MineralToolFactory.Axe(MineralColor.AGRELLITE, p));
-    public static final DeferredItem<AxeItem> WERNERITE_AXE = register("wernerite_axe",p -> new MineralToolFactory.Axe(MineralColor.WERNERITE, p));
+    public static final DeferredItem<AxeItem> AUTUNITE_AXE = register("autunite_axe", p -> new MineralToolFactory.Axe(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<AxeItem> SCHEELITE_AXE = register("scheelite_axe", p -> new MineralToolFactory.Axe(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<AxeItem> AGRELLITE_AXE = register("agrellite_axe", p -> new MineralToolFactory.Axe(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<AxeItem> WERNERITE_AXE = register("wernerite_axe", p -> new MineralToolFactory.Axe(MineralColor.WERNERITE, p));
 
     //Hoe
     public static final DeferredItem<HoeItem> AUTUNITE_HOE = register("autunite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.AUTUNITE, p));

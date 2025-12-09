@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import org.jetbrains.annotations.NotNull;
@@ -125,6 +126,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("##")
                 .define('#', ModBlocks.FLUORESCENT_STONE.get())
                 .unlockedBy("has_fluorescent_stone", has(ModBlocks.FLUORESCENT_STONE)).save(output, "fluorescentthings:fluorescent_bricks_crafting");
+
+        //fluorescent_wood
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get(),3)
+                .pattern("LL")
+                .pattern("LL")
+                .define('L', ModBlocks.FLUORESCENT_LOG.get())
+                .unlockedBy("has_fluorescent_log", has(ModBlocks.FLUORESCENT_LOG)).save(output, "fluorescentthings:fluorescent_wood_crafting");
+
+        //fluorescent_log
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),3)
+                .pattern("LL")
+                .pattern("LL")
+                .define('L', ModBlocks.FLUORESCENT_STRIPPED_LOG.get())
+                .unlockedBy("has_fluorescent_stripped_log", has(ModBlocks.FLUORESCENT_STRIPPED_LOG)).save(output);
 
         //fluorescent_torch
         shaped(RecipeCategory.MISC, ModBlocks.FLUORESCENT_TORCH.get())
@@ -269,7 +284,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
 
         //fluorescent_wood
-        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get())
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_LOG.get())
                 .requires(ModTags.Items.MINERAL_DUST)
                 .requires(ItemTags.LOGS)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
@@ -282,7 +297,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         //fluorescent_planks
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get(), 4)
-                .requires(ModBlocks.FLUORESCENT_WOOD, 1)
+                .requires(ModTags.Items.FLUORESCENT_LOGS)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
 
         //fluorite_netherite_hammer
@@ -429,29 +444,27 @@ public class ModRecipeProvider extends RecipeProvider {
     private void buildCookRecipes() {
         //fluorescent_steak
         List<ItemLike> STEAK = List.of(ModItems.FLUORESCENT_STEAK);
-        oreSmelting(output, STEAK, RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 200, "fluorescent_steak");
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_steak");
         campfireCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 600, "fluorescent_steak");
         smokerCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 100, "fluorescent_steak");
     }
 
     private void buildOreSmeltingRecipes() {
         //mineral_gem
-        List<ItemLike> FLUORITE_SMELTABLES = List.of(
-                ModBlocks.AUTUNITE_ORE,
-                ModBlocks.SCHEELITE_ORE,
-                ModBlocks.AGRELLITE_ORE,
-                ModBlocks.WERNERITE_ORE,
-                ModBlocks.DEEPSLATE_AUTUNITE_ORE,
-                ModBlocks.DEEPSLATE_SCHEELITE_ORE,
-                ModBlocks.DEEPSLATE_AGRELLITE_ORE,
-                ModBlocks.DEEPSLATE_WERNERITE_ORE
+        Map<ItemLike, ItemLike> FLUORITE_SMELTABLES = Map.of(
+                ModBlocks.AUTUNITE_ORE, ModItems.AUTUNITE_GEM.get(),
+                ModBlocks.SCHEELITE_ORE, ModItems.SCHEELITE_GEM.get(),
+                ModBlocks.AGRELLITE_ORE, ModItems.AGRELLITE_GEM.get(),
+                ModBlocks.WERNERITE_ORE, ModItems.WERNERITE_GEM.get(),
+                ModBlocks.DEEPSLATE_AUTUNITE_ORE, ModItems.AUTUNITE_GEM.get(),
+                ModBlocks.DEEPSLATE_WERNERITE_ORE, ModItems.WERNERITE_GEM.get()
         );
-        oreSmelting(output, FLUORITE_SMELTABLES, RecipeCategory.MISC, ModItems.AUTUNITE_GEM.get(), 0.4f, 200, "mineral_gem");
-        oreBlasting(output, FLUORITE_SMELTABLES, RecipeCategory.MISC, ModItems.AUTUNITE_GEM.get(), 0.4f, 100, "mineral_gem");
+        oreSmelting(output, FLUORITE_SMELTABLES, RecipeCategory.MISC, 0.4f, 200, "mineral_gem");
+        oreBlasting(output, FLUORITE_SMELTABLES, RecipeCategory.MISC, 0.4f, 100, "mineral_gem");
 
         //fluorescent_stone
-        oreSmelting(output, List.of(ModBlocks.FLUORESCENT_COBBLESTONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STONE.get(), 0.1f, 200, "fluorescent_stone");
-        oreSmelting(output, List.of(ModBlocks.FLUORESCENT_STONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), 0.1f, 200, "fluorescent_stone");
+        oreSmelting(output, Map.of(ModBlocks.FLUORESCENT_COBBLESTONE, ModBlocks.FLUORESCENT_STONE.get()), RecipeCategory.BUILDING_BLOCKS, 0.1f, 200, "fluorescent_stone");
+        oreSmelting(output, Map.of(ModBlocks.FLUORESCENT_STONE, ModBlocks.FLUORESCENT_SMOOTH_STONE.get()), RecipeCategory.BUILDING_BLOCKS, 0.1f, 200, "fluorescent_stone");
     }
 
     private void buildStoneCuttingRecipes() {
@@ -564,21 +577,21 @@ public class ModRecipeProvider extends RecipeProvider {
     protected void createGlassRecipes(ItemLike pane, ItemLike glass, ItemLike dust) {
         //glass block
         shaped(RecipeCategory.BUILDING_BLOCKS, glass, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', Items.GLASS).define('D', dust)
-                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(glass)+ "_from_glass");
+                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(glass) + "_from_glass");
         //glass pane
         shaped(RecipeCategory.BUILDING_BLOCKS, pane, 16).pattern("ggg").pattern("ggg").define('g', glass)
-                .unlockedBy("has_" + glass.asItem().getName().getString(), has(glass)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane)+ "_from_glass");
+                .unlockedBy("has_" + glass.asItem().getName().getString(), has(glass)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane) + "_from_glass");
         shaped(RecipeCategory.BUILDING_BLOCKS, pane, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', glass).define('D', dust)
-                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane)+ "_from_pane");
+                .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane) + "_from_pane");
 
     }
 
-    protected void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {
-        oreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, pIngredients, pCategory, pResult, pExperience, pCookingTIme, pGroup, "_from_smelting");
+    protected void oreSmelting(RecipeOutput recipeOutput, Map<ItemLike, ItemLike> items, RecipeCategory pCategory, float pExperience, int pCookingTIme, String pGroup) {
+        oreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, items, pCategory, pExperience, pCookingTIme, pGroup, "_from_smelting");
     }
 
-    protected void oreBlasting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTime, String pGroup) {
-        oreCooking(recipeOutput, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new, pIngredients, pCategory, pResult, pExperience, pCookingTime, pGroup, "_from_blasting");
+    protected void oreBlasting(RecipeOutput recipeOutput, Map<ItemLike, ItemLike> items, RecipeCategory pCategory, float pExperience, int pCookingTime, String pGroup) {
+        oreCooking(recipeOutput, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new, items, pCategory, pExperience, pCookingTime, pGroup, "_from_blasting");
     }
 
     protected void campfireCooking(RecipeOutput recipeOutput, List<ItemLike> pIngredients, ItemLike pResult, float pExperience, int pCookingTime, String pGroup) {
@@ -594,6 +607,16 @@ public class ModRecipeProvider extends RecipeProvider {
         for (ItemLike itemlike : pIngredients) {
             SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), pCategory, pResult, pExperience, pCookingTime, pCookingSerializer, factory).group(pGroup).unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(recipeOutput, FluorescentThings.MOD_ID + ":" + getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike));
+        }
+    }
+
+    protected <T extends AbstractCookingRecipe> void oreCooking(RecipeOutput recipeOutput, RecipeSerializer<T> pCookingSerializer, AbstractCookingRecipe.Factory<T> factory,
+                                                                Map<ItemLike, ItemLike> items, RecipeCategory pCategory, float pExperience, int pCookingTime, String pGroup, String pRecipeName) {
+        for (var entry : items.entrySet()) {
+            var ore = entry.getKey();
+            var result = entry.getValue();
+            SimpleCookingRecipeBuilder.generic(Ingredient.of(ore), pCategory, result, pExperience, pCookingTime, pCookingSerializer, factory).group(pGroup).unlockedBy(getHasName(ore), has(ore))
+                    .save(recipeOutput, FluorescentThings.MOD_ID + ":" + getItemName(result) + pRecipeName + "_" + getItemName(ore));
         }
     }
 

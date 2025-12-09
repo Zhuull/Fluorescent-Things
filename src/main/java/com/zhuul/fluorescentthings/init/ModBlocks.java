@@ -3,36 +3,7 @@ package com.zhuul.fluorescentthings.init;
 import java.util.function.Function;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickSlabBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickStairsBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentBrickWallBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentBricksBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentChiseledBricksBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneSlabBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneStairsBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentCobblestoneWallBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentDoorBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentGlassBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentGlassPaneBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentPlanksBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentSlabBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneSlabBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneStairsBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentSmoothStoneWallBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentStairsBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentStoneBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentStoneButtonBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentStonePressurePlateBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentTrapDoorBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodButtonBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodPressurePlateBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodSlabBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodStairsBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceBlock;
-import com.zhuul.fluorescentthings.blocks.building.FluorescentWoodenFenceGateBlock;
+import com.zhuul.fluorescentthings.blocks.building.*;
 import com.zhuul.fluorescentthings.blocks.food.*;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
 import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
@@ -41,21 +12,14 @@ import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralOreBlock;
+import com.zhuul.fluorescentthings.blocks.natural.FlammableRotatedPillarBlock;
+import com.zhuul.fluorescentthings.blocks.natural.FluorescentLeavesBlock;
+import com.zhuul.fluorescentthings.blocks.natural.FluorescentSaplingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -94,7 +58,13 @@ public class ModBlocks {
     public static final DeferredBlock<WallBlock> FLUORESCENT_BRICK_WALL = register("fluorescent_brick_wall", FluorescentBrickWallBlock::new);
 
     // WOOD
-    public static final DeferredBlock<Block> FLUORESCENT_WOOD = register("fluorescent_wood", FluorescentWoodBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_WOOD = register("fluorescent_wood", FlammableRotatedPillarBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_LOG = register("fluorescent_log", FlammableRotatedPillarBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_STRIPPED_LOG = register("fluorescent_stripped_log",  FlammableRotatedPillarBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_STRIPPED_WOOD = register("fluorescent_stripped_wood", FlammableRotatedPillarBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_LEAVES = register("fluorescent_leaves", FluorescentLeavesBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_SAPLING = register("fluorescent_sapling", FluorescentSaplingBlock::new);
+
     public static final DeferredBlock<Block> FLUORESCENT_PLANKS = register("fluorescent_planks", FluorescentPlanksBlock::new);
     public static final DeferredBlock<PressurePlateBlock> FLUORESCENT_WOOD_PRESSURE_PLATE = register("fluorescent_wood_pressure_plate", FluorescentWoodPressurePlateBlock::new);
     public static final DeferredBlock<ButtonBlock> FLUORESCENT_WOOD_BUTTON = register("fluorescent_wood_button", FluorescentWoodButtonBlock::new);
@@ -125,13 +95,11 @@ public class ModBlocks {
 
     // ORE
     public static final DeferredBlock<Block> AUTUNITE_ORE = register("autunite_ore", MineralOreBlock::new);
+    public static final DeferredBlock<Block> WERNERITE_ORE = register("wernerite_ore", MineralOreBlock::new);
     public static final DeferredBlock<Block> SCHEELITE_ORE = register("scheelite_ore", MineralOreBlock::new);
     public static final DeferredBlock<Block> AGRELLITE_ORE = register("agrellite_ore", MineralOreBlock::new);
-    public static final DeferredBlock<Block> WERNERITE_ORE = register("wernerite_ore", MineralOreBlock::new);
 
     public static final DeferredBlock<Block> DEEPSLATE_AUTUNITE_ORE = register("deepslate_autunite_ore", DeepslateMineralOreBlock::new);
-    public static final DeferredBlock<Block> DEEPSLATE_SCHEELITE_ORE = register("deepslate_scheelite_ore", DeepslateMineralOreBlock::new);
-    public static final DeferredBlock<Block> DEEPSLATE_AGRELLITE_ORE = register("deepslate_agrellite_ore", DeepslateMineralOreBlock::new);
     public static final DeferredBlock<Block> DEEPSLATE_WERNERITE_ORE = register("deepslate_wernerite_ore", DeepslateMineralOreBlock::new);
 
     public static final DeferredBlock<Block> AUTUNITE_BLOCK = register("autunite_block", MineralBlockBlock::new);
