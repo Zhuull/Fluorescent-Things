@@ -7,22 +7,50 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-// An example config class. This is not required, but it's a good idea to have one to keep your config organized.
-// Demonstrates how to use Neo's config APIs
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID)
 public class Config {
     private static final ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.BooleanValue FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT = builder
-            .comment("Whether the Fluorescent Bow should apply the glowing effect on arrows")
-            .define("fluorescentBowGlowingEffect", true);
-
     public static final ModConfigSpec.IntValue DEFAULT_LIGHT_LEVEL = builder
             .comment("The amount of light emitted by fluorescent blocks by default between 0 (no lights) to 16 (bright)",
                     "Note: This is the default value, but it does not mean that all blocks will have this exact brightness.",
-                    "Some blocks have fixed values (torches, lamps), others use ratios (e.g., 75% of the value).")
+                    "Some blocks have fixed values (torches, lamps), others use ratios (e.g., 75% of this value).")
             .defineInRange("defaultLightLevel", 10, 0, 16);
 
+    // Mineral Farmland Growth Boost Settings
+    public static final ModConfigSpec.BooleanValue FARMLAND_GROWTH_BOOST_ENABLED = builder
+            .comment("Enable or disable the growth boost feature for mineral farmlands.",
+                    "When disabled, all mineral farmlands will behave like regular farmlands (no growth bonus).")
+            .define("farmlandGrowthBoostEnabled", true);
+
+    public static final ModConfigSpec.IntValue AUTUNITE_FARMLAND_BONUS_TICKS = builder
+            .comment("Number of bonus growth ticks for Autunite Farmland (0-100).",
+                    "Default: 1 (x2 growth speed - crops grow in ~15min instead of ~30min)")
+            .defineInRange("autuniteFarmlandBonusTicks", 1, 0, 100);
+
+    public static final ModConfigSpec.IntValue WERNERITE_FARMLAND_BONUS_TICKS = builder
+            .comment("Number of bonus growth ticks for Wernerite Farmland (0-100).",
+                    "Default: 1 (x2 growth speed - crops grow in ~15min instead of ~30min)")
+            .defineInRange("werneriteFarmlandBonusTicks", 1, 0, 100);
+
+    public static final ModConfigSpec.IntValue SCHEELITE_FARMLAND_BONUS_TICKS = builder
+            .comment("Number of bonus growth ticks for Scheelite Farmland (0-100).",
+                    "Default: 5 (x6 growth speed - crops grow in ~5min)")
+            .defineInRange("scheeliteFarmlandBonusTicks", 5, 0, 100);
+
+    public static final ModConfigSpec.IntValue AGRELLITE_FARMLAND_BONUS_TICKS = builder
+            .comment("Number of bonus growth ticks for Agrellite Farmland (0-100).",
+                    "Default: 11 (x12 growth speed - crops grow in ~2.5min)")
+            .defineInRange("agrelliteFarmlandBonusTicks", 11, 0, 100);
+
+    public static final ModConfigSpec.IntValue FLUORESCENT_FARMLAND_TICK_INTERVAL = builder
+            .comment("Tick interval for Fluorescent (Fluonetherite) Farmland growth (1-1200). Crops grow 1 stage every X ticks. Default: 30 (1 stage per 1.5seconds).",
+                    "Lower values = faster growth. Set to 1 for instant growth per tick.")
+            .defineInRange("fluorescentFarmlandTickInterval", 20, 1, 1200);
+
+    public static final ModConfigSpec.BooleanValue FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT = builder
+            .comment("Whether the Fluorescent Bow should apply the glowing effect on arrows")
+            .define("fluorescentBowGlowingEffect", true);
 
     public static final ModConfigSpec SPEC = builder.build();
 

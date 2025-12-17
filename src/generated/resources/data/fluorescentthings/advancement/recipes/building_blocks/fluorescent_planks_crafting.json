@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mineral_dust": {
+    "has_fluorescent_logs": {
       "conditions": {
         "items": [
           {
-            "items": "#fluorescentthings:mineral_dust"
+            "items": "#fluorescentthings:fluorescent_logs"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_mineral_dust"
+      "has_fluorescent_logs"
     ]
   ],
   "rewards": {

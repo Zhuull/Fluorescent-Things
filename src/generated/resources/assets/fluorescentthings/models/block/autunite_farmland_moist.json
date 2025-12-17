@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "fluorescentthings:block/autunite_farmland_dirt",
+    "top": "fluorescentthings:block/autunite_farmland_moist"
+  }
+}

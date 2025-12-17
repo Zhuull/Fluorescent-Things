@@ -1,5 +1,9 @@
 {
   "values": [
-    "fluorescentthings:fluorescent_farmland"
+    "fluorescentthings:fluorescent_farmland",
+    "fluorescentthings:agrellite_farmland",
+    "fluorescentthings:wernerite_farmland",
+    "fluorescentthings:scheelite_farmland",
+    "fluorescentthings:autunite_farmland"
   ]
 }

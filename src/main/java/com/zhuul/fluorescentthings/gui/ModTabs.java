@@ -25,6 +25,7 @@ public class ModTabs {
     public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FluorescentThings.MOD_ID);
 
     private static final List<String> EXCLUDED_BLOCKS = List.of(
+            ModBlocks.FLUORESCENT_TORCH.getRegisteredName(),
             ModBlocks.FLUORESCENT_WALL_TORCH.getRegisteredName(),
             ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.getRegisteredName(),
             ModBlocks.FLUORESCENT_MELON_STEM.getRegisteredName(),
@@ -101,12 +102,16 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_MELON,
             ModItems.FLUORESCENT_MELON_SEEDS,
             ModBlocks.FLUORESCENT_FARMLAND,
+            ModBlocks.AUTUNITE_FARMLAND,
+            ModBlocks.WERNERITE_FARMLAND,
+            ModBlocks.SCHEELITE_FARMLAND,
+            ModBlocks.AGRELLITE_FARMLAND,
             ModItems.FLUORESCENT_WHEAT,
             ModItems.FLUORESCENT_WHEAT_SEEDS
     );
 
     private static final List<ItemLike> FUNCTIONAL_BLOCKS_LIST = List.of(
-            ModBlocks.FLUORESCENT_TORCH
+            ModItems.FLUORESCENT_TORCH
     );
 
     private static final List<ItemLike> REDSTONE_BLOCKS_LIST = List.of(
@@ -182,6 +187,7 @@ public class ModTabs {
             ModItems.SCHEELITE_DUST,
             ModItems.AGRELLITE_DUST,
             ModItems.WERNERITE_DUST,
+            ModItems.FLUONETHERITE_DUST,
             ModItems.AUTUNITE_GEM,
             ModItems.SCHEELITE_GEM,
             ModItems.AGRELLITE_GEM,

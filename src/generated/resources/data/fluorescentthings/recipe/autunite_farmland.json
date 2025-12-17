@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fluorescentthings:autunite_dust",
+    "minecraft:farmland"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:autunite_farmland"
+  }
+}

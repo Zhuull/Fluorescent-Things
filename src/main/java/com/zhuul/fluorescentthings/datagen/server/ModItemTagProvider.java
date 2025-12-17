@@ -27,6 +27,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.SCHEELITE_DUST.get(),
                 ModItems.AGRELLITE_DUST.get(),
                 ModItems.WERNERITE_DUST.get(),
+                ModItems.FLUONETHERITE_DUST.get(),
                 ModItems.AUTUNITE_GEM.get(),
                 ModItems.SCHEELITE_GEM.get(),
                 ModItems.AGRELLITE_GEM.get(),
@@ -61,7 +62,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AUTUNITE_DUST.get(),
                 ModItems.SCHEELITE_DUST.get(),
                 ModItems.AGRELLITE_DUST.get(),
-                ModItems.WERNERITE_DUST.get()
+                ModItems.WERNERITE_DUST.get(),
+                ModItems.FLUONETHERITE_DUST.get()
         );
         tag(ModTags.Items.MINERAL_BLOCK).add(
                 ModBlocks.AUTUNITE_BLOCK.asItem(),

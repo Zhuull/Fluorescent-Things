@@ -81,6 +81,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FLUORESCENT_MELON_STEM = register("fluorescent_melon_stem", FluorescentMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_ATTACHED_MELON_STEM = register("fluorescent_attached_melon_stem", FluorescentAttachedMelonStemBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_FARMLAND = register("fluorescent_farmland", FluorescentFarmlandBlock::new);
+    public static final DeferredBlock<Block> AUTUNITE_FARMLAND = register("autunite_farmland", MineralFarmlandFactory.AutuniteFarmland::new);
+    public static final DeferredBlock<Block> WERNERITE_FARMLAND = register("wernerite_farmland", MineralFarmlandFactory.WerneriteFarmland::new);
+    public static final DeferredBlock<Block> SCHEELITE_FARMLAND = register("scheelite_farmland", MineralFarmlandFactory.ScheeliteFarmland::new);
+    public static final DeferredBlock<Block> AGRELLITE_FARMLAND = register("agrellite_farmland", MineralFarmlandFactory.AgrelliteFarmland::new);
     public static final DeferredBlock<Block> FLUORESCENT_WHEAT = registerWithoutItem("fluorescent_wheat_crops", FluorescentWheatBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_BERRY_BUSH = registerWithoutItem("fluorescent_berry_bush", FluorescentBerryBushBlock::new);
 
@@ -121,9 +125,9 @@ public class ModBlocks {
     public static final DeferredBlock<IronBarsBlock> AGRELLITE_FLUORESCENT_GLASS_PANE = register("agrellite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_PINK, p));
     public static final DeferredBlock<IronBarsBlock> WERNERITE_FLUORESCENT_GLASS_PANE = register("wernerite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_YELLOW, p));
 
-    // OTHERS
-    public static final DeferredBlock<Block> FLUORESCENT_TORCH = register("fluorescent_torch", FluorescentTorchBlock::new);
-    public static final DeferredBlock<Block> FLUORESCENT_WALL_TORCH = register("fluorescent_wall_torch", FluorescentWallTorchBlock::new);
+    // OTHERS - Torches use StandingAndWallBlockItem, so we register blocks without items
+    public static final DeferredBlock<Block> FLUORESCENT_TORCH = registerWithoutItem("fluorescent_torch", FluorescentTorchBlock::new);
+    public static final DeferredBlock<Block> FLUORESCENT_WALL_TORCH = registerWithoutItem("fluorescent_wall_torch", FluorescentWallTorchBlock::new);
 
     // unique register function for all blocks
     private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {

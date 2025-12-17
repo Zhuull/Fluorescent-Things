@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mineral_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#fluorescentthings:mineral_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:wernerite_farmland"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mineral_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:wernerite_farmland"
+    ]
+  }
+}

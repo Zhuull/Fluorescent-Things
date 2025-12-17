@@ -5,6 +5,7 @@ import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantmentEffects;
 import com.zhuul.fluorescentthings.gui.ModTabs;
+import com.zhuul.fluorescentthings.init.ModBlockEntities;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.potion.ModPotions;
@@ -39,6 +40,7 @@ public class FluorescentThings {
 //        ModFluids.FLUIDS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
         ModDataComponents.register(modEventBus);
         ModSounds.register(modEventBus);
         ModEffects.register(modEventBus);

@@ -298,7 +298,7 @@ public class ModRecipeProvider extends RecipeProvider {
         //fluorescent_planks
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_PLANKS.get(), 4)
                 .requires(ModTags.Items.FLUORESCENT_LOGS)
-                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output, "fluorescentthings:fluorescent_planks_crafting");
+                .unlockedBy("has_fluorescent_logs", has(ModTags.Items.FLUORESCENT_LOGS)).save(output, "fluorescentthings:fluorescent_planks_crafting");
 
         //fluorite_netherite_hammer
         shapeless(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
@@ -314,6 +314,28 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.AGRELLITE_GEM.get())
                 .requires(ModItems.WERNERITE_GEM.get())
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+
+        //farmlands
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AUTUNITE_FARMLAND.get())
+                .requires(ModItems.AUTUNITE_DUST.get())
+                .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WERNERITE_FARMLAND.get())
+                .requires(ModItems.WERNERITE_DUST.get())
+                .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SCHEELITE_FARMLAND.get())
+                .requires(ModItems.SCHEELITE_DUST.get())
+                .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AGRELLITE_FARMLAND.get())
+                .requires(ModItems.AGRELLITE_DUST.get())
+                .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+        shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_FARMLAND.get())
+                .requires(ModItems.FLUONETHERITE_DUST.get())
+                .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
     }
 
     private void buildStorageBlockRecipes() {

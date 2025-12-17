@@ -61,6 +61,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.SCHEELITE_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.AGRELLITE_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.WERNERITE_DUST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.AUTUNITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SCHEELITE_GEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.AGRELLITE_GEM.get(), ModelTemplates.FLAT_ITEM);
@@ -171,7 +172,11 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
         blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
 
-        createFarmland(ModBlocks.FLUORESCENT_FARMLAND.get(), blockModels);
+        createMineralFarmland(ModBlocks.FLUORESCENT_FARMLAND.get(), blockModels);
+        createMineralFarmland(ModBlocks.AUTUNITE_FARMLAND.get(), blockModels);
+        createMineralFarmland(ModBlocks.WERNERITE_FARMLAND.get(), blockModels);
+        createMineralFarmland(ModBlocks.SCHEELITE_FARMLAND.get(), blockModels);
+        createMineralFarmland(ModBlocks.AGRELLITE_FARMLAND.get(), blockModels);
 
         blockModels.createNormalTorch(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get());
 
@@ -232,19 +237,17 @@ public class ModModelProvider extends ModelProvider {
         return ModItems.ITEMS.getEntries().stream();
     }
 
-    public void createFarmland(Block block, BlockModelGenerators blockModels) {
-        final ResourceLocation FLUORESCENT_FARMLAND_SIDE_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "block/fluorescent_farmland_dirt");
-        TextureMapping texturemapping = new TextureMapping()
-                .put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE)
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block));
-        TextureMapping texturemapping1 = new TextureMapping()
-                .put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE)
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_moist"));
-        ResourceLocation resourcelocation = ModelTemplates.FARMLAND.create(block, texturemapping, blockModels.modelOutput);
-        ResourceLocation resourcelocation1 = ModelTemplates.FARMLAND.create(TextureMapping.getBlockTexture(block, "_moist"), texturemapping1, blockModels.modelOutput);
+    public void createMineralFarmland(Block block, BlockModelGenerators blockModels) {
+        final ResourceLocation FLUORESCENT_FARMLAND_SIDE_TEXTURE = TextureMapping.getBlockTexture(block, "_dirt");
+        final ResourceLocation FLUORESCENT_FARMLAND_TOP_TEXTURE = TextureMapping.getBlockTexture(block);
+        final ResourceLocation FLUORESCENT_FARMLAND_MOIST_TEXTURE = TextureMapping.getBlockTexture(block, "_moist");
+        TextureMapping texturemapping = new TextureMapping().put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE).put(TextureSlot.TOP, FLUORESCENT_FARMLAND_TOP_TEXTURE);
+        TextureMapping texturemapping1 = new TextureMapping().put(TextureSlot.DIRT, FLUORESCENT_FARMLAND_SIDE_TEXTURE).put(TextureSlot.TOP, FLUORESCENT_FARMLAND_MOIST_TEXTURE);
+        ResourceLocation emptyVariant = ModelTemplates.FARMLAND.create(block, texturemapping, blockModels.modelOutput);
+        ResourceLocation fullVariant = ModelTemplates.FARMLAND.create(FLUORESCENT_FARMLAND_MOIST_TEXTURE, texturemapping1, blockModels.modelOutput);
         blockModels.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(block)
-                        .with(createEmptyOrFullDispatch(BlockStateProperties.MOISTURE, 7, resourcelocation1, resourcelocation))
+                        .with(createEmptyOrFullDispatch(BlockStateProperties.MOISTURE, 7, fullVariant, emptyVariant))
         );
     }
 

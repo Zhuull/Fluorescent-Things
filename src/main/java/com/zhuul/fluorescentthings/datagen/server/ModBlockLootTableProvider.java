@@ -6,7 +6,6 @@ import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
@@ -96,7 +95,11 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
         add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block, ModItems.FLUORESCENT_MELON_SEEDS.get()));
         add(ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get(), block -> createAttachedStemDrops(block, ModItems.FLUORESCENT_MELON_SEEDS.get()));
-        add(ModBlocks.FLUORESCENT_FARMLAND.get(), block -> createSingleItemTable(Blocks.DIRT));
+        add(ModBlocks.FLUORESCENT_FARMLAND.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        add(ModBlocks.AUTUNITE_FARMLAND.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        add(ModBlocks.WERNERITE_FARMLAND.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        add(ModBlocks.SCHEELITE_FARMLAND.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        add(ModBlocks.AGRELLITE_FARMLAND.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         add(ModBlocks.FLUORESCENT_WHEAT.get(), block -> createCrops(ModBlocks.FLUORESCENT_WHEAT.get(), ModItems.FLUORESCENT_WHEAT.get(), ModItems.FLUORESCENT_WHEAT_SEEDS.get(), FluorescentWheatBlock.MAX_AGE));
         add(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), block -> createBerryBush(block,ModItems.FLUORESCENT_BERRY.get(), FluorescentBerryBushBlock.AGE));
 

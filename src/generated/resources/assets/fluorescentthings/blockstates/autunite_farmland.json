@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=1": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=2": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=3": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=4": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=5": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=6": {
+      "model": "fluorescentthings:block/autunite_farmland"
+    },
+    "moisture=7": {
+      "model": "fluorescentthings:block/autunite_farmland_moist"
+    }
+  }
+}

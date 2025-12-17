@@ -72,7 +72,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_MELON.get()
         );
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
-                ModBlocks.FLUORESCENT_FARMLAND.get()
+                ModBlocks.FLUORESCENT_FARMLAND.get(),
+                ModBlocks.AGRELLITE_FARMLAND.get(),
+                ModBlocks.WERNERITE_FARMLAND.get(),
+                ModBlocks.SCHEELITE_FARMLAND.get(),
+                ModBlocks.AUTUNITE_FARMLAND.get()
         );
         tag(BlockTags.MINEABLE_WITH_HOE).add(
                 ModBlocks.FLUORESCENT_LEAVES.get()
@@ -202,10 +206,18 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.WERNERITE_FLUORESCENT_GLASS.get()
         );
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(
-                ModBlocks.FLUORESCENT_FARMLAND.get()
+                ModBlocks.FLUORESCENT_FARMLAND.get(),
+                ModBlocks.AGRELLITE_FARMLAND.get(),
+                ModBlocks.WERNERITE_FARMLAND.get(),
+                ModBlocks.SCHEELITE_FARMLAND.get(),
+                ModBlocks.AUTUNITE_FARMLAND.get()
         );
         tag(BlockTags.BIG_DRIPLEAF_PLACEABLE).add(
-                ModBlocks.FLUORESCENT_FARMLAND.get()
+                ModBlocks.FLUORESCENT_FARMLAND.get(),
+                ModBlocks.AGRELLITE_FARMLAND.get(),
+                ModBlocks.WERNERITE_FARMLAND.get(),
+                ModBlocks.SCHEELITE_FARMLAND.get(),
+                ModBlocks.AUTUNITE_FARMLAND.get()
         );
         tag(BlockTags.WALLS).add(
                 ModBlocks.FLUORESCENT_BRICK_WALL.get(),

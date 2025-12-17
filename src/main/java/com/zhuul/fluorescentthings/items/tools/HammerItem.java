@@ -123,6 +123,10 @@ public class HammerItem extends DiggerItem {
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+        // Display mining area size (range 1 = 3x3, range 2 = 5x5, etc.)
+        int size = range * 2 + 1;
+        tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.hammer_mining_area", size, size));
+        
         if (Screen.hasShiftDown()) {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.hammer_crounching"));
         } else {

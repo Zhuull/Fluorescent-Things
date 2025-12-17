@@ -16,6 +16,7 @@ import com.zhuul.fluorescentthings.items.tools.ChiselItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -24,10 +25,11 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FluorescentThings.MOD_ID);
 
     //items
-    public static final DeferredItem<Item> AUTUNITE_DUST = register("autunite_dust", MineralDustItem::new);
-    public static final DeferredItem<Item> SCHEELITE_DUST = register("scheelite_dust", MineralDustItem::new);
-    public static final DeferredItem<Item> AGRELLITE_DUST = register("agrellite_dust", MineralDustItem::new);
-    public static final DeferredItem<Item> WERNERITE_DUST = register("wernerite_dust", MineralDustItem::new);
+    public static final DeferredItem<Item> AUTUNITE_DUST = register("autunite_dust", p -> new MineralDustItem(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<Item> SCHEELITE_DUST = register("scheelite_dust", p -> new MineralDustItem(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<Item> AGRELLITE_DUST = register("agrellite_dust", p -> new MineralDustItem(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<Item> WERNERITE_DUST = register("wernerite_dust", p -> new MineralDustItem(MineralColor.WERNERITE, p));
+    public static final DeferredItem<Item> FLUONETHERITE_DUST = register("fluonetherite_dust", p -> new MineralDustItem(MineralColor.FLUONETHERITE, p));
 
     public static final DeferredItem<Item> AUTUNITE_GEM = register("autunite_gem", MineralGemItem::new);
     public static final DeferredItem<Item> SCHEELITE_GEM = register("scheelite_gem", MineralGemItem::new);
@@ -118,6 +120,8 @@ public class ModItems {
     public static final DeferredItem<Item> AUTUNITE_HORSE_ARMOR = register("autunite_horse_armor", AutuniteHorseArmorItem::new);
 
     public static final DeferredItem<Item> FLUORESCENT_SMITHING_TEMPLATE = register("fluorescent_smithing_template", SmithingTemplateItem::createArmorTrimTemplate);
+
+    public static final DeferredItem<Item> FLUORESCENT_TORCH = register("fluorescent_torch", p -> new StandingAndWallBlockItem(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get(), Direction.DOWN, p));
 
     // Example music disc
 //    public static final DeferredItem<Item> BAR_BRAWL_MUSIC_DISC = register("bar_brawl_music_disc", properties -> new Item(properties.jukeboxPlayable(ModSounds.BAR_BRAWL_KEY).stacksTo(1)));
