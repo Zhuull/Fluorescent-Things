@@ -1,5 +1,8 @@
 package com.zhuul.fluorescentthings.events;
 
+import com.zhuul.fluorescentthings.entity.client.QuollRenderer;
+import com.zhuul.fluorescentthings.init.ModEntities;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -7,7 +10,6 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,10 +45,6 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        LOGGER.info("HELLO FROM CLIENT SETUP");
-        LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-
         // Configure render types for blocks with transparency
         // Note: Even though setRenderLayer is deprecated, it still works for now
         // This is the simplest way to set cutout render type for transparency
@@ -75,6 +73,9 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_LEAVES.get(), RenderType.cutoutMipped());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_SAPLING.get(), RenderType.cutout());
         });
+
+        EntityRenderers.register(ModEntities.QUOLL.get(), QuollRenderer::new);
+
     }
 
     @SubscribeEvent

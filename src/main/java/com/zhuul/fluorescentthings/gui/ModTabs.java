@@ -200,6 +200,7 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> SPAWN_EGGS_BLOCKS_LIST = List.of(
+            ModItems.QUOLL_SPAWN_EGG
     );
 
     // Creates a creative tab with the id "fluorescentthings:fluorescentthings_tab" for the example items, that is placed after the combat tab

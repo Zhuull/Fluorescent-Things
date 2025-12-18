@@ -231,6 +231,7 @@
   "item.fluorescentthings.fluonetherite_chestplate": "Plastron en fluonétherite",
   "item.fluorescentthings.fluonetherite_leggings": "Jambières en fluonétherite",
   "item.fluorescentthings.fluonetherite_boots": "Bottes en fluonétherite",
+  "item.fluorescentthings.quoll_spawn_egg": "Oeuf de Quoll",
 
   "item.fluorescentthings.fluorescent_smithing_template": "Modèle de parement fluorescent",
   "trim_pattern.fluorescentthings.fluorescent": "Parement d'armure fluorescent",
@@ -284,5 +285,7 @@
   "effect.fluorescentthings.fluo.description": "Fait briller les entités dans le noir",
 
   "enchantment.fluorescentthings.fluo": "Fluo",
-  "enchantment.fluorescentthings.fluo.desc": "Applique l'effet fluo à l'impact."
+  "enchantment.fluorescentthings.fluo.desc": "Applique l'effet fluo à l'impact.",
+
+  "entity.fluorescentthings.quoll" : "Quoll"
 }

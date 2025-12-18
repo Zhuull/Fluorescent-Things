@@ -5,34 +5,34 @@
       "fluorescentthings:chisel_use"
     ]
   },
-  "fluorite_block_break": {
-    "subtitle": "sounds.fluorescentthings.fluorite_block_break",
+  "fluorescent_block_break": {
+    "subtitle": "sounds.fluorescentthings.fluorescent_block_break",
     "sounds": [
-      "fluorescentthings:fluorite_block_break"
+      "fluorescentthings:fluorescent_block_break"
     ]
   },
-  "fluorite_block_step": {
-    "subtitle": "sounds.fluorescentthings.fluorite_block_step",
+  "fluorescent_block_step": {
+    "subtitle": "sounds.fluorescentthings.fluorescent_block_step",
     "sounds": [
-      "fluorescentthings:fluorite_block_step"
+      "fluorescentthings:fluorescent_block_step"
     ]
   },
-  "fluorite_block_place": {
-    "subtitle": "sounds.fluorescentthings.fluorite_block_place",
+  "fluorescent_block_place": {
+    "subtitle": "sounds.fluorescentthings.fluorescent_block_place",
     "sounds": [
-      "fluorescentthings:fluorite_block_place"
+      "fluorescentthings:fluorescent_block_place"
     ]
   },
-  "fluorite_block_hit": {
-    "subtitle": "sounds.fluorescentthings.fluorite_block_hit",
+  "fluorescent_block_hit": {
+    "subtitle": "sounds.fluorescentthings.fluorescent_block_hit",
     "sounds": [
-      "fluorescentthings:fluorite_block_hit"
+      "fluorescentthings:fluorescent_block_hit"
     ]
   },
-  "fluorite_block_fall": {
-    "subtitle": "sounds.fluorescentthings.fluorite_block_fall",
+  "fluorescent_block_fall": {
+    "subtitle": "sounds.fluorescentthings.fluorescent_block_fall",
     "sounds": [
-      "fluorescentthings:fluorite_block_fall"
+      "fluorescentthings:fluorescent_block_fall"
     ]
   },
   "bar_brawl": {

@@ -35,6 +35,7 @@ public class ModTags {
         public static final TagKey<Item> FLUORESCENT_GLASS = createTag("fluorescent_glass");
         public static final TagKey<Item> FLUORESCENT_GLASS_PANE = createTag("fluorescent_glass_pane");
         public static final TagKey<Item> FLUORESCENT_LOGS = createTag("fluorescent_logs");
+        public static final TagKey<Item> QUOLL_FOOD = createTag("quoll_food");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));

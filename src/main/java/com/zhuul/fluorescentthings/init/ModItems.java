@@ -123,6 +123,8 @@ public class ModItems {
 
     public static final DeferredItem<Item> FLUORESCENT_TORCH = register("fluorescent_torch", p -> new StandingAndWallBlockItem(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WALL_TORCH.get(), Direction.DOWN, p));
 
+    public static final DeferredItem<Item> QUOLL_SPAWN_EGG = register("quoll_spawn_egg", p -> new SpawnEggItem(ModEntities.QUOLL.get(), p));
+
     // Example music disc
 //    public static final DeferredItem<Item> BAR_BRAWL_MUSIC_DISC = register("bar_brawl_music_disc", properties -> new Item(properties.jukeboxPlayable(ModSounds.BAR_BRAWL_KEY).stacksTo(1)));
 

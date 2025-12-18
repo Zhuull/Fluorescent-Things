@@ -117,8 +117,18 @@ public class HammerItem extends DiggerItem {
     }
 
     @Override
-    public float getDestroySpeed(@NotNull ItemStack stack, @NotNull BlockState state) {
-        return super.getDestroySpeed(stack, state) * getMiningSpeedMultiplier();
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        // Accepte les blocs minables par pioche, hache OU pelle
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        // Applique la vitesse de minage si le bloc est minable par l'un des trois outils
+        if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+            return super.getDestroySpeed(stack, state) * getMiningSpeedMultiplier();
+        }
+        return getMiningSpeedMultiplier();
     }
 
     @Override

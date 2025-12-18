@@ -230,6 +230,7 @@
   "item.fluorescentthings.fluonetherite_chestplate": "Fluonetherite Chestplate",
   "item.fluorescentthings.fluonetherite_leggings": "Fluonetherite Leggings",
   "item.fluorescentthings.fluonetherite_boots": "Fluonetherite Boots",
+  "item.fluorescentthings.quoll_spawn_egg": "Quoll Spawn Egg",
 
   "item.fluorescentthings.fluorescent_smithing_template": "Fluorescent Trim Template",
   "trim_pattern.fluorescentthings.fluorescent": "Fluorescent Armor Trim",
@@ -283,5 +284,7 @@
   "effect.fluorescentthings.fluo.description": "Make an entity shining in the dark",
 
   "enchantment.fluorescentthings.fluo": "Fluo",
-  "enchantment.fluorescentthings.fluo.desc": "Apply the fluo effect on hit."
+  "enchantment.fluorescentthings.fluo.desc": "Apply the fluo effect on hit.",
+
+  "entity.fluorescentthings.quoll" : "Quoll"
 }
