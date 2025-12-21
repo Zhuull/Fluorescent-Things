@@ -3,8 +3,8 @@
   "category": "equipment",
   "key": {
     "/": "minecraft:stick",
-    "g": "fluorescentthings:autunite_gem",
-    "n": "minecraft:netherite_ingot"
+    "g": "#fluorescentthings:mineral_gem",
+    "n": "fluorescentthings:fluonetherite_ingot"
   },
   "pattern": [
     "ggg",

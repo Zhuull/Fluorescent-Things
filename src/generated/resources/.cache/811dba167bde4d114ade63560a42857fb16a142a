@@ -1,4 +1,4 @@
-// 1.21.4	2025-12-13T18:32:18.5486316	Tags for minecraft:block mod id fluorescentthings
+// 1.21.4	2025-12-21T13:12:48.848919	Tags for minecraft:block mod id fluorescentthings
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks.json
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks/cheap.json
 3e2d53f223b9c285c659b57bc485b47e6a0dce36 data/c/tags/block/ores.json
@@ -8,8 +8,10 @@ d30eaabd7b9c781bfd46b363d8d348bdfa06b22a data/c/tags/block/ores_in_ground/deepsl
 3fd7dcf970d8c206a582f2c873288f3676b4ba65 data/c/tags/block/storage_blocks.json
 bc560ff0f456c7907091b474a421e66680925b4b data/c/tags/block/stripped_logs.json
 c209c47aee58fae1993695201c80e863ffe5a056 data/fluorescentthings/tags/block/fluorescent_logs.json
-91b8d7058c0dfe8f619d349fa37cf4f3154ba21d data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool.json
-3f51c9352c42d67f8c25a155d6ca1b107b772119 data/fluorescentthings/tags/block/needs_fluorescent_tool.json
+b95fa1ef53cad3380a5b942b61f4444a49b250c1 data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool_diamond_tier.json
+935882290a62c988e3fb8110bc0c2d56e88892dd data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool_iron_tier.json
+a249c46329a41538f49a564e1f14338aaf1be5a0 data/fluorescentthings/tags/block/needs_fluorescent_tool_diamond_tier.json
+32b13946c4cd1f944b029659ccce5fcb2adad4ff data/fluorescentthings/tags/block/needs_fluorescent_tool_iron_tier.json
 afba31de918e4630f18831d81280ed400ded178a data/fluorescentthings/tags/block/transformable_blocks.json
 a1404d18ef8868e7278979c533189953699bbc69 data/minecraft/tags/block/beacon_base_blocks.json
 ba68a014211b0c05840bdbea1ea17f40cf6907e8 data/minecraft/tags/block/bee_growables.json

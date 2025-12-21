@@ -1,21 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mineral_gem": {
+    "has_fluonetherite_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "#fluorescentthings:mineral_gem"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "has_netherite_ingot": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:netherite_ingot"
+            "items": "fluorescentthings:fluonetherite_ingot"
           }
         ]
       },
@@ -31,8 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_netherite_ingot",
-      "has_mineral_gem"
+      "has_fluonetherite_ingot"
     ]
   ],
   "rewards": {

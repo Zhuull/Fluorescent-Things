@@ -1,5 +1,10 @@
 {
   "values": [
-    "fluorescentthings:fluorescent_wheat"
+    "fluorescentthings:fluorescent_wheat",
+    "fluorescentthings:fluorescent_steak",
+    "fluorescentthings:fluorescent_cooked_steak",
+    "fluorescentthings:fluorescent_bread",
+    "fluorescentthings:fluorescent_melon_slice",
+    "fluorescentthings:fluorescent_berry"
   ]
 }

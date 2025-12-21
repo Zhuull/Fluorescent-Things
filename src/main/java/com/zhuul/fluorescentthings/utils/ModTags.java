@@ -12,8 +12,10 @@ public class ModTags {
 
     public static class Blocks {
         public static final TagKey<Block> TRANSFORMABLE_BLOCKS = createTag("transformable_blocks");
-        public static final TagKey<Block> NEEDS_FLUORESCENT_TOOL = createTag("needs_fluorescent_tool");
-        public static final TagKey<Block> INCORRECT_FOR_FLUORESCENT_TOOL = createTag("incorrect_for_fluorescent_tool");
+        public static final TagKey<Block> NEEDS_FLUORESCENT_TOOL_IRON_TIER = createTag("needs_fluorescent_tool_iron_tier");
+        public static final TagKey<Block> NEEDS_FLUORESCENT_TOOL_DIAMOND_TIER = createTag("needs_fluorescent_tool_diamond_tier");
+        public static final TagKey<Block> INCORRECT_FOR_FLUORESCENT_TOOL_IRON_TIER = createTag("incorrect_for_fluorescent_tool_iron_tier");
+        public static final TagKey<Block> INCORRECT_FOR_FLUORESCENT_TOOL_DIAMOND_TIER = createTag("incorrect_for_fluorescent_tool_diamond_tier");
         public static final TagKey<Block> FLUORESCENT_LOGS = createTag("fluorescent_logs");
 
         private static TagKey<Block> createTag(String name) {

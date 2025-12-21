@@ -100,6 +100,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('s', Items.STRING)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
+        shaped(RecipeCategory.COMBAT, ModItems.FLUORESCENT_BOW.get())
+                .pattern("g")
+                .pattern("B")
+                .pattern("g")
+                .define('g', ModTags.Items.MINERAL_GEM)
+                .define('B', Items.BOW)
+                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output, "fluorescentthings:fluorescent_bow_from_bow");
+
         //fluorite_hammer
         shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_HAMMER.get())
                 .pattern("ggg")
@@ -114,11 +122,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("ggg")
                 .pattern("gng")
                 .pattern(" / ")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('n', Items.NETHERITE_INGOT)
+                .define('g', ModTags.Items.MINERAL_GEM)
+                .define('n', ModItems.FLUONETHERITE_INGOT)
                 .define('/', Items.STICK)
-                .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output);
 
         //fluorescent_bricks_crafting
         shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_BRICKS.get(), 4)
@@ -303,9 +310,8 @@ public class ModRecipeProvider extends RecipeProvider {
         //fluorite_netherite_hammer
         shapeless(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
                 .requires(ModItems.AUTUNITE_HAMMER.get())
-                .requires(Items.NETHERITE_INGOT)
-                .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output, "fluorescentthings:autunite_netherite_hammer_upgrade");
+                .requires(ModItems.FLUONETHERITE_INGOT)
+                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output, "fluorescentthings:autunite_netherite_hammer_upgrade");
 
         //rainbow_fluorite_ingot
         shapeless(RecipeCategory.MISC, ModItems.RAINBOW_FLUORITE_INGOT.get())

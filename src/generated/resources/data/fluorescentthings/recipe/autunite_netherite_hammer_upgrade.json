@@ -3,7 +3,7 @@
   "category": "equipment",
   "ingredients": [
     "fluorescentthings:autunite_hammer",
-    "minecraft:netherite_ingot"
+    "fluorescentthings:fluonetherite_ingot"
   ],
   "result": {
     "count": 1,

@@ -22,6 +22,7 @@ public class HammerItem extends DiggerItem {
 
     private final int range;
     private final float miningSpeedMultiplier;
+    private final ToolMaterial toolMaterial;
 
     public int DEFAULT_RANGE = 1;
     public float DEFAULT_MINING_SPEED_MULTIPLIER = 1f;
@@ -33,30 +34,35 @@ public class HammerItem extends DiggerItem {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
         this.range = DEFAULT_RANGE;
         this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
+        this.toolMaterial = toolMaterial;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
         this.range = range;
         this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
+        this.toolMaterial = toolMaterial;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, float miningSpeedMultiplier, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, DEFAULT_ATTACK_DAMAGE, DEFAULT_ATTACK_SPEED, getProperties(properties));
         this.range = range;
         this.miningSpeedMultiplier = miningSpeedMultiplier;
+        this.toolMaterial = toolMaterial;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, float attackDamage, float attackSpeed, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, attackDamage, attackSpeed, getProperties(properties));
         this.range = range;
         this.miningSpeedMultiplier = DEFAULT_MINING_SPEED_MULTIPLIER;
+        this.toolMaterial = toolMaterial;
     }
 
     public HammerItem(ToolMaterial toolMaterial, int range, float miningSpeedMultiplier, float attackDamage, float attackSpeed, Properties properties) {
         super(toolMaterial, BlockTags.MINEABLE_WITH_PICKAXE, attackDamage, attackSpeed, getProperties(properties));
         this.range = range;
         this.miningSpeedMultiplier = miningSpeedMultiplier;
+        this.toolMaterial = toolMaterial;
     }
 
     private static Properties getProperties(Properties properties) {
@@ -118,14 +124,17 @@ public class HammerItem extends DiggerItem {
 
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        // Accepte les blocs minables par pioche, hache OU pelle
-        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
+        // Accept blocks mineable by pickaxe, axe or shovel
+        if(state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) || state.is(BlockTags.MINEABLE_WITH_HOE)){
+            return !state.is(toolMaterial.incorrectBlocksForDrops()); // check tool level too (iron, diamond,...)
+        }
+        return false;
     }
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        // Applique la vitesse de minage si le bloc est minable par l'un des trois outils
-        if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+        // apply mining speed
+        if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) || state.is(BlockTags.MINEABLE_WITH_HOE)) {
             return super.getDestroySpeed(stack, state) * getMiningSpeedMultiplier();
         }
         return getMiningSpeedMultiplier();
@@ -151,5 +160,9 @@ public class HammerItem extends DiggerItem {
 
     public int getRange() {
         return range;
+    }
+
+    public ToolMaterial getToolMaterial() {
+        return toolMaterial;
     }
 }

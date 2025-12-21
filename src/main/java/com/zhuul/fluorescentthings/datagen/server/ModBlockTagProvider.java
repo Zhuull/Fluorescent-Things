@@ -229,13 +229,10 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
                 ModBlocks.FLUORESCENT_BRICKS.get()
         );
-        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL)
-                .addTag(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.FLUONETHERITE_BLOCK.get())
-                .add(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
-        tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL)
-                .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
-                .remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL);
+        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_IRON_TIER).addTag(BlockTags.NEEDS_IRON_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL_IRON_TIER).addTag(BlockTags.INCORRECT_FOR_IRON_TOOL).remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_IRON_TIER);
+        tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_DIAMOND_TIER).addTag(BlockTags.NEEDS_DIAMOND_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL_DIAMOND_TIER).addTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL).remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_DIAMOND_TIER);
 
         tag(BlockTags.ENDERMAN_HOLDABLE).add(
                 ModBlocks.FLUORESCENT_MELON.get()

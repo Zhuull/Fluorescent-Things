@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bow",
+    "g": "#fluorescentthings:mineral_gem"
+  },
+  "pattern": [
+    "g",
+    "B",
+    "g"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_bow"
+  }
+}

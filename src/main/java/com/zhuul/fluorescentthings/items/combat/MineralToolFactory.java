@@ -114,9 +114,9 @@ public class MineralToolFactory {
     private static Item getRepairItem(MineralColor color) {
         return switch (color) {
             case AUTUNITE -> ModItems.AUTUNITE_GEM.get();
+            case WERNERITE -> ModItems.WERNERITE_GEM.get();
             case SCHEELITE -> ModItems.SCHEELITE_GEM.get();
             case AGRELLITE -> ModItems.AGRELLITE_GEM.get();
-            case WERNERITE -> ModItems.WERNERITE_GEM.get();
             case FLUONETHERITE -> ModItems.FLUONETHERITE_INGOT.get();
         };
     }
@@ -124,9 +124,9 @@ public class MineralToolFactory {
     private static ToolMaterial getToolMaterial(MineralColor color) {
         return switch (color) {
             case AUTUNITE -> ModToolTiers.AUTUNITE;
+            case WERNERITE -> ModToolTiers.WERNERITE;
             case SCHEELITE -> ModToolTiers.SCHEELITE;
             case AGRELLITE -> ModToolTiers.AGRELLITE;
-            case WERNERITE -> ModToolTiers.WERNERITE;
             case FLUONETHERITE -> ModToolTiers.FLUONETHERITE;
         };
     }
@@ -135,8 +135,8 @@ public class MineralToolFactory {
         return switch (color) {
             case AUTUNITE -> baseValue;
             case WERNERITE -> baseValue * 1.25f;
-            case AGRELLITE -> baseValue * 1.4f;
-            case SCHEELITE -> baseValue * 1.5f;
+            case SCHEELITE -> baseValue * 1.3f;
+            case AGRELLITE -> baseValue * 1.5f;
             case FLUONETHERITE -> baseValue * 1.7f;
         };
     }

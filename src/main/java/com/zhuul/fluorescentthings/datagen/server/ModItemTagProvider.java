@@ -47,6 +47,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUONETHERITE_INGOT.get(),
                 ModItems.RAINBOW_FLUORITE_INGOT.get()
         );
+        tag(Tags.Items.INGOTS_NETHERITE).add(
+                ModItems.FLUONETHERITE_INGOT.get()
+        );
         tag(ModTags.Items.MINERAL_REPAIRABLE).add(
                 ModItems.AUTUNITE_GEM.get(),
                 ModItems.SCHEELITE_GEM.get(),
@@ -230,9 +233,24 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AGRELLITE_HOE.get(),
                 ModItems.WERNERITE_HOE.get()
         );
-//        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
-//                ModItems.FLUORESCENT_BOW.get()
-//        );
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(
+                ModItems.AUTUNITE_PICKAXE.get(),
+                ModItems.WERNERITE_PICKAXE.get(),
+                ModItems.SCHEELITE_PICKAXE.get(),
+                ModItems.AGRELLITE_PICKAXE.get()
+        );
+        tag(Tags.Items.MINING_TOOL_TOOLS).add(
+                ModItems.AUTUNITE_PICKAXE.get(),
+                ModItems.WERNERITE_PICKAXE.get(),
+                ModItems.SCHEELITE_PICKAXE.get(),
+                ModItems.AGRELLITE_PICKAXE.get()
+        );
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
+        tag(ItemTags.VANISHING_ENCHANTABLE).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
         tag(ItemTags.BOW_ENCHANTABLE).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
@@ -355,11 +373,30 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.FOX_FOOD).add(
                 ModItems.FLUORESCENT_BERRY.get()
         );
+        tag(ItemTags.WOLF_FOOD).add(
+                ModItems.FLUORESCENT_STEAK.get(),
+                ModItems.FLUORESCENT_COOKED_STEAK.get()
+        );
         tag(Tags.Items.FOODS_BERRY).add(
                 ModItems.FLUORESCENT_BERRY.get()
         );
         tag(Tags.Items.FOODS).add(
-                ModItems.FLUORESCENT_WHEAT.get()
+                ModItems.FLUORESCENT_WHEAT.get(),
+                ModItems.FLUORESCENT_STEAK.get(),
+                ModItems.FLUORESCENT_COOKED_STEAK.get(),
+                ModItems.FLUORESCENT_BREAD.get(),
+                ModItems.FLUORESCENT_MELON_SLICE.get(),
+                ModItems.FLUORESCENT_BERRY.get()
+        );
+        tag(Tags.Items.FOODS_BREAD).add(
+                ModItems.FLUORESCENT_BREAD.get()
+        );
+        tag(ItemTags.MEAT).add(
+                ModItems.FLUORESCENT_STEAK.get(),
+                ModItems.FLUORESCENT_COOKED_STEAK.get()
+        );
+        tag(Tags.Items.FOODS_RAW_MEAT).add(
+                ModItems.FLUORESCENT_STEAK.get()
         );
         tag(Tags.Items.SEEDS).add(
                 ModItems.FLUORESCENT_MELON_SEEDS.get(),
@@ -369,6 +406,17 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORESCENT_BERRY.get(),
                 Items.SWEET_BERRIES,
                 Items.GLOW_BERRIES
+        );
+        tag(ItemTags.VILLAGER_PICKS_UP).add(
+                ModItems.FLUORESCENT_WHEAT.get(),
+                ModItems.FLUORESCENT_BREAD.get(),
+                ModItems.FLUORESCENT_WHEAT_SEEDS.get()
+        );
+        tag(ItemTags.COALS).add(
+                ModItems.FLUORESCENT_COAL.get()
+        );
+        tag(ItemTags.FURNACE_MINECART_FUEL).add(
+                ModItems.FLUORESCENT_COAL.get()
         );
     }
 }

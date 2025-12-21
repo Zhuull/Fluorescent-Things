@@ -1,6 +1,6 @@
 {
   "remove": [
-    "#fluorescentthings:needs_fluorescent_tool"
+    "#fluorescentthings:needs_fluorescent_tool_iron_tier"
   ],
   "values": [
     "#minecraft:incorrect_for_iron_tool"
