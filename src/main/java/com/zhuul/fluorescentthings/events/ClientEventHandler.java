@@ -1,7 +1,9 @@
 package com.zhuul.fluorescentthings.events;
 
-import com.zhuul.fluorescentthings.entity.client.QuollRenderer;
+import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
+import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.init.ModEntities;
+import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import org.slf4j.Logger;
 
@@ -75,6 +77,10 @@ public class ClientEventHandler {
         });
 
         EntityRenderers.register(ModEntities.QUOLL.get(), QuollRenderer::new);
+        EntityRenderers.register(ModEntities.AUTUNITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.AUTUNITE, c));
+        EntityRenderers.register(ModEntities.WERNERITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.WERNERITE, c));
+        EntityRenderers.register(ModEntities.SCHEELITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.SCHEELITE, c));
+        EntityRenderers.register(ModEntities.AGRELLITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.AGRELLITE, c));
 
     }
 

@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.entity.client;
+package com.zhuul.fluorescentthings.entity.client.quoll;
 
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.PoseStack;

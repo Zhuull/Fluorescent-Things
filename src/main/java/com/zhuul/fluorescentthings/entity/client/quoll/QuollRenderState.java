@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.entity.client;
+package com.zhuul.fluorescentthings.entity.client.quoll;
 
 import com.zhuul.fluorescentthings.entity.QuollVariant;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;

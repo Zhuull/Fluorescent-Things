@@ -232,6 +232,10 @@
   "item.fluorescentthings.fluonetherite_leggings": "Jambières en fluonétherite",
   "item.fluorescentthings.fluonetherite_boots": "Bottes en fluonétherite",
   "item.fluorescentthings.quoll_spawn_egg": "Oeuf de Quoll",
+  "item.fluorescentthings.autunite_knife" : "Couteau d'autunite",
+  "item.fluorescentthings.scheelite_knife" : "Couteau de scheelite",
+  "item.fluorescentthings.agrellite_knife" : "Couteau d'agrellite",
+  "item.fluorescentthings.wernerite_knife" : "Couteau de wernerite",
 
   "item.fluorescentthings.fluorescent_smithing_template": "Modèle de parement fluorescent",
   "trim_pattern.fluorescentthings.fluorescent": "Parement d'armure fluorescent",
@@ -268,7 +272,12 @@
   "tooltip.fluorescentthings.farmland.growth_boost": "§7Accélère la croissance §ax%s§r",
   "tooltip.fluorescentthings.farmland.fluorescent": "§6Croissance ultra-rapide§r §7- 1 stage/%ss§r",
 
-  "sounds.fluorescentthings.chisel_use": "Burin usé",
+  "sounds.fluorescentthings.chisel_use": "Burin utilisé",
+  "sounds.fluorescentthings.fluorescent_block_hit": "",
+  "sounds.fluorescentthings.fluorescent_block_place": "",
+  "sounds.fluorescentthings.fluorescent_block_break": "",
+  "sounds.fluorescentthings.fluorescent_block_fall": "",
+  "sounds.fluorescentthings.fluorescent_block_step": "",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Disque musical Bagarre de bar",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bagarre de bar (CC0)",
@@ -287,5 +296,9 @@
   "enchantment.fluorescentthings.fluo": "Fluo",
   "enchantment.fluorescentthings.fluo.desc": "Applique l'effet fluo à l'impact.",
 
-  "entity.fluorescentthings.quoll" : "Quoll"
+  "entity.fluorescentthings.quoll" : "Quoll",
+  "entity.fluorescentthings.autunite_knife" : "Couteau d'autunite",
+  "entity.fluorescentthings.scheelite_knife" : "Couteau de scheelite",
+  "entity.fluorescentthings.agrellite_knife" : "Couteau d'agrellite",
+  "entity.fluorescentthings.wernerite_knife" : "Couteau de wernerite"
 }

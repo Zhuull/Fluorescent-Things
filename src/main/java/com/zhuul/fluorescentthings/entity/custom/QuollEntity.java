@@ -43,7 +43,7 @@ public class QuollEntity extends Animal {
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0F));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Ocelot.class, 8.0F, 1.4f, 1.3f));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Cat.class, 8.0F, 1.4f, 1.3f));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.2f, stack -> stack.is(ModTags.Items.QUOLL_FOOD), true));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.2f, stack -> stack.is(ModTags.Items.QUOLL_FOOD), false));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1f));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0f));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0f));
@@ -55,7 +55,7 @@ public class QuollEntity extends Animal {
                 .add(Attributes.MAX_HEALTH, 8f)
                 .add(Attributes.MOVEMENT_SPEED, 0.25f)
                 .add(Attributes.FOLLOW_RANGE, 15f)
-                .add(Attributes.TEMPT_RANGE, 5f)
+                .add(Attributes.TEMPT_RANGE, 15D)
                 .add(Attributes.SAFE_FALL_DISTANCE, 3.5F);
     }
 
@@ -114,22 +114,27 @@ public class QuollEntity extends Animal {
 
     /* SOUNDS */
 //TODO: Change this sounds
+    @Override
     protected SoundEvent getAmbientSound() {
         return ModSounds.FLUORESCENT_BLOCK_FALL.get();
     }
 
+    @Override
     public int getAmbientSoundInterval() {
         return 900;
     }
 
+    @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
         return ModSounds.FLUORESCENT_BLOCK_HIT.get();
     }
 
+    @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.FLUORESCENT_BLOCK_BREAK.get();
     }
 
+    @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         this.playSound(SoundEvents.ARMADILLO_STEP, 0.15F, 1.0F);
     }

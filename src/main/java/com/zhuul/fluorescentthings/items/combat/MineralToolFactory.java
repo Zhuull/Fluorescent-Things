@@ -1,14 +1,39 @@
 package com.zhuul.fluorescentthings.items.combat;
 
+import java.util.List;
+import java.util.function.Supplier;
+
+import com.zhuul.fluorescentthings.component.ModDataComponents;
+import net.minecraft.world.level.block.Rotation;
+import org.jetbrains.annotations.NotNull;
+
+import com.zhuul.fluorescentthings.entity.custom.KnifeProjectileEntity;
+import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.tools.ModToolTiers;
 import com.zhuul.fluorescentthings.utils.MineralColor;
+
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.*;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 public class MineralToolFactory {
 
@@ -102,7 +127,63 @@ public class MineralToolFactory {
         }
     }
 
-    private static void addMineralTooltip(MineralColor color, List<Component> tooltipComponents) {
+    public static class Knife extends SwordItem {
+        private final MineralColor color;
+        private final float attackDamage;
+        private static final float attackBaseValue = 1.5f;
+        private static final int cooldown = 15;// 15 tick delay between 2 shots
+
+        public Knife(MineralColor color, Properties properties) {
+            super(getToolMaterial(color), getMineralMultiplier(color, attackBaseValue), -1.5f, properties
+                    .rarity(Rarity.RARE)
+                    .repairable(getRepairItem(color))
+            );
+            this.color = color;
+            this.attackDamage = getMineralMultiplier(color, attackBaseValue);
+        }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack itemStack = player.getItemInHand(hand);
+
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
+
+            if (!level.isClientSide) {
+                KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(getKnifeEntityType(color).get(), this, player, level);
+                knifeProjectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 1.5f, 0f);
+                level.addFreshEntity(knifeProjectile);
+                //TODO: idea -> create a custom enchantment to reduce this delay
+                player.getCooldowns().addCooldown(itemStack, cooldown);
+            }
+
+
+            player.awardStat(Stats.ITEM_USED.get(this));
+
+            if (!player.getAbilities().instabuild) { // if the player is not in creative
+                itemStack.hurtAndBreak(1, player, hand.equals(InteractionHand.MAIN_HAND) ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            }
+
+            return InteractionResult.SUCCESS;
+        }
+
+        @Override
+        public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+            addMineralTooltip(color, tooltipComponents);
+            super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+        }
+
+        public float getAttackDamage() {
+            return attackDamage;
+        }
+
+        public MineralColor getMineralColor() {
+            return color;
+        }
+    }
+
+    /*---------------------------------------------- PACKAGE/PROTECTED ----------------------------------------------*/
+
+    static void addMineralTooltip(MineralColor color, List<Component> tooltipComponents) {
         if (Screen.hasShiftDown()) {
             //TODO: write tooltip
             tooltipComponents.add(Component.empty());
@@ -121,7 +202,7 @@ public class MineralToolFactory {
         };
     }
 
-    private static ToolMaterial getToolMaterial(MineralColor color) {
+    static ToolMaterial getToolMaterial(MineralColor color) {
         return switch (color) {
             case AUTUNITE -> ModToolTiers.AUTUNITE;
             case WERNERITE -> ModToolTiers.WERNERITE;
@@ -131,13 +212,23 @@ public class MineralToolFactory {
         };
     }
 
-    private static float getMineralMultiplier(MineralColor color, float baseValue) {
+    static float getMineralMultiplier(MineralColor color, float baseValue) {
         return switch (color) {
             case AUTUNITE -> baseValue;
             case WERNERITE -> baseValue * 1.25f;
             case SCHEELITE -> baseValue * 1.3f;
             case AGRELLITE -> baseValue * 1.5f;
             case FLUONETHERITE -> baseValue * 1.7f;
+        };
+    }
+
+    private static Supplier<EntityType<KnifeProjectileEntity>> getKnifeEntityType(MineralColor color) {
+        return switch (color) {
+            case AUTUNITE -> ModEntities.AUTUNITE_KNIFE;
+            case WERNERITE -> ModEntities.WERNERITE_KNIFE;
+            case SCHEELITE -> ModEntities.SCHEELITE_KNIFE;
+            case AGRELLITE -> ModEntities.AGRELLITE_KNIFE;
+            case FLUONETHERITE -> throw new IllegalArgumentException("No knife entity for FLUONETHERITE KNIFE");
         };
     }
 }

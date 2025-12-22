@@ -39,10 +39,10 @@ public class FluorescentThings {
         ModTabs.REGISTRY.register(modEventBus);
 //        ModFluids.FLUID_TYPES.register(modEventBus);
 //        ModFluids.FLUIDS.register(modEventBus);
+        ModEntities.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntities.register(modEventBus);
-        ModEntities.register(modEventBus);
         ModDataComponents.register(modEventBus);
         ModSounds.register(modEventBus);
         ModEffects.register(modEventBus);

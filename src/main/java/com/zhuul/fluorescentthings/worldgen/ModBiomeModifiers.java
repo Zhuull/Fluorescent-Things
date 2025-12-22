@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.worldgen;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.init.ModEntities;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -8,10 +9,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.List;
 
 public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_AUTUNITE_ORE = registerKey("add_autunite_ore");
@@ -23,6 +27,7 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_FLUORESCENT_TREE = registerKey("add_fluorescent_tree");
     public static final ResourceKey<BiomeModifier> ADD_FLUORESCENT_FANCY_TREE = registerKey("add_fluorescent_fancy_tree");
     public static final ResourceKey<BiomeModifier> ADD_FLUORESCENT_BERRY_BUSH = registerKey("add_fluorescent_berry_bush");
+    public static final ResourceKey<BiomeModifier> SPAWN_QUOLL = registerKey("spawn_quoll");
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
@@ -84,6 +89,13 @@ public class ModBiomeModifiers {
                 HolderSet.direct(biomes.getOrThrow(Biomes.END_MIDLANDS), biomes.getOrThrow(Biomes.END_HIGHLANDS)),
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.END_AGRELLITE_ORE_PLACED)),
                 GenerationStep.Decoration.UNDERGROUND_ORES
+        ));
+
+        // SPAWN ENTITIES
+
+        context.register(SPAWN_QUOLL, new BiomeModifiers.AddSpawnsBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)),
+                List.of(new MobSpawnSettings.SpawnerData(ModEntities.QUOLL.get(), 20, 2, 4))
         ));
     }
 

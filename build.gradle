@@ -161,7 +161,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version            : mod_version,
             mod_authors            : mod_authors,
             mod_description        : mod_description,
-            mod_display_url        : mod_display_url
+            mod_display_url        : mod_display_url,
+            geckolib_version_range : geckolib_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

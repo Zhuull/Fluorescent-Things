@@ -5,6 +5,8 @@ import java.util.stream.Stream;
 
 import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
+import com.zhuul.fluorescentthings.items.combat.MineralToolFactory;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.blockstates.Variant;
@@ -236,7 +238,7 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected @NotNull Stream<? extends Holder<Item>> getKnownItems() {
-        return ModItems.ITEMS.getEntries().stream();
+        return ModItems.ITEMS.getEntries().stream().filter(i -> !i.is(ModItems.AUTUNITE_KNIFE) && !i.is(ModItems.WERNERITE_KNIFE) && !i.is(ModItems.SCHEELITE_KNIFE) && !i.is(ModItems.AGRELLITE_KNIFE));
     }
 
     public void createMineralFarmland(Block block, BlockModelGenerators blockModels) {

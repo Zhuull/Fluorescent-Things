@@ -1,4 +1,4 @@
-// 1.21.4	2025-12-09T23:20:50.4781635	Registries
+// 1.21.4	2025-12-21T14:23:34.0669824	Registries
 a552bdfa6f3e50527478aa68ab4cf7bc31d81c2f data/fluorescentthings/enchantment/fluo.json
 3857563fbbfd93a9acac68768bf4b7f74484e472 data/fluorescentthings/neoforge/biome_modifier/add_autunite_ore.json
 29b073cc4f0fb7dfa0867244341774d1814d261a data/fluorescentthings/neoforge/biome_modifier/add_autunite_ore_small.json
@@ -9,6 +9,7 @@ a552bdfa6f3e50527478aa68ab4cf7bc31d81c2f data/fluorescentthings/enchantment/fluo
 13de97e86b315d6680fe94fe32fc81364080088a data/fluorescentthings/neoforge/biome_modifier/add_nether_scheelite_ore.json
 ad95dc9a6086ef60646fae45780eb14db0dd1bbe data/fluorescentthings/neoforge/biome_modifier/add_wernerite_ore.json
 35355c4ea57582164a6305b468a067494ebd8ca3 data/fluorescentthings/neoforge/biome_modifier/add_wernerite_ore_small.json
+eff0186ee5072be2984d23ed5d1b7e4b9d5a7f00 data/fluorescentthings/neoforge/biome_modifier/spawn_quoll.json
 d2463bb74500bda5e4facac91cfc467d83379589 data/fluorescentthings/trim_material/agrellite.json
 b4f0bac248165a4b25caff4b503b4df9cfc2e4e0 data/fluorescentthings/trim_material/autunite.json
 dbfb7d937afc3d5a7a093503982549c349a84707 data/fluorescentthings/trim_material/scheelite.json

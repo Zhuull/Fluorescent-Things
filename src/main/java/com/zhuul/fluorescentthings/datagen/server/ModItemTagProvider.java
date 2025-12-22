@@ -105,6 +105,13 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.asItem(),
                 ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.asItem()
         );
+
+        tag(ModTags.Items.FLUORESCENT_LOGS).add(
+                ModBlocks.FLUORESCENT_STRIPPED_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_WOOD.asItem(),
+                ModBlocks.FLUORESCENT_STRIPPED_LOG.asItem(),
+                ModBlocks.FLUORESCENT_LOG.asItem()
+        );
         tag(ItemTags.LOGS).add(
                 ModBlocks.FLUORESCENT_LOG.asItem(),
                 ModBlocks.FLUORESCENT_WOOD.asItem()
@@ -192,6 +199,12 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(Tags.Items.NUGGETS).add(
                 ModItems.RAINBOW_FLUORITE_NUGGET.get()
+        );
+        tag(ModTags.Items.MINERAL_KNIFE).add(
+                ModItems.AUTUNITE_KNIFE.get(),
+                ModItems.WERNERITE_KNIFE.get(),
+                ModItems.SCHEELITE_KNIFE.get(),
+                ModItems.AGRELLITE_KNIFE.get()
         );
         tag(ItemTags.SWORDS).add(
                 ModItems.AUTUNITE_SWORD.get(),

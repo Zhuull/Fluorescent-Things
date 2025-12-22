@@ -231,6 +231,10 @@
   "item.fluorescentthings.fluonetherite_leggings": "Fluonetherite Leggings",
   "item.fluorescentthings.fluonetherite_boots": "Fluonetherite Boots",
   "item.fluorescentthings.quoll_spawn_egg": "Quoll Spawn Egg",
+  "item.fluorescentthings.autunite_knife" : "Autunite Knife",
+  "item.fluorescentthings.scheelite_knife" : "Scheelite Knife",
+  "item.fluorescentthings.agrellite_knife" : "Agrellite Knife",
+  "item.fluorescentthings.wernerite_knife" : "Wernerite Knife",
 
   "item.fluorescentthings.fluorescent_smithing_template": "Fluorescent Trim Template",
   "trim_pattern.fluorescentthings.fluorescent": "Fluorescent Armor Trim",
@@ -268,6 +272,11 @@
   "tooltip.fluorescentthings.farmland.fluorescent": "§6Ultra-fast growth§r §7- 1 stage/%ss§r",
 
   "sounds.fluorescentthings.chisel_use" : "Chisel Used",
+  "sounds.fluorescentthings.fluorescent_block_hit": "",
+  "sounds.fluorescentthings.fluorescent_block_place": "",
+  "sounds.fluorescentthings.fluorescent_block_break": "",
+  "sounds.fluorescentthings.fluorescent_block_fall": "",
+  "sounds.fluorescentthings.fluorescent_block_step": "",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Bar Brawl Music Disc",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bar Brawl (CC0)",
@@ -286,5 +295,9 @@
   "enchantment.fluorescentthings.fluo": "Fluo",
   "enchantment.fluorescentthings.fluo.desc": "Apply the fluo effect on hit.",
 
-  "entity.fluorescentthings.quoll" : "Quoll"
+  "entity.fluorescentthings.quoll" : "Quoll",
+  "entity.fluorescentthings.autunite_knife" : "Autunite Knife",
+  "entity.fluorescentthings.scheelite_knife" : "Scheelite Knife",
+  "entity.fluorescentthings.agrellite_knife" : "Agrellite Knife",
+  "entity.fluorescentthings.wernerite_knife" : "Wernerite Knife"
 }

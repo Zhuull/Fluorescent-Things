@@ -141,9 +141,13 @@ public class ModTabs {
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(
             ModItems.AUTUNITE_SWORD,
+            ModItems.WERNERITE_SWORD,
             ModItems.SCHEELITE_SWORD,
             ModItems.AGRELLITE_SWORD,
-            ModItems.WERNERITE_SWORD,
+            ModItems.AUTUNITE_KNIFE,
+            ModItems.WERNERITE_KNIFE,
+            ModItems.SCHEELITE_KNIFE,
+            ModItems.AGRELLITE_KNIFE,
             ModItems.AUTUNITE_AXE,
             ModItems.SCHEELITE_AXE,
             ModItems.AGRELLITE_AXE,

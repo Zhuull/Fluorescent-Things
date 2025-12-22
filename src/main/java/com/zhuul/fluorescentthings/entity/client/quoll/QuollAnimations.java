@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.entity.client;
+package com.zhuul.fluorescentthings.entity.client.quoll;
 
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;

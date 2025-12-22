@@ -1,7 +1,5 @@
-package com.zhuul.fluorescentthings.entity.client;
+package com.zhuul.fluorescentthings.entity.client.quoll;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;

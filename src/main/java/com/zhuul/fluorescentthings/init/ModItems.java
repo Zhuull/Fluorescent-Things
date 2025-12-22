@@ -88,6 +88,13 @@ public class ModItems {
 
     public static final DeferredItem<BowItem> FLUORESCENT_BOW = register("fluorescent_bow", FluorescentBowItem::new);
 
+    //Knifes
+    public static final DeferredItem<SwordItem> AUTUNITE_KNIFE = register("autunite_knife", p -> new MineralToolFactory.Knife(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<SwordItem> SCHEELITE_KNIFE = register("scheelite_knife", p -> new MineralToolFactory.Knife(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<SwordItem> AGRELLITE_KNIFE = register("agrellite_knife", p -> new MineralToolFactory.Knife(MineralColor.AGRELLITE, p));
+    public static final DeferredItem<SwordItem> WERNERITE_KNIFE = register("wernerite_knife", p -> new MineralToolFactory.Knife(MineralColor.WERNERITE, p));
+
+
     // AUTUNITE ARMOR - note : only helmet have "ModArmorItem" type because it is not necessary to check if the player has the full suit if he doesn't have at least a helmet on
     public static final DeferredItem<ModArmorItem> AUTUNITE_HELMET = register("autunite_helmet", p -> new MineralArmorFactory.Helmet(MineralColor.AUTUNITE, p));
     public static final DeferredItem<ArmorItem> AUTUNITE_CHESTPLATE = register("autunite_chestplate", p -> new MineralArmorFactory.Chestplate(MineralColor.AUTUNITE, p));
