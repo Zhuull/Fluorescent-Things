@@ -17,7 +17,7 @@ public class FluorescentPlanksBlock extends Block {
 
     public FluorescentPlanksBlock(Properties properties) {
         super(properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(2f, 3.5f)
                 .instrument(NoteBlockInstrument.BASS)
                 .ignitedByLava()

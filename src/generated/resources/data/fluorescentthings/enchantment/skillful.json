@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 2,
+  "description": {
+    "translate": "enchantment.fluorescentthings.skillful"
+  },
+  "max_cost": {
+    "base": 21,
+    "per_level_above_first": 11
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 11
+  },
+  "primary_items": "#fluorescentthings:mineral_knife",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#fluorescentthings:skillful_enchantable",
+  "weight": 10
+}

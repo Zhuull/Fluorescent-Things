@@ -1,6 +1,5 @@
 package com.zhuul.fluorescentthings.blocks.natural;
 
-import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.ItemAbility;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class FlammableRotatedPillarBlock extends RotatedPillarBlock {
@@ -22,7 +20,7 @@ public class FlammableRotatedPillarBlock extends RotatedPillarBlock {
         super(properties
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F)
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .mapColor(MapColor.COLOR_GREEN)
                 .ignitedByLava()
         );

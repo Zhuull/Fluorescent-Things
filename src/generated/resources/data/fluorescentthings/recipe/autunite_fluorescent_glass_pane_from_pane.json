@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "D": "fluorescentthings:autunite_dust",
-    "g": "fluorescentthings:autunite_fluorescent_glass"
+    "g": "#c:glass_panes"
   },
   "pattern": [
     "ggg",

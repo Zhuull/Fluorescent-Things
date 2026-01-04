@@ -83,6 +83,10 @@
   "block.fluorescentthings.agrellite_fluorescent_glass_pane": "Agrellite Fluorescent Glass Pane",
   "block.fluorescentthings.wernerite_fluorescent_glass_pane": "Wernerite Fluorescent Glass Pane",
 
+  "block.fluorescentthings.photonfarm_lens": "Photonfarm Lens",
+  "block.fluorescentthings.advanced_photonfarm_lens": "Advanced Photonfarm Lens",
+  "block.fluorescentthings.auto_advanced_photonfarm_lens": "Advanced Photonfarm Lens (auto)",
+
   "item.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
   "item.fluorescentthings.fluorescent_stairs": "Fluorescent Stairs",
   "item.fluorescentthings.fluorescent_slab": "Fluorescent Slab",
@@ -270,6 +274,23 @@
   "tooltip.fluorescentthings.hammer_crounching" : "§7Sneak when mining to only break one block§r",
   "tooltip.fluorescentthings.farmland.growth_boost": "§7Boosts crop growth §ax%s§r",
   "tooltip.fluorescentthings.farmland.fluorescent": "§6Ultra-fast growth§r §7- 1 stage/%ss§r",
+  "tooltip.fluorescentthings.lens.description": "§7Accelerates crop growth using ambient light§r",
+  "tooltip.fluorescentthings.lens.placement": "§7Can be placed directly above crops or one block higher§r",
+  "tooltip.fluorescentthings.lens.light": "§7Efficiency based on §eblock light§r + §bsky light§r §7(should see sky)§r",
+
+  "tooltip.fluorescentthings.advanced_lens.description": "§7Advanced lens requiring energy to function§r",
+  "tooltip.fluorescentthings.advanced_lens.energy": "§7Requires energy - Higher efficiency = more consumption§r",
+  "tooltip.fluorescentthings.advanced_lens.gui": "§7Use GUI to configure efficiency§r",
+
+  "tooltip.fluorescentthings.automatic_lens.description": "§7Automatic harvesting and replanting lens§r",
+  "tooltip.fluorescentthings.automatic_lens.harvest": "§7Auto-harvests mature crops§r",
+  "tooltip.fluorescentthings.automatic_lens.replant": "§74-slot inventory + seed buffer for replanting§r",
+  "tooltip.fluorescentthings.automatic_lens.export": "§7Auto exports to nearby storage§r",
+
+  "jade.fluorescentthings.lens.crop_detected": "Crop detected",
+  "jade.fluorescentthings.lens.no_crop": "✗ No crop detected",
+  "jade.fluorescentthings.lens.efficiency": "Light efficiency: %s%%",
+  "config.jade.plugin_fluorescentthings.lens_block" : "Below block information",
 
   "sounds.fluorescentthings.chisel_use" : "Chisel Used",
   "sounds.fluorescentthings.fluorescent_block_hit": "",
@@ -294,6 +315,9 @@
 
   "enchantment.fluorescentthings.fluo": "Fluo",
   "enchantment.fluorescentthings.fluo.desc": "Apply the fluo effect on hit.",
+
+  "enchantment.fluorescentthings.skillful": "Skillful",
+  "enchantment.fluorescentthings.skillful.desc": "Reduces the cooldown of knives.",
 
   "entity.fluorescentthings.quoll" : "Quoll",
   "entity.fluorescentthings.autunite_knife" : "Autunite Knife",

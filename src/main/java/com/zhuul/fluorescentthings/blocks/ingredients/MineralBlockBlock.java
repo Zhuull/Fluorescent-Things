@@ -22,11 +22,8 @@ public class MineralBlockBlock extends Block {
                         .strength(5.0f, 6.0f) // default values for iron block
                         .mapColor(MapColor.COLOR_GREEN)
                         .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
-//                .sound(ModSounds.FLUORESCENT_BLOCK_SOUNDS) // custom sounds
                         .requiresCorrectToolForDrops()
         );
-
-        //TODO : for the rainbow fluorite, add rarity(Rarity.EPIC)
 
         this.registerDefaultState(this.stateDefinition.any().setValue(COLOR, MineralColor.AUTUNITE)); //default color : green
     }

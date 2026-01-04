@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "#fluorescentthings:mineral_dust",
+    "G": "#c:glass_panes",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "iDi",
+    "iGi"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:photonfarm_lens"
+  }
+}

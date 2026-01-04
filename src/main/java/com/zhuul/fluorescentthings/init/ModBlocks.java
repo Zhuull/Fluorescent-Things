@@ -5,9 +5,10 @@ import java.util.function.Function;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.blocks.building.*;
 import com.zhuul.fluorescentthings.blocks.food.*;
-import com.zhuul.fluorescentthings.blocks.functional.FluorescentLampBlock;
-import com.zhuul.fluorescentthings.blocks.functional.FluorescentTorchBlock;
-import com.zhuul.fluorescentthings.blocks.functional.FluorescentWallTorchBlock;
+import com.zhuul.fluorescentthings.blocks.functional.*;
+import com.zhuul.fluorescentthings.blocks.functional.lens.AdvancedLensBlock;
+import com.zhuul.fluorescentthings.blocks.functional.lens.AutoAdvancedLensBlock;
+import com.zhuul.fluorescentthings.blocks.functional.lens.LensBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
@@ -124,6 +125,10 @@ public class ModBlocks {
     public static final DeferredBlock<IronBarsBlock> SCHEELITE_FLUORESCENT_GLASS_PANE = register("scheelite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_CYAN, p));
     public static final DeferredBlock<IronBarsBlock> AGRELLITE_FLUORESCENT_GLASS_PANE = register("agrellite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_PINK, p));
     public static final DeferredBlock<IronBarsBlock> WERNERITE_FLUORESCENT_GLASS_PANE = register("wernerite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_YELLOW, p));
+
+    public static final DeferredBlock<Block> PHOTONFARM_LENS = register("photonfarm_lens", LensBlock::new);
+    public static final DeferredBlock<Block> ADVANCED_PHOTONFARM_LENS = register("advanced_photonfarm_lens", AdvancedLensBlock::new);
+    public static final DeferredBlock<Block> AUTO_ADVANCED_PHOTONFARM_LENS = register("auto_advanced_photonfarm_lens", AutoAdvancedLensBlock::new);
 
     // OTHERS - Torches use StandingAndWallBlockItem, so we register blocks without items
     public static final DeferredBlock<Block> FLUORESCENT_TORCH = registerWithoutItem("fluorescent_torch", FluorescentTorchBlock::new);

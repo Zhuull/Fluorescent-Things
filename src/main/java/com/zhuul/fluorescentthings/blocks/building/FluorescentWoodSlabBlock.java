@@ -11,7 +11,7 @@ import net.minecraft.world.level.material.MapColor;
 public class FluorescentWoodSlabBlock extends SlabBlock {
     public FluorescentWoodSlabBlock(Properties properties) {
         super(properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(1.5f, 6.0f)
                 .mapColor(MapColor.COLOR_GREEN)
                 .ignitedByLava()

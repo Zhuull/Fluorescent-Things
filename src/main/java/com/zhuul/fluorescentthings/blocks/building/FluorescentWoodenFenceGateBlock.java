@@ -13,7 +13,7 @@ import net.minecraft.world.level.material.MapColor;
 public class FluorescentWoodenFenceGateBlock extends FenceGateBlock {
     public FluorescentWoodenFenceGateBlock(Properties properties) {
         super(WoodType.OAK, properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(2f, 6.0f)
                 .instrument(NoteBlockInstrument.BASS)
                 .ignitedByLava()

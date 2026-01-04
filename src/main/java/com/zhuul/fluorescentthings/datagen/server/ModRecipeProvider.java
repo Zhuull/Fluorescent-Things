@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -195,6 +196,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("ggg")
                 .pattern("g g")
                 .define('g', ModItems.AUTUNITE_GEM.get())
+                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+
+        //Photonfarm lens
+        shaped(RecipeCategory.MISC, ModBlocks.PHOTONFARM_LENS.get())
+                .pattern("iDi")
+                .pattern("iGi")
+                .define('G', Tags.Items.GLASS_PANES)
+                .define('D', ModTags.Items.MINERAL_DUST)
+                .define('i', Items.IRON_INGOT)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
         //glass
@@ -609,9 +619,8 @@ public class ModRecipeProvider extends RecipeProvider {
         //glass pane
         shaped(RecipeCategory.BUILDING_BLOCKS, pane, 16).pattern("ggg").pattern("ggg").define('g', glass)
                 .unlockedBy("has_" + glass.asItem().getName().getString(), has(glass)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane) + "_from_glass");
-        shaped(RecipeCategory.BUILDING_BLOCKS, pane, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', glass).define('D', dust)
+        shaped(RecipeCategory.BUILDING_BLOCKS, pane, 8).pattern("ggg").pattern("gDg").pattern("ggg").define('g', Tags.Items.GLASS_PANES).define('D', dust)
                 .unlockedBy("has_" + dust.asItem().getName().getString(), has(dust)).save(output, FluorescentThings.MOD_ID + ":" + getItemName(pane) + "_from_pane");
-
     }
 
     protected void oreSmelting(RecipeOutput recipeOutput, Map<ItemLike, ItemLike> items, RecipeCategory pCategory, float pExperience, int pCookingTIme, String pGroup) {

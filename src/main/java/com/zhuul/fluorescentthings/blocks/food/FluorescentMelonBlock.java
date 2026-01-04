@@ -15,7 +15,7 @@ public class FluorescentMelonBlock extends Block {
     public FluorescentMelonBlock(Properties properties) {
         super(properties
                 .strength(1.0f)
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .mapColor(MapColor.COLOR_LIGHT_GREEN)
                 .pushReaction(PushReaction.DESTROY)
         );

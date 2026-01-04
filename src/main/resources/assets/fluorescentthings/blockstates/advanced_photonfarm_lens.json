@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fluorescentthings:block/advanced_photonfarm_lens"
+    },
+    "facing=south": {
+      "model": "fluorescentthings:block/advanced_photonfarm_lens",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "fluorescentthings:block/advanced_photonfarm_lens",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "fluorescentthings:block/advanced_photonfarm_lens",
+      "y": 270
+    }
+  }
+}

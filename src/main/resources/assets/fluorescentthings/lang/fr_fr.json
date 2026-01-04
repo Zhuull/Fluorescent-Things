@@ -83,6 +83,10 @@
   "block.fluorescentthings.agrellite_fluorescent_glass_pane": "Panneau de verre fluorescent d'Agrellite",
   "block.fluorescentthings.wernerite_fluorescent_glass_pane": "Panneau de verre fluorescent de Wernerite",
 
+  "block.fluorescentthings.photonfarm_lens": "Lentille de ferme à photons",
+  "block.fluorescentthings.advanced_photonfarm_lens": "Lentille avancée de ferme à photons",
+  "block.fluorescentthings.auto_advanced_photonfarm_lens": "Lentille avancée de ferme à photons (auto)",
+
   "item.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
   "item.fluorescentthings.fluorescent_stairs": "Escaliers fluorescents",
   "item.fluorescentthings.fluorescent_slab": "Dalle fluorescente",
@@ -271,6 +275,23 @@
   "tooltip.fluorescentthings.hammer_crounching" : "§7Accroupissez vous en minant pour casser uniquement le bloc visé§r",
   "tooltip.fluorescentthings.farmland.growth_boost": "§7Accélère la croissance §ax%s§r",
   "tooltip.fluorescentthings.farmland.fluorescent": "§6Croissance ultra-rapide§r §7- 1 stage/%ss§r",
+  "tooltip.fluorescentthings.lens.description": "§7Accélère la croissance des cultures en utilisant la lumière ambiante§r",
+  "tooltip.fluorescentthings.lens.placement": "§7Peut être placé directement au-dessus des cultures ou un bloc plus haut§r",
+  "tooltip.fluorescentthings.lens.light": "§7Efficacité basée sur §elumière de bloc§r + §blumière du ciel§r §7(doit voir le ciel)§r",
+
+  "tooltip.fluorescentthings.advanced_lens.description": "§7Lentille avancée nécessitant de l'énergie pour fonctionner§r",
+  "tooltip.fluorescentthings.advanced_lens.energy": "§7Nécessite de l'énergie - Plus d'efficacité = plus de consommation§r",
+  "tooltip.fluorescentthings.advanced_lens.gui": "§7Utilisez l'interface pour ajuster l'efficacité (jusqu'à x2.0)§r",
+
+  "tooltip.fluorescentthings.automatic_lens.description": "§7Lentille avec récolte et replantage automatiques§r",
+  "tooltip.fluorescentthings.automatic_lens.harvest": "§7Récolte automatiquement les cultures mûres§r",
+  "tooltip.fluorescentthings.automatic_lens.replant": "§7Inventaire 4 slots + tampon de graines pour replanter§r",
+  "tooltip.fluorescentthings.automatic_lens.export": "§7Exporte automatiquement vers un stockage proche§r",
+
+  "jade.fluorescentthings.lens.crop_detected": "✓ Culture détectée",
+  "jade.fluorescentthings.lens.no_crop": "✗ Aucune culture détectée",
+  "jade.fluorescentthings.lens.efficiency": "Efficacité lumineuse : %s%%",
+  "config.jade.plugin_fluorescentthings.lens_block" : "Information du block inférieur",
 
   "sounds.fluorescentthings.chisel_use": "Burin utilisé",
   "sounds.fluorescentthings.fluorescent_block_hit": "",

@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.MapColor;
 public class FluorescentWoodButtonBlock extends ButtonBlock {
     public FluorescentWoodButtonBlock(Properties properties) {
         super(BlockSetType.OAK, 30, properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(1.5f, 6.0f)
                 .mapColor(MapColor.COLOR_GREEN)
                 .noCollission()

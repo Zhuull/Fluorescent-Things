@@ -38,6 +38,8 @@
     "fluorescentthings:wernerite_block",
     "fluorescentthings:rainbow_fluorite_block",
     "fluorescentthings:fluonetherite_block",
-    "fluorescentthings:fluorescent_berry_bush"
+    "fluorescentthings:photonfarm_lens",
+    "fluorescentthings:advanced_photonfarm_lens",
+    "fluorescentthings:auto_advanced_photonfarm_lens"
   ]
 }

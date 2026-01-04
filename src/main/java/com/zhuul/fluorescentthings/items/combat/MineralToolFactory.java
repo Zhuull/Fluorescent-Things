@@ -1,12 +1,13 @@
 package com.zhuul.fluorescentthings.items.combat;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
-import com.zhuul.fluorescentthings.component.ModDataComponents;
-import net.minecraft.world.level.block.Rotation;
 import org.jetbrains.annotations.NotNull;
 
+import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
 import com.zhuul.fluorescentthings.entity.custom.KnifeProjectileEntity;
 import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModItems;
@@ -14,6 +15,8 @@ import com.zhuul.fluorescentthings.items.tools.ModToolTiers;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,6 +36,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 
 public class MineralToolFactory {
@@ -131,7 +135,7 @@ public class MineralToolFactory {
         private final MineralColor color;
         private final float attackDamage;
         private static final float attackBaseValue = 1.5f;
-        private static final int cooldown = 15;// 15 tick delay between 2 shots
+        public static final int COOLDOWN = 15;// 15 tick delay between 2 shots
 
         public Knife(MineralColor color, Properties properties) {
             super(getToolMaterial(color), getMineralMultiplier(color, attackBaseValue), -1.5f, properties
@@ -149,13 +153,16 @@ public class MineralToolFactory {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
 
             if (!level.isClientSide) {
-                KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(getKnifeEntityType(color).get(), this, player, level);
+                final float attackDamage = this.attackDamage * 1.5f; // deals more damage by throwing rather than a classical attack
+                KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(getKnifeEntityType(color).get(), this, player, level, attackDamage);
                 knifeProjectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 1.5f, 0f);
                 level.addFreshEntity(knifeProjectile);
-                //TODO: idea -> create a custom enchantment to reduce this delay
-                player.getCooldowns().addCooldown(itemStack, cooldown);
-            }
 
+                HolderLookup.RegistryLookup<Enchantment> registrylookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+                //get enchantement level of SKILLFUL enchantment and adjust cooldown
+                float cdr = 1 - getCooldownReduction(itemStack.getEnchantmentLevel(registrylookup.getOrThrow(ModEnchantments.SKILLFUL)));
+                player.getCooldowns().addCooldown(itemStack, Math.round(COOLDOWN * cdr));
+            }
 
             player.awardStat(Stats.ITEM_USED.get(this));
 
@@ -178,6 +185,18 @@ public class MineralToolFactory {
 
         public MineralColor getMineralColor() {
             return color;
+        }
+
+        private float getCooldownReduction(int level) {
+            Map<Integer, Float> map = new HashMap<>();
+            map.put(0, 0f);
+            map.put(1, 0.15f);
+            map.put(2, 0.3f);
+            map.put(3, 0.45f);
+            map.put(4, 0.65f);
+            map.put(5, 0.8f);
+
+            return map.get(level);
         }
     }
 
@@ -214,8 +233,7 @@ public class MineralToolFactory {
 
     static float getMineralMultiplier(MineralColor color, float baseValue) {
         return switch (color) {
-            case AUTUNITE -> baseValue;
-            case WERNERITE -> baseValue * 1.25f;
+            case AUTUNITE, WERNERITE -> baseValue;
             case SCHEELITE -> baseValue * 1.3f;
             case AGRELLITE -> baseValue * 1.5f;
             case FLUONETHERITE -> baseValue * 1.7f;

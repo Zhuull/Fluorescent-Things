@@ -23,6 +23,10 @@ public class Config {
                     "When disabled, all mineral farmlands will behave like regular farmlands (no growth bonus).")
             .define("farmlandGrowthBoostEnabled", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_SEASONAL_EVENTS = builder
+            .comment("Enable or disable the seasonal events like the christmas ester egg.")
+            .define("enableSeasonalEvents", true);
+
     public static final ModConfigSpec.IntValue AUTUNITE_FARMLAND_BONUS_TICKS = builder
             .comment("Number of bonus growth ticks for Autunite Farmland (0-100).",
                     "Default: 1 (x2 growth speed - crops grow in ~15min instead of ~30min)")
@@ -47,6 +51,13 @@ public class Config {
             .comment("Tick interval for Fluorescent (Fluonetherite) Farmland growth (1-1200). Crops grow 1 stage every X ticks. Default: 30 (1 stage per 1.5seconds).",
                     "Lower values = faster growth. Set to 1 for instant growth per tick.")
             .defineInRange("fluorescentFarmlandTickInterval", 20, 1, 1200);
+
+    public static final ModConfigSpec.IntValue LENS_TICK_INTERVAL = builder
+            .comment("Base tick interval for Lens block crop growth (1-1200). Crops grow 1 stage every X ticks at 100% light efficiency.",
+                    "This value is adjusted dynamically based on ambient light (block light + sky light).",
+                    "At 100% light (day with clear sky), uses this value. At 50% light, uses 2x this value, etc.",
+                    "Default: 100 (1 stage per 5 seconds at full light)")
+            .defineInRange("lensTickInterval", 100, 1, 1200);
 
     public static final ModConfigSpec.BooleanValue FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT = builder
             .comment("Whether the Fluorescent Bow should apply the glowing effect on arrows")

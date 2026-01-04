@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "D": "fluorescentthings:agrellite_dust",
-    "g": "fluorescentthings:agrellite_fluorescent_glass"
+    "g": "#c:glass_panes"
   },
   "pattern": [
     "ggg",

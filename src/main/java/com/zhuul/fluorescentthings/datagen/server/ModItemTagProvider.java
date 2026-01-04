@@ -99,7 +99,31 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
                 ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem()
         );
+        tag(Tags.Items.GLASS_BLOCKS).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem()
+        );
         tag(ModTags.Items.FLUORESCENT_GLASS_PANE).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.asItem()
+        );
+
+        tag(Tags.Items.DYED).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.asItem(),
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.asItem(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.asItem()
+        );
+
+        tag(Tags.Items.GLASS_PANES).add(
                 ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.asItem(),
                 ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.asItem(),
                 ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.asItem(),
@@ -206,6 +230,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.SCHEELITE_KNIFE.get(),
                 ModItems.AGRELLITE_KNIFE.get()
         );
+        tag(ModTags.Items.SKILLFUL_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.SWORDS).add(
                 ModItems.AUTUNITE_SWORD.get(),
                 ModItems.SCHEELITE_SWORD.get(),

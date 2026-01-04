@@ -1,12 +1,14 @@
-// 1.21.4	2025-12-22T17:40:42.8311543	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2026-01-04T17:43:34.3918416	Tags for minecraft:item mod id fluorescentthings
 eb56bf26bdff7a9517c5c3c00f675ad437518d2f data/c/tags/item/crops.json
+30bf0df88fdfd72d39f8db4a2b980b1922e49bc5 data/c/tags/item/dyed.json
 9d39ec448060362fd61ded6c41b4094b94782fa4 data/c/tags/item/foods.json
 679ab8e7c4163c55ea714ea11ddb3d4af270785b data/c/tags/item/foods/berry.json
 2023eb5ecd10438528883a27ab48d1588f4e16ab data/c/tags/item/foods/bread.json
 4bfcd8d806e5fadb3e8997b24ccf958c51920e28 data/c/tags/item/foods/fruit.json
 5d5088b679bd0013218fe372478ab8b9482ccf8d data/c/tags/item/foods/raw_meat.json
-ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/item/glass_blocks.json
+905037a88fba01ba53d65a071e1db50eb5cfd950 data/c/tags/item/glass_blocks.json
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/item/glass_blocks/cheap.json
+abd0a00b2789d8083ffb5a0cc13c0308cf08ed3b data/c/tags/item/glass_panes.json
 80447f15aa6decdb7a4b22a2f30d45668270a149 data/c/tags/item/ingots.json
 e86e4c580dc9dedc64f59051ca5ded054c31abf4 data/c/tags/item/ingots/netherite.json
 229b2b76aef1e1ffa69778e31041b0086f3242ea data/c/tags/item/nuggets.json
@@ -32,6 +34,7 @@ a1404d18ef8868e7278979c533189953699bbc69 data/fluorescentthings/tags/item/minera
 5dee7d37d5fc7f3326ab2e0cfb54da286758f3ef data/fluorescentthings/tags/item/mineral_repairable.json
 ac308b03897af39ef3328215dd235ccbedb1ee53 data/fluorescentthings/tags/item/quoll_food.json
 26ac438445957cf4c16efc4608f825d327afcf35 data/fluorescentthings/tags/item/scheelite_tool_materials.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/fluorescentthings/tags/item/skillful_enchantable.json
 be5d53feeb97f56436dfe0e84cc661aa9457df49 data/fluorescentthings/tags/item/transformable_items.json
 dd3b0875cea704a0583ed379c541a298de03878b data/fluorescentthings/tags/item/warnerite_tool_materials.json
 4ff2fbea044f4bfe994df80468edfc1578046a9e data/minecraft/tags/item/axes.json

@@ -58,7 +58,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.WERNERITE_BLOCK.get(),
                 ModBlocks.RAINBOW_FLUORITE_BLOCK.get(),
                 ModBlocks.FLUONETHERITE_BLOCK.get(),
-                ModBlocks.FLUORESCENT_BERRY_BUSH.get()
+                ModBlocks.PHOTONFARM_LENS.get(),
+                ModBlocks.ADVANCED_PHOTONFARM_LENS.get(),
+                ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get()
         );
         tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ModBlocks.FLUORESCENT_WOOD.get(),
@@ -204,6 +206,22 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(),
                 ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(),
                 ModBlocks.WERNERITE_FLUORESCENT_GLASS.get()
+        );
+        tag(Tags.Blocks.GLASS_PANES).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get()
+        );
+        tag(Tags.Blocks.DYED).add(
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS.get(),
+                ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get(),
+                ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get()
         );
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(
                 ModBlocks.FLUORESCENT_FARMLAND.get(),

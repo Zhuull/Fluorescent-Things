@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks.functional.custom;
+package com.zhuul.fluorescentthings.blocks.functional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

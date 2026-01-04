@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.MapColor;
 public class FluorescentWoodenFenceBlock extends FenceBlock {
     public FluorescentWoodenFenceBlock(Properties properties) {
         super(properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(2f, 6.0f)
                 .instrument(NoteBlockInstrument.BASS)
                 .ignitedByLava()

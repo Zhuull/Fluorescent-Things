@@ -74,6 +74,9 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_LEAVES.get(), RenderType.cutoutMipped());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_SAPLING.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PHOTONFARM_LENS.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ADVANCED_PHOTONFARM_LENS.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get(), RenderType.cutout());
         });
 
         EntityRenderers.register(ModEntities.QUOLL.get(), QuollRenderer::new);

@@ -23,7 +23,8 @@ import java.util.function.Supplier;
 
 public class KnifeProjectileEntity extends AbstractArrow {
     private ItemLike referencedItem;
-    private static final int ticklife =  60; //3sec
+    private float attackDamage;
+    private static final int ticklife = 60; //3sec
     public final AnimationState spinAnimationState = new AnimationState();
     public final AnimationState impactAnimationState = new AnimationState();
     private int spinAnimationTimeout = 0;
@@ -31,14 +32,16 @@ public class KnifeProjectileEntity extends AbstractArrow {
     public KnifeProjectileEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
         super(entityType, level);
         this.pickup = AbstractArrow.Pickup.DISALLOWED;
+        this.attackDamage = 0;
     }
 
-    public KnifeProjectileEntity(EntityType<KnifeProjectileEntity> entityType, ItemLike item, LivingEntity shooter, Level level) {
+    public KnifeProjectileEntity(EntityType<KnifeProjectileEntity> entityType, ItemLike item, LivingEntity shooter, Level level, float attackDamage) {
         super(entityType, shooter, level, new ItemStack(item), null);
         this.referencedItem = item;
         this.pickup = AbstractArrow.Pickup.DISALLOWED;
         this.xRotO = shooter.getXRot();
         this.setXRot(shooter.getXRot());
+        this.attackDamage = attackDamage;
     }
 
     public MineralColor getMineralColor() {
@@ -56,15 +59,8 @@ public class KnifeProjectileEntity extends AbstractArrow {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
         float damage;
-        final float damagemultiplier = 1.5f; // deals more damage by throwing rather than a classical attack
 
-
-        if (this.referencedItem instanceof MineralToolFactory.Knife knife) {
-            damage = knife.getAttackDamage() * damagemultiplier;
-        } else {
-            Item knifeItem = getKnifeItem(getMineralColor()).get();
-            damage = ((MineralToolFactory.Knife) knifeItem).getAttackDamage() * damagemultiplier;
-        }
+        damage = (attackDamage == 0 && this.referencedItem instanceof MineralToolFactory.Knife knife) ? knife.getAttackDamage() : attackDamage;
 
         if (!this.level().isClientSide) {
             entity.hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getOwner()), damage);
@@ -119,7 +115,7 @@ public class KnifeProjectileEntity extends AbstractArrow {
     private void setupAnimationStates() {
         this.impactAnimationState.stop();
         if (this.spinAnimationTimeout <= 0) {
-            this.spinAnimationTimeout = (int) (20/3); // 1/3 sec loop animation
+            this.spinAnimationTimeout = (int) (20 / 3); // 1/3 sec loop animation
             this.spinAnimationState.start(this.tickCount);
         } else {
             --this.spinAnimationTimeout;

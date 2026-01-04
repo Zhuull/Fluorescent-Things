@@ -3,22 +3,11 @@ package com.zhuul.fluorescentthings.datagen.client;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
-import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
-import com.zhuul.fluorescentthings.items.combat.MineralToolFactory;
-import com.zhuul.fluorescentthings.utils.ModTags;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import net.minecraft.client.data.models.blockstates.Variant;
-import net.minecraft.client.data.models.blockstates.VariantProperties;
-import net.minecraft.client.data.models.model.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
+import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
@@ -27,14 +16,28 @@ import com.zhuul.fluorescentthings.items.armor.ModArmorMaterials;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.blockstates.Variant;
+import net.minecraft.client.data.models.blockstates.VariantProperties;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ConditionalItemModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -233,11 +236,14 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected @NotNull Stream<? extends Holder<Block>> getKnownBlocks() {
-        return ModBlocks.BLOCKS.getEntries().stream();
+        // Exclure les blocs avec des blockstates/modèles créés manuellement
+        return ModBlocks.BLOCKS.getEntries().stream()
+                .filter(block -> !block.is(ModBlocks.PHOTONFARM_LENS) && !block.is(ModBlocks.ADVANCED_PHOTONFARM_LENS) && !block.is(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS));
     }
 
     @Override
     protected @NotNull Stream<? extends Holder<Item>> getKnownItems() {
+        // Exclure les items avec des blockstates/modèles créés manuellement
         return ModItems.ITEMS.getEntries().stream().filter(i -> !i.is(ModItems.AUTUNITE_KNIFE) && !i.is(ModItems.WERNERITE_KNIFE) && !i.is(ModItems.SCHEELITE_KNIFE) && !i.is(ModItems.AGRELLITE_KNIFE));
     }
 

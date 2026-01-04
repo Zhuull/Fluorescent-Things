@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "D": "fluorescentthings:scheelite_dust",
-    "g": "fluorescentthings:scheelite_fluorescent_glass"
+    "g": "#c:glass_panes"
   },
   "pattern": [
     "ggg",

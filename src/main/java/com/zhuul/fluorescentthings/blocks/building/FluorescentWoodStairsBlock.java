@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.MapColor;
 public class FluorescentWoodStairsBlock extends StairBlock {
     public FluorescentWoodStairsBlock(Properties properties) {
         super(ModBlocks.FLUORESCENT_WOOD.get().defaultBlockState(), properties
-                .sound(SoundType.WOOD)
+                .sound(SoundType.CHERRY_WOOD)
                 .strength(1.5f, 6.0f)
                 .mapColor(MapColor.COLOR_GREEN)
                 .ignitedByLava()

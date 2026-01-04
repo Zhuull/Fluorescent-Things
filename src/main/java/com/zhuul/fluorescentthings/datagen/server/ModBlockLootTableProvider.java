@@ -83,6 +83,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropWhenSilkTouch(ModBlocks.AGRELLITE_FLUORESCENT_GLASS_PANE.get());
         dropWhenSilkTouch(ModBlocks.WERNERITE_FLUORESCENT_GLASS_PANE.get());
 
+        dropSelf(ModBlocks.PHOTONFARM_LENS.get());
+        dropSelf(ModBlocks.ADVANCED_PHOTONFARM_LENS.get());
+        dropSelf(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get());
+
         dropSelf(ModBlocks.FLUORESCENT_BRICK_WALL.get());
         dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
         dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
