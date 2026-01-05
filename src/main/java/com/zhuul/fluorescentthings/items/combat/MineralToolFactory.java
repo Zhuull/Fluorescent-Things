@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import com.mojang.logging.LogUtils;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
@@ -38,6 +39,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
+import org.slf4j.Logger;
 
 public class MineralToolFactory {
 
@@ -134,16 +136,19 @@ public class MineralToolFactory {
     public static class Knife extends SwordItem {
         private final MineralColor color;
         private final float attackDamage;
-        private static final float attackBaseValue = 1.5f;
+        private static final float DAMAGE_BASE_VALUE = 1.5f;
+        private static final float DAMAGE_MULTIPLIER = 1.5f;
         public static final int COOLDOWN = 15;// 15 tick delay between 2 shots
 
+        private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
+
         public Knife(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, attackBaseValue), -1.5f, properties
+            super(getToolMaterial(color), getMineralMultiplier(color, DAMAGE_BASE_VALUE), -1.5f, properties
                     .rarity(Rarity.RARE)
                     .repairable(getRepairItem(color))
             );
             this.color = color;
-            this.attackDamage = getMineralMultiplier(color, attackBaseValue);
+            this.attackDamage = getMineralMultiplier(color, DAMAGE_BASE_VALUE);
         }
 
         @Override
@@ -153,8 +158,17 @@ public class MineralToolFactory {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
 
             if (!level.isClientSide) {
-                final float attackDamage = this.attackDamage * 1.5f; // deals more damage by throwing rather than a classical attack
-                KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(getKnifeEntityType(color).get(), this, player, level, attackDamage);
+                // usef to determine total damage: material bonus + damage modifier + base player damage
+                float materialBonus = getToolMaterial(color).attackDamageBonus();
+                float damageModifier = getMineralMultiplier(color, DAMAGE_BASE_VALUE);
+                
+                KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(
+                        getKnifeEntityType(color).get(),
+                        itemStack,
+                        player,
+                        level,
+                        (materialBonus + damageModifier + 1.0f) * DAMAGE_MULTIPLIER // deals more damage by throwing rather than a classical attack
+                );
                 knifeProjectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 1.5f, 0f);
                 level.addFreshEntity(knifeProjectile);
 

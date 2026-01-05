@@ -1,6 +1,7 @@
-// 1.21.4	2026-01-04T17:43:34.3918416	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2026-01-05T18:57:05.9754973	Tags for minecraft:item mod id fluorescentthings
 eb56bf26bdff7a9517c5c3c00f675ad437518d2f data/c/tags/item/crops.json
 30bf0df88fdfd72d39f8db4a2b980b1922e49bc5 data/c/tags/item/dyed.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/c/tags/item/enchantables.json
 9d39ec448060362fd61ded6c41b4094b94782fa4 data/c/tags/item/foods.json
 679ab8e7c4163c55ea714ea11ddb3d4af270785b data/c/tags/item/foods/berry.json
 2023eb5ecd10438528883a27ab48d1588f4e16ab data/c/tags/item/foods/bread.json
@@ -18,7 +19,7 @@ debc4e23c83f22fa65015c6c9246a0a2a462031f data/c/tags/item/ores_in_ground/stone.j
 4c3a5638cb1cd0e1be86dc0235232da6de127753 data/c/tags/item/seeds.json
 e155bdf3a4b77e78e9c2b347c7aa73386c652d68 data/c/tags/item/stripped_logs.json
 b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/c/tags/item/tools/bow.json
-e2f575858c0f6c54ddca84287e4cc009748b152f data/c/tags/item/tools/melee_weapon.json
+4e732c780f8904242006d9ec5485538ec3a6695f data/c/tags/item/tools/melee_weapon.json
 872d059088d0f911b66c68baf82ade8ab82aed6a data/c/tags/item/tools/mining_tool.json
 b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/c/tags/item/tools/ranged_weapon.json
 31a797ba37af207c3eaab0c01da6fda80ea58dc2 data/fluorescentthings/tags/item/agrellite_tool_materials.json
@@ -47,10 +48,13 @@ d30e6c8f63c3089e73bf4aae2133c7d184860e2f data/minecraft/tags/item/buttons.json
 477f0bc2ce6d9390126f6d26b1beb9afafe2e5c4 data/minecraft/tags/item/doors.json
 4d0a620c94776c2b8ac126f7678c3c6c31147dc5 data/minecraft/tags/item/enchantable/armor.json
 b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/minecraft/tags/item/enchantable/bow.json
-7eb0803e9b936b5f6ff2532def8151252edaaddf data/minecraft/tags/item/enchantable/durability.json
+beb325aa67730be26f0c6597ed1992f313bfa4db data/minecraft/tags/item/enchantable/durability.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/minecraft/tags/item/enchantable/fire_aspect.json
 c7ff52c9040520d7b5a24065f3ef17c09f8f51a8 data/minecraft/tags/item/enchantable/mining.json
 c7ff52c9040520d7b5a24065f3ef17c09f8f51a8 data/minecraft/tags/item/enchantable/mining_loot.json
-b1ad3ffe47087d14322f181f297d3a25d9b1f45b data/minecraft/tags/item/enchantable/vanishing.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/minecraft/tags/item/enchantable/sword.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/minecraft/tags/item/enchantable/vanishing.json
+d19cc08202950f7fc4ccffd1dfba027da946eb95 data/minecraft/tags/item/enchantable/weapon.json
 987d35ab7795a96aa36299ec40c25ed563e61da1 data/minecraft/tags/item/foot_armor.json
 679ab8e7c4163c55ea714ea11ddb3d4af270785b data/minecraft/tags/item/fox_food.json
 3ce3021d9ff6abe3dc37e3c81de2620989edfa6b data/minecraft/tags/item/furnace_minecart_fuel.json

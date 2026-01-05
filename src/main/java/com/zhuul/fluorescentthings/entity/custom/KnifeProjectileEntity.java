@@ -1,6 +1,6 @@
 package com.zhuul.fluorescentthings.entity.custom;
 
-import com.zhuul.fluorescentthings.entity.client.knife.KnifeAnimations;
+import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.MineralToolFactory;
@@ -14,20 +14,24 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
 
 import java.util.function.Supplier;
 
 public class KnifeProjectileEntity extends AbstractArrow {
     private ItemLike referencedItem;
-    private float attackDamage;
-    private static final int ticklife = 60; //3sec
+    private final float attackDamage;
+    private static final int TICKLIFE = 60; //3sec
     public final AnimationState spinAnimationState = new AnimationState();
     public final AnimationState impactAnimationState = new AnimationState();
     private int spinAnimationTimeout = 0;
+    private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
 
     public KnifeProjectileEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
         super(entityType, level);
@@ -35,9 +39,9 @@ public class KnifeProjectileEntity extends AbstractArrow {
         this.attackDamage = 0;
     }
 
-    public KnifeProjectileEntity(EntityType<KnifeProjectileEntity> entityType, ItemLike item, LivingEntity shooter, Level level, float attackDamage) {
-        super(entityType, shooter, level, new ItemStack(item), null);
-        this.referencedItem = item;
+    public KnifeProjectileEntity(EntityType<KnifeProjectileEntity> entityType, ItemStack itemStack, LivingEntity shooter, Level level, float attackDamage) {
+        super(entityType, shooter, level, itemStack, itemStack);
+        this.referencedItem = itemStack.getItem();
         this.pickup = AbstractArrow.Pickup.DISALLOWED;
         this.xRotO = shooter.getXRot();
         this.setXRot(shooter.getXRot());
@@ -58,12 +62,25 @@ public class KnifeProjectileEntity extends AbstractArrow {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
-        float damage;
+        float damage = attackDamage == 0 && this.referencedItem instanceof MineralToolFactory.Knife knife
+                ? knife.getAttackDamage()
+                : attackDamage;
 
-        damage = (attackDamage == 0 && this.referencedItem instanceof MineralToolFactory.Knife knife) ? knife.getAttackDamage() : attackDamage;
+        if (!this.level().isClientSide && entity instanceof LivingEntity target) {
+            ServerLevel serverLevel = (ServerLevel) this.level();
+            target.hurtServer(serverLevel, this.damageSources().thrown(this, this.getOwner()), damage);
 
-        if (!this.level().isClientSide) {
-            entity.hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getOwner()), damage);
+            // Apply enchantments
+            ItemStack weaponStack = this.getWeaponItem();
+            if(weaponStack != null && !weaponStack.isEmpty() && this.getOwner() instanceof LivingEntity attacker){
+                EnchantmentHelper.doPostAttackEffectsWithItemSource(
+                        serverLevel,
+                        target,
+                        this.damageSources().thrown(this, attacker),
+                        weaponStack
+                );
+            }
+
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
@@ -94,8 +111,9 @@ public class KnifeProjectileEntity extends AbstractArrow {
         }
     }
 
+    // TODO: I think this method is not used anymore. Need to check
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected @NotNull ItemStack getDefaultPickupItem() {
         if (this.referencedItem != null) {
             return new ItemStack(this.referencedItem);
         }
@@ -130,7 +148,7 @@ public class KnifeProjectileEntity extends AbstractArrow {
             if (this.isInGround()) {
                 this.spinAnimationState.stop();
                 this.impactAnimationState.start(this.tickCount);
-                if (this.inGroundTime >= ticklife) {
+                if (this.inGroundTime >= TICKLIFE) {
                     this.discard(); // discard after 3s to avoid entity spam
                 }
             }

@@ -230,7 +230,6 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.SCHEELITE_KNIFE.get(),
                 ModItems.AGRELLITE_KNIFE.get()
         );
-        tag(ModTags.Items.SKILLFUL_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.SWORDS).add(
                 ModItems.AUTUNITE_SWORD.get(),
                 ModItems.SCHEELITE_SWORD.get(),
@@ -283,15 +282,6 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.SCHEELITE_PICKAXE.get(),
                 ModItems.AGRELLITE_PICKAXE.get()
         );
-        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
-                ModItems.FLUORESCENT_BOW.get()
-        );
-        tag(ItemTags.VANISHING_ENCHANTABLE).add(
-                ModItems.FLUORESCENT_BOW.get()
-        );
-        tag(ItemTags.BOW_ENCHANTABLE).add(
-                ModItems.FLUORESCENT_BOW.get()
-        );
         tag(ItemTags.SKELETON_PREFERRED_WEAPONS).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
@@ -307,6 +297,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.WITHER_SKELETON_DISLIKED_WEAPONS).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
+        tag(ItemTags.BOW_ENCHANTABLE).add(
+                ModItems.FLUORESCENT_BOW.get()
+        );
         tag(ItemTags.MINING_ENCHANTABLE).add(
                 ModItems.AUTUNITE_HAMMER.get(),
                 ModItems.AUTUNITE_NETHERITE_HAMMER.get()
@@ -316,9 +309,18 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.AUTUNITE_NETHERITE_HAMMER.get()
         );
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(
+                ModItems.FLUORESCENT_BOW.get(),
                 ModItems.AUTUNITE_HAMMER.get(),
                 ModItems.AUTUNITE_NETHERITE_HAMMER.get()
-        );
+        ).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ItemTags.VANISHING_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ItemTags.SWORD_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(Tags.Items.ENCHANTABLES).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(Tags.Items.MELEE_WEAPON_TOOLS).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ModTags.Items.SKILLFUL_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
                 ModItems.AUTUNITE_HELMET.get(),
                 ModItems.SCHEELITE_HELMET.get(),

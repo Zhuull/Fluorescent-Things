@@ -1,46 +1,29 @@
 {
   "chisel_use": {
-    "subtitle": "sounds.fluorescentthings.chisel_use",
+    "subtitle": "subtitles.fluorescentthings.chisel_use",
     "sounds": [
       "fluorescentthings:chisel_use"
     ]
   },
-  "fluorescent_block_break": {
-    "subtitle": "sounds.fluorescentthings.fluorescent_block_break",
+  "entity.quoll.ambient": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.ambient",
     "sounds": [
-      "fluorescentthings:fluorescent_block_break"
+      "fluorescentthings:quoll_idle1",
+      "fluorescentthings:quoll_idle2",
+      "fluorescentthings:quoll_idle3"
     ]
   },
-  "fluorescent_block_step": {
-    "subtitle": "sounds.fluorescentthings.fluorescent_block_step",
+  "entity.quoll.death": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.death",
     "sounds": [
-      "fluorescentthings:fluorescent_block_step"
+      "fluorescentthings:quoll_death"
     ]
   },
-  "fluorescent_block_place": {
-    "subtitle": "sounds.fluorescentthings.fluorescent_block_place",
+  "entity.quoll.hurt": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.hurt",
     "sounds": [
-      "fluorescentthings:fluorescent_block_place"
-    ]
-  },
-  "fluorescent_block_hit": {
-    "subtitle": "sounds.fluorescentthings.fluorescent_block_hit",
-    "sounds": [
-      "fluorescentthings:fluorescent_block_hit"
-    ]
-  },
-  "fluorescent_block_fall": {
-    "subtitle": "sounds.fluorescentthings.fluorescent_block_fall",
-    "sounds": [
-      "fluorescentthings:fluorescent_block_fall"
-    ]
-  },
-  "bar_brawl": {
-    "sounds": [
-      {
-        "name": "fluorescentthings:bar_brawl",
-        "stream": true
-      }
+      "fluorescentthings:quoll_hurt1",
+      "fluorescentthings:quoll_hurt2"
     ]
   }
 }

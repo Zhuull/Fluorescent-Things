@@ -14,6 +14,7 @@ import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.AutuniteNetheriteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
 import net.minecraft.core.Direction;
@@ -132,8 +133,6 @@ public class ModItems {
 
     public static final DeferredItem<Item> QUOLL_SPAWN_EGG = register("quoll_spawn_egg", p -> new SpawnEggItem(ModEntities.QUOLL.get(), p));
 
-    // Example music disc
-//    public static final DeferredItem<Item> BAR_BRAWL_MUSIC_DISC = register("bar_brawl_music_disc", properties -> new Item(properties.jukeboxPlayable(ModSounds.BAR_BRAWL_KEY).stacksTo(1)));
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

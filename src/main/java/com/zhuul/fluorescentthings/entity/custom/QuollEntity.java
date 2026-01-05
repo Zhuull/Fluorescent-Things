@@ -116,7 +116,7 @@ public class QuollEntity extends Animal {
 //TODO: Change this sounds
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.FLUORESCENT_BLOCK_FALL.get();
+        return ModSounds.QUOLL_AMBIENT.get();
     }
 
     @Override
@@ -126,12 +126,12 @@ public class QuollEntity extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.FLUORESCENT_BLOCK_HIT.get();
+        return ModSounds.QUOLL_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.FLUORESCENT_BLOCK_BREAK.get();
+        return ModSounds.QUOLL_DEATH.get();
     }
 
     @Override

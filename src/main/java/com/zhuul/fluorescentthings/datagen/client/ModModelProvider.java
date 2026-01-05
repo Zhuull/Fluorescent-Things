@@ -153,9 +153,6 @@ public class ModModelProvider extends ModelProvider {
 //        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
 
         itemModels.generateFlatItem(ModItems.QUOLL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
-
-//Example music disc
-//        itemModels.generateFlatItem(ModItems.BAR_BRAWL_MUSIC_DISC.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
