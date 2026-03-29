@@ -9,6 +9,7 @@ import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
 import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.*;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
+import com.zhuul.fluorescentthings.items.functional.FluorescentWaterBucketItem;
 import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.AutuniteNetheriteHammerItem;
@@ -45,14 +46,28 @@ public class ModItems {
 
     public static final DeferredItem<Item> AUTUNITE_CHISEL = register("autunite_chisel", ChiselItem::new);
 
-    public static final DeferredItem<Item> FLUORESCENT_STEAK = register("fluorescent_steak", FluorescentSteakItem::new);
-    public static final DeferredItem<Item> FLUORESCENT_COOKED_STEAK = register("fluorescent_cooked_steak", FluorescentSteakItem::new);
     public static final DeferredItem<Item> FLUORESCENT_BREAD = register("fluorescent_bread", FluorescentBreadItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SLICE = register("fluorescent_melon_slice", FluorescentMelonSliceItem::new);
     public static final DeferredItem<Item> FLUORESCENT_MELON_SEEDS = register("fluorescent_melon_seeds", FluorescentMelonSeedsBlockItem::new);
     public static final DeferredItem<Item> FLUORESCENT_WHEAT = register("fluorescent_wheat", FluorescentWheatItem::new);
     public static final DeferredItem<Item> FLUORESCENT_WHEAT_SEEDS = register("fluorescent_wheat_seeds", p -> new BlockItem(ModBlocks.FLUORESCENT_WHEAT.get(), p));
     public static final DeferredItem<Item> FLUORESCENT_BERRY = register("fluorescent_berry", FluorescentBerryItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_APPLE = register("fluorescent_apple", FluorescentAppleItem::new);
+
+    public static final DeferredItem<Item> FLUORESCENT_STEAK = register("fluorescent_steak", FluorescentSteakItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_STEAK = register("fluorescent_cooked_steak", FluorescentCookedSteakItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_PORKCHOP = register("fluorescent_porkchop", FluorescentPorkchopItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_PORKCHOP = register("fluorescent_cooked_porkchop", FluorescentCookedPorkchopItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_MUTTON = register("fluorescent_mutton", FluorescentMuttonItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_MUTTON = register("fluorescent_cooked_mutton", FluorescentCookedMuttonItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_CHICKEN = register("fluorescent_chicken", FluorescentChickenItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_CHICKEN = register("fluorescent_cooked_chicken", FluorescentCookedChickenItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_SALMON = register("fluorescent_salmon", FluorescentSalmonItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_SALMON = register("fluorescent_cooked_salmon", FluorescentCookedSalmonItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COD = register("fluorescent_cod", FluorescentCodItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_COD = register("fluorescent_cooked_cod", FluorescentCookedCodItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_RABBIT = register("fluorescent_rabbit", FluorescentRabbitItem::new);
+    public static final DeferredItem<Item> FLUORESCENT_COOKED_RABBIT = register("fluorescent_cooked_rabbit", FluorescentCookedRabbitItem::new);
 
     //Swords
     public static final DeferredItem<SwordItem> AUTUNITE_SWORD = register("autunite_sword", p -> new MineralToolFactory.Sword(MineralColor.AUTUNITE, p));
@@ -133,6 +148,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> QUOLL_SPAWN_EGG = register("quoll_spawn_egg", p -> new SpawnEggItem(ModEntities.QUOLL.get(), p));
 
+    public static final DeferredItem<BucketItem> FLUORESCENT_WATER_BUCKET = register("fluorescent_water_bucket", FluorescentWaterBucketItem::new);
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

@@ -1,4 +1,4 @@
-// 1.21.4	2026-01-03T23:38:27.3468717	Loot Tables
+// 1.21.4	2026-03-29T15:05:24.2249916	Loot Tables
 782335944273f937a227dba774ec91eb9e89afe9 data/fluorescentthings/loot_table/blocks/advanced_photonfarm_lens.json
 ef2a5b1fe4c8f2d9bba91f4fd70619890f264923 data/fluorescentthings/loot_table/blocks/agrellite_block.json
 6aab7526afb8229f25a1ff2d4da17f191d97b4fb data/fluorescentthings/loot_table/blocks/agrellite_door.json
@@ -31,7 +31,7 @@ dafdf5ce3de3fd4836497643cfa108a58aed52e2 data/fluorescentthings/loot_table/block
 015fcde44f1018092651ec110eb239fbc9ec9b73 data/fluorescentthings/loot_table/blocks/fluorescent_cobblestone_wall.json
 752e07b7650f64f7df4352755d6a3b3d486ecdb2 data/fluorescentthings/loot_table/blocks/fluorescent_farmland.json
 3125d51d53190d24e0e895ad70bd81f1f7b6355a data/fluorescentthings/loot_table/blocks/fluorescent_lamp.json
-66c76ab6275e7a91af4ff8f88390339875d634d3 data/fluorescentthings/loot_table/blocks/fluorescent_leaves.json
+dbb1069fe711068b0faeef8953c36a2649be73a7 data/fluorescentthings/loot_table/blocks/fluorescent_leaves.json
 881903b740b1f309008847b15a3907dd66c212e4 data/fluorescentthings/loot_table/blocks/fluorescent_log.json
 18027a90ec7e10935a04624fd3a66d746e28417e data/fluorescentthings/loot_table/blocks/fluorescent_melon.json
 226b23cc6f8f764b3f97884cced1283fb7b71cae data/fluorescentthings/loot_table/blocks/fluorescent_melon_stem.json

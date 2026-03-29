@@ -53,13 +53,26 @@ public class ModModelProvider extends ModelProvider {
     /* ITEMS */
     private void registerItemsModels(@NotNull ItemModelGenerators itemModels) {
         //food
-        itemModels.generateFlatItem(ModItems.FLUORESCENT_STEAK.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_STEAK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_BREAD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SLICE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_MELON_SEEDS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_WHEAT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FLUORESCENT_BERRY.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_STEAK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_STEAK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_PORKCHOP.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_PORKCHOP.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_MUTTON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_MUTTON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_CHICKEN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_CHICKEN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_SALMON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_SALMON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_COD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_RABBIT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_COOKED_RABBIT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_APPLE.get(), ModelTemplates.FLAT_ITEM);
 
         //ingredients
         itemModels.generateFlatItem(ModItems.AUTUNITE_DUST.get(), ModelTemplates.FLAT_ITEM);
@@ -153,6 +166,9 @@ public class ModModelProvider extends ModelProvider {
 //        itemModels.generateTrimmableItem(ModItems.FLUONETHERITE_BOOTS.get(), ModArmorMaterials.FLUONETHERITE, "fluonetherite", false);
 
         itemModels.generateFlatItem(ModItems.QUOLL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+
+        // fluids
+        itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER_BUCKET.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
@@ -235,7 +251,10 @@ public class ModModelProvider extends ModelProvider {
     protected @NotNull Stream<? extends Holder<Block>> getKnownBlocks() {
         // Exclure les blocs avec des blockstates/modèles créés manuellement
         return ModBlocks.BLOCKS.getEntries().stream()
-                .filter(block -> !block.is(ModBlocks.PHOTONFARM_LENS) && !block.is(ModBlocks.ADVANCED_PHOTONFARM_LENS) && !block.is(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS));
+                .filter(block -> !block.is(ModBlocks.PHOTONFARM_LENS)
+                        && !block.is(ModBlocks.ADVANCED_PHOTONFARM_LENS)
+                        && !block.is(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS)
+                        && !block.is(ModBlocks.FLUORESCENT_WATER));
     }
 
     @Override

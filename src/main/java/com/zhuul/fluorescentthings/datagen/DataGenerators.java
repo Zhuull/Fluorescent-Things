@@ -42,7 +42,7 @@ public class DataGenerators {
         BlockTagsProvider blockTagsProvider = new ModBlockTagProvider(packOutput, lookupProvider);
         generator.addProvider(true, blockTagsProvider);
         generator.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter()));
-//        generator.addProvider(true, new ModFluidTagProvider(packOutput, lookupProvider));
+        generator.addProvider(true, new ModFluidTagProvider(packOutput, lookupProvider));
 
         // --- CLIENT providers (models / blockstates / item models...)
         generator.addProvider(true, new ModModelProvider(packOutput));

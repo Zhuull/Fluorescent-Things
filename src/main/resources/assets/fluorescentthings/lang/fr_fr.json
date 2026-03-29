@@ -46,6 +46,7 @@
 
   "block.fluorescentthings.fluorescent_lamp": "Lampe fluorescente",
 
+  "block.fluorescentthings.fluorescent_water_block": "Eau fluorescente",
   "block.fluorescentthings.fluorescent_water": "Eau fluorescente",
   "block.fluorescentthings.fluorescent_water_flowing": "Eau fluorescente coulante",
 
@@ -166,6 +167,18 @@
 
   "item.fluorescentthings.fluorescent_steak": "Steak fluorescent",
   "item.fluorescentthings.fluorescent_cooked_steak": "Steak fluorescent cuit",
+  "item.fluorescentthings.fluorescent_porkchop": "Côtelette de porc fluorescente",
+  "item.fluorescentthings.fluorescent_cooked_porkchop": "Côtelette de porc fluorescente cuite",
+  "item.fluorescentthings.fluorescent_mutton": "Mouton fluorescent",
+  "item.fluorescentthings.fluorescent_cooked_mutton": "Mouton fluorescent cuit",
+  "item.fluorescentthings.fluorescent_chicken": "Poulet fluorescent",
+  "item.fluorescentthings.fluorescent_cooked_chicken": "Poulet fluorescent cuit",
+  "item.fluorescentthings.fluorescent_salmon": "Saumon fluorescent",
+  "item.fluorescentthings.fluorescent_cooked_salmon": "Saumon fluorescent cuit",
+  "item.fluorescentthings.fluorescent_cod": "Morue fluorescente",
+  "item.fluorescentthings.fluorescent_cooked_cod": "Morue fluorescente cuite",
+  "item.fluorescentthings.fluorescent_rabbit": "Lapin fluorescent",
+  "item.fluorescentthings.fluorescent_cooked_rabbit": "Lapin fluorescent cuit",
   "item.fluorescentthings.fluorescent_bread": "Pain fluorescent",
   "item.fluorescentthings.fluorescent_melon": "Pastèque fluorescente",
   "item.fluorescentthings.fluorescent_melon_slice": "Tranche de pastèque fluorescente",
@@ -181,6 +194,7 @@
   "item.fluorescentthings.fluorescent_wheat_seeds": "Graines de blé fluorescentes",
   "item.fluorescentthings.fluorescent_berry_bush": "Buisson à baies fluorescentes",
   "item.fluorescentthings.fluorescent_berry": "Baies fluorescentes",
+  "item.fluorescentthings.fluorescent_apple": "Pomme fluorescente",
 
 
   "item.fluorescentthings.autunite_chisel": "Burin en autunite",
@@ -302,6 +316,9 @@
   "subtitles.entity.quoll.ambient": "Quoll groans",
   "subtitles.entity.quoll.death": "Quoll dies",
   "subtitles.entity.quoll.hurt": "Quoll hurts",
+  "subtitles.fluorescentthings.entity.quoll.ambient": "Quoll groans",
+  "subtitles.fluorescentthings.entity.quoll.death": "Quoll dies",
+  "subtitles.fluorescentthings.entity.quoll.hurt": "Quoll hurts",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Disque musical Bagarre de bar",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bagarre de bar (CC0)",

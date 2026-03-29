@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.1,
+  "group": "fluorescent_chicken",
+  "ingredient": "fluorescentthings:fluorescent_chicken",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_cooked_chicken"
+  }
+}

@@ -63,6 +63,16 @@ public class Config {
             .comment("Whether the Fluorescent Bow should apply the glowing effect on arrows")
             .define("fluorescentBowGlowingEffect", true);
 
+    public static final ModConfigSpec.BooleanValue FLUORESCENT_WATER_APPLIES_FLUO_EFFECT = builder
+            .comment("Whether entities swimming in Fluorescent Water should receive the Fluo effect")
+            .define("fluorescentWaterFluoEffect", true);
+
+    public static final ModConfigSpec.IntValue FLUORESCENT_WATER_FLUO_DURATION = builder
+            .comment("Duration in ticks of the Fluo effect applied by Fluorescent Water (20 ticks = 1 second).",
+                    "This is refreshed while in the water, so it acts as the remaining duration after leaving.",
+                    "Default: 100 (5 seconds)")
+            .defineInRange("fluorescentWaterFluoDuration", 100, 20, 6000);
+
     public static final ModConfigSpec SPEC = builder.build();
 
     private static boolean validateItemName(final Object obj) {

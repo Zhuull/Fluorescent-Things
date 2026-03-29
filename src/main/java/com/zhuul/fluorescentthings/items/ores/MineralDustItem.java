@@ -3,9 +3,15 @@ package com.zhuul.fluorescentthings.items.ores;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
@@ -83,5 +89,29 @@ public class MineralDustItem extends Item {
             }
         }
         return InteractionResult.FAIL;
+    }
+
+    /*
+     * When the item is in a water source, it will turn into fluorescent water
+     */
+    @Override
+    public boolean onEntityItemUpdate(@NotNull ItemStack stack, @NotNull ItemEntity entity) {
+        Level level = entity.level();
+        if (!level.isClientSide()) { // serverSide
+            BlockPos pos = entity.blockPosition();
+
+            if (level.getBlockState(pos).is(Blocks.WATER) && level.getFluidState(pos).isSource()) {
+                level.setBlock(pos, ModBlocks.FLUORESCENT_WATER.get().defaultBlockState(), 3);
+                stack.shrink(1);
+                if (stack.isEmpty()) {
+                    entity.discard();
+                }
+                ((ServerLevel) level).sendParticles(ParticleTypes.GLOW,
+                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        10, 0.3, 0.3, 0.3, 0.01);
+                level.playSound(null, pos, SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.BLOCKS, 0.5F, 1.0F);
+            }
+        }
+        return false;
     }
 }

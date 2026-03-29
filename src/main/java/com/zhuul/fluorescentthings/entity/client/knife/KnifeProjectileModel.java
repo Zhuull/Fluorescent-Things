@@ -25,8 +25,8 @@ public class KnifeProjectileModel extends EntityModel<KnifeRenderState> {
         root.xScale = 0.5f;
         root.yScale = 0.5f;
         root.zScale = 0.5f;
-        root.setPos(0f,-1.8f,-5.5f);
-        root.xRot = -30f;
+//        root.setPos(0f,-1.8f,-5.5f);
+//        root.xRot = -30f;
         this.knife = root.getChild("knife");
         this.handle = this.knife.getChild("handle");
         this.blade = this.knife.getChild("blade");

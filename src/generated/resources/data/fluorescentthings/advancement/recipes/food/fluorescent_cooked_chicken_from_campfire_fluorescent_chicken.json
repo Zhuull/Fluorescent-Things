@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fluorescent_chicken": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:fluorescent_chicken"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorescent_cooked_chicken_from_campfire_fluorescent_chicken"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fluorescent_chicken"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorescent_cooked_chicken_from_campfire_fluorescent_chicken"
+    ]
+  }
+}

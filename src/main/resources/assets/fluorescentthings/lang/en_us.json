@@ -46,6 +46,7 @@
 
   "block.fluorescentthings.fluorescent_lamp": "Fluorescent Lamp",
 
+  "block.fluorescentthings.fluorescent_water_block": "Fluorescent Water",
   "block.fluorescentthings.fluorescent_water": "Fluorescent Water",
   "block.fluorescentthings.fluorescent_water_flowing": "Fluorescent Flowing Water",
 
@@ -166,6 +167,18 @@
 
   "item.fluorescentthings.fluorescent_steak": "Fluorescent Steak",
   "item.fluorescentthings.fluorescent_cooked_steak": "Fluorescent Cooked Steak",
+  "item.fluorescentthings.fluorescent_porkchop": "Fluorescent Porkchop",
+  "item.fluorescentthings.fluorescent_cooked_porkchop": "Fluorescent Cooked Porkchop",
+  "item.fluorescentthings.fluorescent_mutton": "Fluorescent Mutton",
+  "item.fluorescentthings.fluorescent_cooked_mutton": "Fluorescent Cooked Mutton",
+  "item.fluorescentthings.fluorescent_chicken": "Fluorescent Chicken",
+  "item.fluorescentthings.fluorescent_cooked_chicken": "Fluorescent Cooked Chicken",
+  "item.fluorescentthings.fluorescent_salmon": "Fluorescent Salmon",
+  "item.fluorescentthings.fluorescent_cooked_salmon": "Fluorescent Cooked Salmon",
+  "item.fluorescentthings.fluorescent_cod": "Fluorescent Cod",
+  "item.fluorescentthings.fluorescent_cooked_cod": "Fluorescent Cooked Cod",
+  "item.fluorescentthings.fluorescent_rabbit": "Fluorescent Rabbit",
+  "item.fluorescentthings.fluorescent_cooked_rabbit": "Fluorescent Cooked Rabbit",
   "item.fluorescentthings.fluorescent_bread": "Fluorescent Bread",
   "item.fluorescentthings.fluorescent_melon": "Fluorescent Melon",
   "item.fluorescentthings.fluorescent_melon_slice": "Fluorescent Melon Slice",
@@ -181,6 +194,7 @@
   "item.fluorescentthings.fluorescent_wheat_seeds": "Fluorescent Wheat Seeds",
   "item.fluorescentthings.fluorescent_berry_bush": "Fluorescent Berries Bush",
   "item.fluorescentthings.fluorescent_berry": "Fluorescent Berries",
+  "item.fluorescentthings.fluorescent_apple": "Fluorescent Apple",
 
   "item.fluorescentthings.autunite_chisel": "Autunite Chisel",
   "item.fluorescentthings.autunite_sword": "Autunite Sword",
@@ -298,6 +312,9 @@
   "subtitles.fluorescentthings.fluorescent_block_break": "",
   "subtitles.fluorescentthings.fluorescent_block_fall": "",
   "subtitles.fluorescentthings.fluorescent_block_step": "",
+  "subtitles.entity.quoll.ambient": "Quoll groans",
+  "subtitles.entity.quoll.death": "Quoll dies",
+  "subtitles.entity.quoll.hurt": "Quoll hurts",
   "subtitles.fluorescentthings.entity.quoll.ambient": "Quoll groans",
   "subtitles.fluorescentthings.entity.quoll.death": "Quoll dies",
   "subtitles.fluorescentthings.entity.quoll.hurt": "Quoll hurts",

@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.blocks.building.*;
+import com.zhuul.fluorescentthings.blocks.fluid.FluorescentWaterSource;
 import com.zhuul.fluorescentthings.blocks.food.*;
 import com.zhuul.fluorescentthings.blocks.functional.*;
 import com.zhuul.fluorescentthings.blocks.functional.lens.AdvancedLensBlock;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -76,6 +78,8 @@ public class ModBlocks {
 
     // OTHERS
     public static final DeferredBlock<Block> FLUORESCENT_LAMP = register("fluorescent_lamp", FluorescentLampBlock::new);
+    // FLUIDS
+    public static final DeferredBlock<LiquidBlock> FLUORESCENT_WATER = BLOCKS.registerBlock("fluorescent_water_block", FluorescentWaterSource::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
 
     // FOOD
     public static final DeferredBlock<Block> FLUORESCENT_MELON = register("fluorescent_melon", FluorescentMelonBlock::new);

@@ -1,10 +1,21 @@
 package com.zhuul.fluorescentthings.events;
 
+import com.mojang.blaze3d.shaders.FogShape;
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.init.ModEntities;
+import com.zhuul.fluorescentthings.init.ModFluids;
 import com.zhuul.fluorescentthings.utils.MineralColor;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.FogParameters;
+import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector4f;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -21,6 +32,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
@@ -77,6 +90,9 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.PHOTONFARM_LENS.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.ADVANCED_PHOTONFARM_LENS.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_WATER.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLUORESCENT_WATER_SOURCE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLUORESCENT_WATER_FLOWING.get(), RenderType.translucent());
         });
 
         EntityRenderers.register(ModEntities.QUOLL.get(), QuollRenderer::new);
@@ -85,6 +101,44 @@ public class ClientEventHandler {
         EntityRenderers.register(ModEntities.SCHEELITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.SCHEELITE, c));
         EntityRenderers.register(ModEntities.AGRELLITE_KNIFE.get(), c -> new KnifeProjectileRenderer(MineralColor.AGRELLITE, c));
 
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                //return ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "block/fluorescent_water_still"); // custom texture
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                //return ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "block/fluorescent_water_flow"); // custom texture
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public int getTintColor() {
+                return 0xFF62bcbc;
+            }
+
+            @Override
+            public @Nullable ResourceLocation getRenderOverlayTexture(Minecraft mc) {
+                return ResourceLocation.withDefaultNamespace("textures/misc/underwater.png");
+            }
+
+            @Override
+            public @NotNull Vector4f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
+                return new Vector4f(0.2f, 0.45f, 0.35f, 1.0f);
+            }
+
+            @Override
+            public @NotNull FogParameters modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick, FogParameters fogParameters) {
+                return new FogParameters(-2.0f, 24.0f, FogShape.SPHERE,
+                        fogParameters.red(), fogParameters.green(), fogParameters.blue(), fogParameters.alpha());
+            }
+        }, ModFluids.FLUORESCENT_WATER_TYPE.get());
     }
 
     @SubscribeEvent

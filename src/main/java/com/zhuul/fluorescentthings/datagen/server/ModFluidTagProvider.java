@@ -4,6 +4,7 @@ import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.init.ModFluids;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.FluidTags;
 import net.neoforged.neoforge.common.Tags;
 import net.minecraft.data.tags.FluidTagsProvider;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +19,11 @@ public class ModFluidTagProvider extends FluidTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(Tags.Fluids.WATER).add(
+                ModFluids.FLUORESCENT_WATER_SOURCE.get(),
+                ModFluids.FLUORESCENT_WATER_FLOWING.get()
+        );
+
+        tag(FluidTags.WATER).add(
                 ModFluids.FLUORESCENT_WATER_SOURCE.get(),
                 ModFluids.FLUORESCENT_WATER_FLOWING.get()
         );

@@ -1,6 +1,12 @@
 {
   "values": [
     "fluorescentthings:fluorescent_steak",
-    "fluorescentthings:fluorescent_cooked_steak"
+    "fluorescentthings:fluorescent_cooked_steak",
+    "fluorescentthings:fluorescent_porkchop",
+    "fluorescentthings:fluorescent_cooked_porkchop",
+    "fluorescentthings:fluorescent_mutton",
+    "fluorescentthings:fluorescent_cooked_mutton",
+    "fluorescentthings:fluorescent_chicken",
+    "fluorescentthings:fluorescent_cooked_chicken"
   ]
 }

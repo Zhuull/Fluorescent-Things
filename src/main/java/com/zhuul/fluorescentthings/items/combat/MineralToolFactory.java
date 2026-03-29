@@ -5,9 +5,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.logging.LogUtils;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
 
+import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
 import com.zhuul.fluorescentthings.entity.custom.KnifeProjectileEntity;
 import com.zhuul.fluorescentthings.init.ModEntities;
@@ -39,7 +40,6 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
-import org.slf4j.Logger;
 
 public class MineralToolFactory {
 

@@ -1,22 +1,22 @@
 package com.zhuul.fluorescentthings;
 
+import com.zhuul.fluorescentthings.init.*;
+import org.slf4j.Logger;
+
 import com.mojang.logging.LogUtils;
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
 import com.zhuul.fluorescentthings.component.ModDataComponents;
 import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantmentEffects;
 import com.zhuul.fluorescentthings.gui.ModTabs;
-import com.zhuul.fluorescentthings.init.ModBlockEntities;
-import com.zhuul.fluorescentthings.init.ModBlocks;
-import com.zhuul.fluorescentthings.init.ModEntities;
-import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.potion.ModPotions;
 import com.zhuul.fluorescentthings.sound.ModSounds;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import org.slf4j.Logger;
 
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -37,8 +37,8 @@ public class FluorescentThings {
 
         // Register the Deferred Register to the mod event bus so tabs get registered
         ModTabs.REGISTRY.register(modEventBus);
-//        ModFluids.FLUID_TYPES.register(modEventBus);
-//        ModFluids.FLUIDS.register(modEventBus);
+        ModFluids.FLUID_TYPES.register(modEventBus);
+        ModFluids.FLUIDS.register(modEventBus);
         ModEntities.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
@@ -61,10 +61,24 @@ public class FluorescentThings {
     private void commonSetup(final FMLCommonSetupEvent event) {
         LOGGER.info(">> Fluorescent Things SETUP <<");
 
-        if (Config.FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT.get())
-            LOGGER.info("Fluorite Bow applies glowing effect");
-
         LOGGER.info("Default light level for fluorescent blocks set to "+ Config.DEFAULT_LIGHT_LEVEL.get());
+
+        if (Config.FLUORESCENT_BOW_APPLIES_GLOWING_EFFECT.get()){
+            LOGGER.info("Fluorite Bow applies glowing effect");
+        }
+
+        if(Config.ENABLE_SEASONAL_EVENTS.get()){
+            LOGGER.info("FluorescentThings seasonal events are enabled by config");
+            if(SeasonalEvents.isNewYear()){
+                LOGGER.info("HAPPY NEW YEAR");
+            }
+            if(SeasonalEvents.isChristmas()){
+                LOGGER.info("WE WISH YOU A MERRY CHRISTMAS");
+            }
+        }else {
+            LOGGER.info("FluorescentThings seasonal events are disabled by config");
+        }
+
     }
 
 }

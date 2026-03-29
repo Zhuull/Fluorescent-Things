@@ -85,7 +85,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('/', Items.STICK)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
-        //fluorite_chisel
+        //fluorite_bread
         shaped(RecipeCategory.FOOD, ModItems.FLUORESCENT_BREAD.get())
                 .pattern("www")
                 .define('w', ModItems.FLUORESCENT_WHEAT.get())
@@ -272,6 +272,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BREAD, 1)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
 
+        //fluorescent_apple
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_APPLE.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.APPLE, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
         //fluorescent_melon_slice
         shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_MELON_SLICE.get())
                 .requires(ModTags.Items.MINERAL_DUST)
@@ -298,6 +304,78 @@ public class ModRecipeProvider extends RecipeProvider {
         shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_STEAK.get())
                 .requires(ModTags.Items.MINERAL_DUST)
                 .requires(Items.COOKED_BEEF, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_porkchop
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_PORKCHOP.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.PORKCHOP, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_porkchop
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_PORKCHOP.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_PORKCHOP, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_mutton
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_MUTTON.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.MUTTON, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_mutton
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_MUTTON.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_MUTTON, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_chicken
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_CHICKEN.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.CHICKEN, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_chicken
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_CHICKEN.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_CHICKEN, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_salmon
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_SALMON.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.SALMON, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_salmon
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_SALMON.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_SALMON, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cod
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COD.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COD, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_cod
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_COD.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_COD, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_rabbit
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_RABBIT.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.RABBIT, 1)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_cooked_rabbit
+        shapeless(RecipeCategory.FOOD, ModItems.FLUORESCENT_COOKED_RABBIT.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.COOKED_RABBIT, 1)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
 
         //fluorescent_wood
@@ -351,6 +429,12 @@ public class ModRecipeProvider extends RecipeProvider {
         shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_FARMLAND.get())
                 .requires(ModItems.FLUONETHERITE_DUST.get())
                 .requires(Items.FARMLAND)
+                .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
+
+        //fluorescent_water_bucket
+        shapeless(RecipeCategory.MISC, ModItems.FLUORESCENT_WATER_BUCKET.get())
+                .requires(ModTags.Items.MINERAL_DUST)
+                .requires(Items.WATER_BUCKET)
                 .unlockedBy("has_mineral_dust", has(ModTags.Items.MINERAL_DUST)).save(output);
     }
 
@@ -485,6 +569,42 @@ public class ModRecipeProvider extends RecipeProvider {
         oreSmelting(output, Map.of(ModItems.FLUORESCENT_STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_steak");
         campfireCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 600, "fluorescent_steak");
         smokerCooking(output, STEAK, ModItems.FLUORESCENT_COOKED_STEAK.get(), 0.1f, 100, "fluorescent_steak");
+
+        //fluorescent_porkchop
+        List<ItemLike> PORKCHOP = List.of(ModItems.FLUORESCENT_PORKCHOP);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_porkchop");
+        campfireCooking(output, PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get(), 0.1f, 600, "fluorescent_porkchop");
+        smokerCooking(output, PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get(), 0.1f, 100, "fluorescent_porkchop");
+
+        //fluorescent_mutton
+        List<ItemLike> MUTTON = List.of(ModItems.FLUORESCENT_MUTTON);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_mutton");
+        campfireCooking(output, MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get(), 0.1f, 600, "fluorescent_mutton");
+        smokerCooking(output, MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get(), 0.1f, 100, "fluorescent_mutton");
+
+        //fluorescent_chicken
+        List<ItemLike> CHICKEN = List.of(ModItems.FLUORESCENT_CHICKEN);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_chicken");
+        campfireCooking(output, CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get(), 0.1f, 600, "fluorescent_chicken");
+        smokerCooking(output, CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get(), 0.1f, 100, "fluorescent_chicken");
+
+        //fluorescent_salmon
+        List<ItemLike> SALMON = List.of(ModItems.FLUORESCENT_SALMON);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_salmon");
+        campfireCooking(output, SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get(), 0.1f, 600, "fluorescent_salmon");
+        smokerCooking(output, SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get(), 0.1f, 100, "fluorescent_salmon");
+
+        //fluorescent_cod
+        List<ItemLike> COD = List.of(ModItems.FLUORESCENT_COD);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_COD, ModItems.FLUORESCENT_COOKED_COD.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_cod");
+        campfireCooking(output, COD, ModItems.FLUORESCENT_COOKED_COD.get(), 0.1f, 600, "fluorescent_cod");
+        smokerCooking(output, COD, ModItems.FLUORESCENT_COOKED_COD.get(), 0.1f, 100, "fluorescent_cod");
+
+        //fluorescent_rabbit
+        List<ItemLike> RABBIT = List.of(ModItems.FLUORESCENT_RABBIT);
+        oreSmelting(output, Map.of(ModItems.FLUORESCENT_RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get()), RecipeCategory.FOOD, 0.1f, 200, "fluorescent_rabbit");
+        campfireCooking(output, RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get(), 0.1f, 600, "fluorescent_rabbit");
+        smokerCooking(output, RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get(), 0.1f, 100, "fluorescent_rabbit");
     }
 
     private void buildOreSmeltingRecipes() {

@@ -5,7 +5,6 @@ import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModItems;
 import com.zhuul.fluorescentthings.items.combat.MineralToolFactory;
 import com.zhuul.fluorescentthings.utils.MineralColor;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
@@ -89,26 +88,28 @@ public class KnifeProjectileEntity extends AbstractArrow {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-
-        if (result.getDirection() == Direction.SOUTH) {
-            this.setRot(215f, 180f);
-        }
-        if (result.getDirection() == Direction.NORTH) {
-            this.setRot(215f, 0f);
-        }
-        if (result.getDirection() == Direction.EAST) {
-            this.setRot(215f, -90f);
-        }
-        if (result.getDirection() == Direction.WEST) {
-            this.setRot(215f, 90f);
-        }
-
-        if (result.getDirection() == Direction.DOWN) {
-            this.setRot(115f, 180f);
-        }
-        if (result.getDirection() == Direction.UP) {
-            this.setRot(285f, 180f);
-        }
+//        LogUtils.getLogger().info(result.getDirection().toString());
+//        LogUtils.getLogger().info(this.getYRot()+ " / "+ this.getXRot());
+//
+//        if (result.getDirection() == Direction.SOUTH) {
+//            this.setXRot(-30f);
+//        }
+//        if (result.getDirection() == Direction.NORTH) {
+//            this.setXRot(30f);
+//        }
+//        if (result.getDirection() == Direction.EAST) {
+//            this.setXRot(30f);
+//        }
+//        if (result.getDirection() == Direction.WEST) {
+//            this.setXRot(-30f);
+//        }
+//
+//        if (result.getDirection() == Direction.DOWN) {
+//            this.setXRot(115f, 30f);
+//        }
+//        if (result.getDirection() == Direction.UP) {
+//            this.setXRot(285f, 30f);
+//        }
     }
 
     // TODO: I think this method is not used anymore. Need to check

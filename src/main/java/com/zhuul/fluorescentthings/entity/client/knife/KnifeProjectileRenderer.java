@@ -41,8 +41,26 @@ public class KnifeProjectileRenderer extends EntityRenderer<KnifeProjectileEntit
     }
 
     @Override
+    public void extractRenderState(KnifeProjectileEntity p_entity, KnifeRenderState reusedState, float partialTick) {
+        super.extractRenderState(p_entity, reusedState, partialTick);
+
+        // Copy entity rotation to the state
+        reusedState.xRot = p_entity.getXRot();
+        reusedState.yRot = p_entity.getYRot();
+
+//        //copy animationstates
+//        reusedState.spinAnimationState.copyFrom(p_entity.spinAnimationState);
+//        reusedState.impactAnimationState.copyFrom(p_entity.impactAnimationState);
+    }
+
+    @Override
     public void render(KnifeRenderState state, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
+
+        // apply rotation from the state
+        poseStack.mulPose(new Quaternionf().rotationY((float) Math.toRadians(state.yRot)));
+        poseStack.mulPose(new Quaternionf().rotationX((float) Math.toRadians(state.xRot)));
+
         VertexConsumer vertexconsumer = ItemRenderer.getFoilBuffer(buffer, this.model.renderType(this.getTextureLocation()),false, false);
         this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();

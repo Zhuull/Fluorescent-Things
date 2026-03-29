@@ -28,7 +28,8 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_WALL_TORCH.getRegisteredName(),
             ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.getRegisteredName(),
             ModBlocks.FLUORESCENT_MELON_STEM.getRegisteredName(),
-            ModBlocks.FLUORESCENT_BERRY_BUSH.getRegisteredName()
+            ModBlocks.FLUORESCENT_BERRY_BUSH.getRegisteredName(),
+            ModBlocks.FLUORESCENT_WATER.getRegisteredName()
     );
 
     private static final List<ItemLike> buildingBlocks = List.of(
@@ -105,7 +106,7 @@ public class ModTabs {
             ModBlocks.WERNERITE_FARMLAND,
             ModBlocks.SCHEELITE_FARMLAND,
             ModBlocks.AGRELLITE_FARMLAND,
-            ModItems.FLUORESCENT_WHEAT,
+            ModItems.FLUORESCENT_BERRY,
             ModItems.FLUORESCENT_WHEAT_SEEDS
     );
 
@@ -138,7 +139,8 @@ public class ModTabs {
             ModItems.AGRELLITE_AXE,
             ModItems.WERNERITE_AXE,
             ModItems.AUTUNITE_HAMMER,
-            ModItems.AUTUNITE_NETHERITE_HAMMER
+            ModItems.AUTUNITE_NETHERITE_HAMMER,
+            ModItems.FLUORESCENT_WATER_BUCKET
     );
 
     private static final List<ItemLike> COMBAT_BLOCKS_LIST = List.of(
@@ -182,7 +184,20 @@ public class ModTabs {
     private static final List<ItemLike> FOOD_BLOCKS_LIST = List.of(
             ModItems.FLUORESCENT_STEAK,
             ModItems.FLUORESCENT_COOKED_STEAK,
+            ModItems.FLUORESCENT_PORKCHOP,
+            ModItems.FLUORESCENT_COOKED_PORKCHOP,
+            ModItems.FLUORESCENT_MUTTON,
+            ModItems.FLUORESCENT_COOKED_MUTTON,
+            ModItems.FLUORESCENT_CHICKEN,
+            ModItems.FLUORESCENT_COOKED_CHICKEN,
+            ModItems.FLUORESCENT_SALMON,
+            ModItems.FLUORESCENT_COOKED_SALMON,
+            ModItems.FLUORESCENT_COD,
+            ModItems.FLUORESCENT_COOKED_COD,
+            ModItems.FLUORESCENT_RABBIT,
+            ModItems.FLUORESCENT_COOKED_RABBIT,
             ModItems.FLUORESCENT_BREAD,
+            ModItems.FLUORESCENT_APPLE,
             ModItems.FLUORESCENT_MELON_SLICE,
             ModItems.FLUORESCENT_WHEAT,
             ModItems.FLUORESCENT_BERRY

@@ -408,14 +408,26 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORESCENT_WHEAT_SEEDS.get()
         );
         tag(Tags.Items.FOODS_FRUIT).add(
-                ModItems.FLUORESCENT_MELON_SLICE.get()
+                ModItems.FLUORESCENT_MELON_SLICE.get(),
+                ModItems.FLUORESCENT_APPLE.get()
+        );
+        tag(ItemTags.HORSE_FOOD).add(
+                ModItems.FLUORESCENT_APPLE.get()
         );
         tag(ItemTags.FOX_FOOD).add(
                 ModItems.FLUORESCENT_BERRY.get()
         );
         tag(ItemTags.WOLF_FOOD).add(
                 ModItems.FLUORESCENT_STEAK.get(),
-                ModItems.FLUORESCENT_COOKED_STEAK.get()
+                ModItems.FLUORESCENT_COOKED_STEAK.get(),
+                ModItems.FLUORESCENT_PORKCHOP.get(),
+                ModItems.FLUORESCENT_COOKED_PORKCHOP.get(),
+                ModItems.FLUORESCENT_MUTTON.get(),
+                ModItems.FLUORESCENT_COOKED_MUTTON.get(),
+                ModItems.FLUORESCENT_CHICKEN.get(),
+                ModItems.FLUORESCENT_COOKED_CHICKEN.get(),
+                ModItems.FLUORESCENT_RABBIT.get(),
+                ModItems.FLUORESCENT_COOKED_RABBIT.get()
         );
         tag(Tags.Items.FOODS_BERRY).add(
                 ModItems.FLUORESCENT_BERRY.get()
@@ -424,7 +436,20 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.FLUORESCENT_WHEAT.get(),
                 ModItems.FLUORESCENT_STEAK.get(),
                 ModItems.FLUORESCENT_COOKED_STEAK.get(),
+                ModItems.FLUORESCENT_PORKCHOP.get(),
+                ModItems.FLUORESCENT_COOKED_PORKCHOP.get(),
+                ModItems.FLUORESCENT_MUTTON.get(),
+                ModItems.FLUORESCENT_COOKED_MUTTON.get(),
+                ModItems.FLUORESCENT_CHICKEN.get(),
+                ModItems.FLUORESCENT_COOKED_CHICKEN.get(),
+                ModItems.FLUORESCENT_SALMON.get(),
+                ModItems.FLUORESCENT_COOKED_SALMON.get(),
+                ModItems.FLUORESCENT_COD.get(),
+                ModItems.FLUORESCENT_COOKED_COD.get(),
+                ModItems.FLUORESCENT_RABBIT.get(),
+                ModItems.FLUORESCENT_COOKED_RABBIT.get(),
                 ModItems.FLUORESCENT_BREAD.get(),
+                ModItems.FLUORESCENT_APPLE.get(),
                 ModItems.FLUORESCENT_MELON_SLICE.get(),
                 ModItems.FLUORESCENT_BERRY.get()
         );
@@ -433,10 +458,47 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(ItemTags.MEAT).add(
                 ModItems.FLUORESCENT_STEAK.get(),
-                ModItems.FLUORESCENT_COOKED_STEAK.get()
+                ModItems.FLUORESCENT_COOKED_STEAK.get(),
+                ModItems.FLUORESCENT_PORKCHOP.get(),
+                ModItems.FLUORESCENT_COOKED_PORKCHOP.get(),
+                ModItems.FLUORESCENT_MUTTON.get(),
+                ModItems.FLUORESCENT_COOKED_MUTTON.get(),
+                ModItems.FLUORESCENT_CHICKEN.get(),
+                ModItems.FLUORESCENT_COOKED_CHICKEN.get(),
+                ModItems.FLUORESCENT_RABBIT.get(),
+                ModItems.FLUORESCENT_COOKED_RABBIT.get()
         );
         tag(Tags.Items.FOODS_RAW_MEAT).add(
-                ModItems.FLUORESCENT_STEAK.get()
+                ModItems.FLUORESCENT_STEAK.get(),
+                ModItems.FLUORESCENT_PORKCHOP.get(),
+                ModItems.FLUORESCENT_MUTTON.get(),
+                ModItems.FLUORESCENT_CHICKEN.get(),
+                ModItems.FLUORESCENT_RABBIT.get()
+        );
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(
+                ModItems.FLUORESCENT_COOKED_STEAK.get(),
+                ModItems.FLUORESCENT_COOKED_PORKCHOP.get(),
+                ModItems.FLUORESCENT_COOKED_MUTTON.get(),
+                ModItems.FLUORESCENT_COOKED_CHICKEN.get(),
+                ModItems.FLUORESCENT_COOKED_RABBIT.get()
+        );
+        tag(ItemTags.FISHES).add(
+                ModItems.FLUORESCENT_SALMON.get(),
+                ModItems.FLUORESCENT_COOKED_SALMON.get(),
+                ModItems.FLUORESCENT_COD.get(),
+                ModItems.FLUORESCENT_COOKED_COD.get()
+        );
+        tag(Tags.Items.FOODS_RAW_FISH).add(
+                ModItems.FLUORESCENT_SALMON.get(),
+                ModItems.FLUORESCENT_COD.get()
+        );
+        tag(Tags.Items.FOODS_COOKED_FISH).add(
+                ModItems.FLUORESCENT_COOKED_SALMON.get(),
+                ModItems.FLUORESCENT_COOKED_COD.get()
+        );
+        tag(ItemTags.CAT_FOOD).add(
+                ModItems.FLUORESCENT_SALMON.get(),
+                ModItems.FLUORESCENT_COD.get()
         );
         tag(Tags.Items.SEEDS).add(
                 ModItems.FLUORESCENT_MELON_SEEDS.get(),

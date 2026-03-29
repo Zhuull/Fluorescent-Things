@@ -4,12 +4,18 @@ import java.util.Set;
 
 import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
@@ -57,7 +63,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUORESCENT_SAPLING.get());
         dropSelf(ModBlocks.FLUORESCENT_PLANKS.get());
 
-        add(ModBlocks.FLUORESCENT_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.FLUORESCENT_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        // add(ModBlocks.FLUORESCENT_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.FLUORESCENT_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(ModBlocks.FLUORESCENT_LEAVES.get(), block -> createFluorescentLeavesDrops(block, ModBlocks.FLUORESCENT_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
         dropSelf(ModBlocks.FLUORESCENT_TORCH.get());
 
@@ -166,6 +173,28 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                             .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
                 ));
+    }
+
+
+
+    protected LootTable.Builder createFluorescentLeavesDrops(Block leavesBlock, Block saplingBlock, float... chances) {
+        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.createLeavesDrops(leavesBlock, saplingBlock, chances).withPool(
+                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(this.doesNotHaveShearsOrSilkTouch())
+                        .add(
+                                ((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(leavesBlock, LootItem.lootTableItem(ModItems.FLUORESCENT_APPLE.get())))
+                                        .when(BonusLevelTableCondition.bonusLevelFlatChance(registrylookup.getOrThrow(Enchantments.FORTUNE), new float[]{0.005F, 0.0055555557F, 0.00625F, 0.008333334F, 0.025F}))
+                        )
+        );
+    }
+
+    private LootItemCondition.Builder hasShearsOrSilkTouch() {
+        return this.hasShears().or(this.hasSilkTouch());
+    }
+
+    private LootItemCondition.Builder doesNotHaveShearsOrSilkTouch() {
+        return this.hasShearsOrSilkTouch().invert();
     }
 
     @Override

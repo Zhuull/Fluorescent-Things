@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "fluorescent_mutton",
+  "ingredient": "fluorescentthings:fluorescent_mutton",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_cooked_mutton"
+  }
+}

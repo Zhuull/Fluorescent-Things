@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings.events;
 
+import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.effect.FluoEffect;
@@ -15,12 +16,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
+
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,18 +33,26 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID) //, bus = EventBusSubscriber.Bus.GAME)
 public class ModEvents {
     private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
     protected static final String PLAYER_BOW_TAG = "fired_fluorescent_arrow";
     protected static final String ARROW_TAG = "is_fluorescent_arrow";
+    private static final String FLUO_DEATH_TAG = "fluorescentthings:fluo_death";
+
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     // Done with the help of https://github.com/CoFH/CoFHCore/blob/1.19.x/src/main/java/cofh/core/event/AreaEffectEvents.java
     // Don't be a jerk License
@@ -111,7 +124,6 @@ public class ModEvents {
         }
     }
 
-
     /**
      * Clean FluoEffect on effect removal
      */
@@ -149,4 +161,52 @@ public class ModEvents {
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.REDSTONE, ModPotions.LONG_FLUORESCENCE_POTION);
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }
+
+    @SubscribeEvent
+    public static void onLivingDeathEvent(LivingDeathEvent e) {
+        LivingEntity entity = e.getEntity();
+        if (entity instanceof Cow || entity instanceof Pig || entity instanceof Sheep || entity instanceof Chicken
+                || entity instanceof Salmon || entity instanceof Cod || entity instanceof Rabbit) {
+            // If the entity has the Fluo effect, set the death tag to true
+            if (entity.hasEffect(ModEffects.FLUO_EFFECT)) {
+                entity.getPersistentData().putBoolean(FLUO_DEATH_TAG, true);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDropsEvent(LivingDropsEvent e) {
+        LivingEntity entity = e.getEntity();
+        // If the death tag is not set, return because that means the entity didn't have the Fluo effect
+        if (!entity.getPersistentData().getBoolean(FLUO_DEATH_TAG)) {
+            return;
+        }
+
+        final Map<Item, Item> FLUO_MEAT_MAP = Map.ofEntries(
+                Map.entry(Items.BEEF, ModItems.FLUORESCENT_STEAK.get()),
+                Map.entry(Items.COOKED_BEEF, ModItems.FLUORESCENT_COOKED_STEAK.get()),
+                Map.entry(Items.PORKCHOP, ModItems.FLUORESCENT_PORKCHOP.get()),
+                Map.entry(Items.COOKED_PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get()),
+                Map.entry(Items.MUTTON, ModItems.FLUORESCENT_MUTTON.get()),
+                Map.entry(Items.COOKED_MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get()),
+                Map.entry(Items.CHICKEN, ModItems.FLUORESCENT_CHICKEN.get()),
+                Map.entry(Items.COOKED_CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get()),
+                Map.entry(Items.SALMON, ModItems.FLUORESCENT_SALMON.get()),
+                Map.entry(Items.COOKED_SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get()),
+                Map.entry(Items.COD, ModItems.FLUORESCENT_COD.get()),
+                Map.entry(Items.COOKED_COD, ModItems.FLUORESCENT_COOKED_COD.get()),
+                Map.entry(Items.RABBIT, ModItems.FLUORESCENT_RABBIT.get()),
+                Map.entry(Items.COOKED_RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get())
+        );
+
+        // Replace the drops with the fluorescent version of the item
+        for (ItemEntity itemEntity : e.getDrops()) {
+            ItemStack stack = itemEntity.getItem();
+            Item fluorescentVersion = FLUO_MEAT_MAP.get(stack.getItem());
+            if (fluorescentVersion != null) {
+                itemEntity.setItem(new ItemStack(fluorescentVersion, stack.getCount()));
+            }
+        }
+    }
+
 }
