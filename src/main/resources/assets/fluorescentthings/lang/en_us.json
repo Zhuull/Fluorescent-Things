@@ -367,6 +367,8 @@
   "entity.fluorescentthings.autunite_knife" : "Autunite Knife",
   "entity.fluorescentthings.scheelite_knife" : "Scheelite Knife",
   "entity.fluorescentthings.agrellite_knife" : "Agrellite Knife",
-  "entity.fluorescentthings.wernerite_knife" : "Wernerite Knife"
+  "entity.fluorescentthings.wernerite_knife" : "Wernerite Knife",
+
+  "entity.minecraft.villager.fluorescentthings.fluorer" : "Fluorer"
 
 }

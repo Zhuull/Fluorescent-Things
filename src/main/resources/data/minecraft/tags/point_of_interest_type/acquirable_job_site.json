@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values" : [
+    {
+      "id": "fluorescentthings:fluorescent_poi",
+      "required": false
+    }
+  ]
+}

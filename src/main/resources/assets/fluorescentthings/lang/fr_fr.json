@@ -365,5 +365,7 @@
   "entity.fluorescentthings.autunite_knife" : "Couteau d'autunite",
   "entity.fluorescentthings.scheelite_knife" : "Couteau de scheelite",
   "entity.fluorescentthings.agrellite_knife" : "Couteau d'agrellite",
-  "entity.fluorescentthings.wernerite_knife" : "Couteau de wernerite"
+  "entity.fluorescentthings.wernerite_knife" : "Couteau de wernerite",
+
+  "entity.minecraft.villager.fluorescentthings.fluorer" : "Fluoreur"
 }

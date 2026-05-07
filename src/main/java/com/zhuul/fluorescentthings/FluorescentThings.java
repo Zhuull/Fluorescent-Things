@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings;
 
 import com.zhuul.fluorescentthings.init.*;
+import com.zhuul.fluorescentthings.villager.ModVillagers;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -48,6 +49,7 @@ public class FluorescentThings {
         ModSounds.register(modEventBus);
         ModEffects.register(modEventBus);
         ModPotions.register(modEventBus);
+        ModVillagers.register(modEventBus);
         ModEnchantmentEffects.register(modEventBus);
         ModRecipeSerializers.register(modEventBus);
 
