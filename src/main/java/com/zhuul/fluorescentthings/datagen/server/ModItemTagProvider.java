@@ -300,19 +300,20 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.BOW_ENCHANTABLE).add(
                 ModItems.FLUORESCENT_BOW.get()
         );
-        tag(ItemTags.MINING_ENCHANTABLE).add(
+        tag(ModTags.Items.HAMMERS).add(
                 ModItems.AUTUNITE_HAMMER.get(),
-                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
+                ModItems.SCHEELITE_HAMMER.get(),
+                ModItems.AGRELLITE_HAMMER.get(),
+                ModItems.WERNERITE_HAMMER.get()
         );
-        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(
-                ModItems.AUTUNITE_HAMMER.get(),
-                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
-        );
-        tag(ItemTags.DURABILITY_ENCHANTABLE).add(
-                ModItems.FLUORESCENT_BOW.get(),
-                ModItems.AUTUNITE_HAMMER.get(),
-                ModItems.AUTUNITE_NETHERITE_HAMMER.get()
-        ).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ItemTags.MINING_ENCHANTABLE)
+                .addTag(ModTags.Items.HAMMERS).add(ModItems.FLUONETHERITE_HAMMER.get());
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE)
+                .addTag(ModTags.Items.HAMMERS).add(ModItems.FLUONETHERITE_HAMMER.get());
+        tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .addTag(ModTags.Items.MINERAL_KNIFE)
+                .addTag(ModTags.Items.HAMMERS)
+                .add(ModItems.FLUORESCENT_BOW.get(),ModItems.FLUONETHERITE_HAMMER.get());
         tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.VANISHING_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
@@ -520,5 +521,49 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.FURNACE_MINECART_FUEL).add(
                 ModItems.FLUORESCENT_COAL.get()
         );
+
+        // Combined Tools Tags
+        tag(ModTags.Items.PAXELS).add(
+                ModItems.AUTUNITE_PAXEL.get(),
+                ModItems.WERNERITE_PAXEL.get(),
+                ModItems.SCHEELITE_PAXEL.get(),
+                ModItems.AGRELLITE_PAXEL.get()
+        );
+        tag(ModTags.Items.SHAXES).add(
+                ModItems.AUTUNITE_SHAXE.get(),
+                ModItems.WERNERITE_SHAXE.get(),
+                ModItems.SCHEELITE_SHAXE.get(),
+                ModItems.AGRELLITE_SHAXE.get()
+        );
+        tag(ModTags.Items.PICKAXE_PLUS).add(
+                ModItems.AUTUNITE_PICKAXE_PLUS.get(),
+                ModItems.WERNERITE_PICKAXE_PLUS.get(),
+                ModItems.SCHEELITE_PICKAXE_PLUS.get(),
+                ModItems.AGRELLITE_PICKAXE_PLUS.get()
+        );
+        tag(ModTags.Items.PICKOVELS).add(
+                ModItems.AUTUNITE_PICKOVEL.get(),
+                ModItems.WERNERITE_PICKOVEL.get(),
+                ModItems.SCHEELITE_PICKOVEL.get(),
+                ModItems.AGRELLITE_PICKOVEL.get()
+        );
+        tag(ModTags.Items.COMBINED_TOOLS)
+                .addTag(ModTags.Items.PAXELS)
+                .addTag(ModTags.Items.SHAXES)
+                .addTag(ModTags.Items.PICKAXE_PLUS)
+                .addTag(ModTags.Items.PICKOVELS);
+
+        // Enchantment tags for combined tools
+        tag(ItemTags.MINING_ENCHANTABLE).addTag(ModTags.Items.COMBINED_TOOLS);
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(ModTags.Items.COMBINED_TOOLS);
+        tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.COMBINED_TOOLS);
+        tag(Tags.Items.MINING_TOOL_TOOLS).addTag(ModTags.Items.COMBINED_TOOLS);
+        tag(Tags.Items.ENCHANTABLES).addTag(ModTags.Items.COMBINED_TOOLS);
+
+        // Paxels and tools with axe can have weapon enchantments
+        tag(Tags.Items.MELEE_WEAPON_TOOLS)
+                .addTag(ModTags.Items.PAXELS)
+                .addTag(ModTags.Items.SHAXES)
+                .addTag(ModTags.Items.PICKAXE_PLUS);
     }
 }

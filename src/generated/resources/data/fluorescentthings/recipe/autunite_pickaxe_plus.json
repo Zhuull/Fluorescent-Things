@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "fluorescentthings:autunite_pickaxe",
+    "fluorescentthings:autunite_axe"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:autunite_pickaxe_plus"
+  }
+}

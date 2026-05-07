@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "fluorescentthings:rainbow_fluorite_ingot",
+    "P": "fluorescentthings:photonfarm_lens",
+    "R": "minecraft:redstone",
+    "g": "#fluorescentthings:mineral_gem"
+  },
+  "pattern": [
+    "gRg",
+    "FPF",
+    "gRg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:advanced_photonfarm_lens"
+  }
+}

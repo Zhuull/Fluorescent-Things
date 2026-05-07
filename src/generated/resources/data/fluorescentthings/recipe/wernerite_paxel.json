@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "fluorescentthings:wernerite_pickaxe",
+    "fluorescentthings:wernerite_axe",
+    "fluorescentthings:wernerite_shovel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:wernerite_paxel"
+  }
+}

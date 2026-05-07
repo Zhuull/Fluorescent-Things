@@ -1,8 +1,9 @@
 {
   "values": [
+    "#fluorescentthings:mineral_knife",
+    "#fluorescentthings:hammers",
     "fluorescentthings:fluorescent_bow",
-    "fluorescentthings:autunite_hammer",
-    "fluorescentthings:autunite_netherite_hammer",
-    "#fluorescentthings:mineral_knife"
+    "fluorescentthings:fluonetherite_hammer",
+    "#fluorescentthings:combined_tools"
   ]
 }

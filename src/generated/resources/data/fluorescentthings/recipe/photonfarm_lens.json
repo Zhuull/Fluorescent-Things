@@ -3,12 +3,12 @@
   "category": "misc",
   "key": {
     "D": "#fluorescentthings:mineral_dust",
-    "G": "#c:glass_panes",
-    "i": "minecraft:iron_ingot"
+    "i": "minecraft:iron_ingot",
+    "l": "minecraft:daylight_detector"
   },
   "pattern": [
     "iDi",
-    "iGi"
+    "ili"
   ],
   "result": {
     "count": 1,

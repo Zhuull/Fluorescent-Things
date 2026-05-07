@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "fluorescent_salmon",
+  "ingredient": "fluorescentthings:fluorescent_salmon",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_cooked_salmon"
+  }
+}

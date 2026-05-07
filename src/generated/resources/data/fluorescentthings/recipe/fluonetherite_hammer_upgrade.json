@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "#fluorescentthings:hammers",
+    "fluorescentthings:fluonetherite_ingot"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluonetherite_hammer"
+  }
+}

@@ -40,6 +40,13 @@ public class ModTags {
         public static final TagKey<Item> FLUORESCENT_LOGS = createTag("fluorescent_logs");
         public static final TagKey<Item> QUOLL_FOOD = createTag("quoll_food");
         public static final TagKey<Item> SKILLFUL_ENCHANTABLE = createTag("skillful_enchantable");
+        
+        public static final TagKey<Item> COMBINED_TOOLS = createTag("combined_tools");
+        public static final TagKey<Item> PAXELS = createTag("paxels");
+        public static final TagKey<Item> SHAXES = createTag("shaxes");
+        public static final TagKey<Item> PICKAXE_PLUS = createTag("pickaxe_plus");
+        public static final TagKey<Item> PICKOVELS = createTag("pickovels");
+        public static final TagKey<Item> HAMMERS = createTag("hammers");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "fluorescentthings:advanced_photonfarm_lens",
+    "D": "minecraft:dispenser",
+    "F": "fluorescentthings:rainbow_fluorite_ingot",
+    "H": "minecraft:hopper",
+    "N": "fluorescentthings:fluonetherite_ingot",
+    "h": "minecraft:chest"
+  },
+  "pattern": [
+    "FHF",
+    "DAN",
+    "FhF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:auto_advanced_photonfarm_lens"
+  }
+}

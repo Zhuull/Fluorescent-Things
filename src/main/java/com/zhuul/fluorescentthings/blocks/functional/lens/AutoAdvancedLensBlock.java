@@ -49,8 +49,11 @@ public class AutoAdvancedLensBlock extends BaseLensBlock {
 
     @Override
     protected void addAdditionalTooltips(List<Component> tooltipComponents) {
+        tooltipComponents.add(Component.empty());
         tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.automatic_lens.harvest"));
+        tooltipComponents.add(Component.empty());
         tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.automatic_lens.replant"));
+        tooltipComponents.add(Component.empty());
         tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.automatic_lens.export"));
     }
 

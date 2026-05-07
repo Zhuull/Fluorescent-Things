@@ -1,6 +1,7 @@
 {
   "values": [
-    "fluorescentthings:autunite_hammer",
-    "fluorescentthings:autunite_netherite_hammer"
+    "#fluorescentthings:hammers",
+    "fluorescentthings:fluonetherite_hammer",
+    "#fluorescentthings:combined_tools"
   ]
 }

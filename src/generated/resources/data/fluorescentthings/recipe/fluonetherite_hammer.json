@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "/": "minecraft:stick",
+    "g": "#fluorescentthings:mineral_gem",
+    "n": "fluorescentthings:fluonetherite_ingot"
+  },
+  "pattern": [
+    "ggg",
+    "gng",
+    " / "
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluonetherite_hammer"
+  }
+}

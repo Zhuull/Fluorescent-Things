@@ -12,8 +12,6 @@ import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
 import com.zhuul.fluorescentthings.entity.custom.KnifeProjectileEntity;
 import com.zhuul.fluorescentthings.init.ModEntities;
-import com.zhuul.fluorescentthings.init.ModItems;
-import com.zhuul.fluorescentthings.items.tools.ModToolTiers;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
 import net.minecraft.client.gui.screens.Screen;
@@ -36,7 +34,6 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
@@ -47,9 +44,9 @@ public class MineralToolFactory {
         private final MineralColor color;
 
         public Sword(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, 3.0f), -2.4f, properties
+            super(color.getToolMaterial(), color.getMultiplier(3.0f), -2.4f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
         }
@@ -65,9 +62,9 @@ public class MineralToolFactory {
         private final MineralColor color;
 
         public Axe(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, 5.0f), -3f, properties
+            super(color.getToolMaterial(), color.getMultiplier(5.0f), -3f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
         }
@@ -83,9 +80,9 @@ public class MineralToolFactory {
         private final MineralColor color;
 
         public Pickaxe(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, 1.0f), -2.8f, properties
+            super(color.getToolMaterial(), color.getMultiplier(1.0f), -2.8f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
         }
@@ -101,9 +98,9 @@ public class MineralToolFactory {
         private final MineralColor color;
 
         public Shovel(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, 1.5f), -3f, properties
+            super(color.getToolMaterial(), color.getMultiplier(1.5f), -3f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
         }
@@ -119,9 +116,9 @@ public class MineralToolFactory {
         private final MineralColor color;
 
         public Hoe(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), -3.0f, 0f, properties
+            super(color.getToolMaterial(), -3.0f, 0f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
         }
@@ -143,12 +140,12 @@ public class MineralToolFactory {
         private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
 
         public Knife(MineralColor color, Properties properties) {
-            super(getToolMaterial(color), getMineralMultiplier(color, DAMAGE_BASE_VALUE), -1.5f, properties
+            super(color.getToolMaterial(), color.getMultiplier(DAMAGE_BASE_VALUE), -1.5f, properties
                     .rarity(Rarity.RARE)
-                    .repairable(getRepairItem(color))
+                    .repairable(color.getRepairItem())
             );
             this.color = color;
-            this.attackDamage = getMineralMultiplier(color, DAMAGE_BASE_VALUE);
+            this.attackDamage = color.getMultiplier(DAMAGE_BASE_VALUE);
         }
 
         @Override
@@ -158,9 +155,9 @@ public class MineralToolFactory {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
 
             if (!level.isClientSide) {
-                // usef to determine total damage: material bonus + damage modifier + base player damage
-                float materialBonus = getToolMaterial(color).attackDamageBonus();
-                float damageModifier = getMineralMultiplier(color, DAMAGE_BASE_VALUE);
+                // used to determine total damage: material bonus + damage modifier + base player damage
+                float materialBonus = color.getToolMaterial().attackDamageBonus();
+                float damageModifier = color.getMultiplier(DAMAGE_BASE_VALUE);
                 
                 KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(
                         getKnifeEntityType(color).get(),
@@ -223,35 +220,6 @@ public class MineralToolFactory {
         } else {
             tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.shift_up"));
         }
-    }
-
-    private static Item getRepairItem(MineralColor color) {
-        return switch (color) {
-            case AUTUNITE -> ModItems.AUTUNITE_GEM.get();
-            case WERNERITE -> ModItems.WERNERITE_GEM.get();
-            case SCHEELITE -> ModItems.SCHEELITE_GEM.get();
-            case AGRELLITE -> ModItems.AGRELLITE_GEM.get();
-            case FLUONETHERITE -> ModItems.FLUONETHERITE_INGOT.get();
-        };
-    }
-
-    static ToolMaterial getToolMaterial(MineralColor color) {
-        return switch (color) {
-            case AUTUNITE -> ModToolTiers.AUTUNITE;
-            case WERNERITE -> ModToolTiers.WERNERITE;
-            case SCHEELITE -> ModToolTiers.SCHEELITE;
-            case AGRELLITE -> ModToolTiers.AGRELLITE;
-            case FLUONETHERITE -> ModToolTiers.FLUONETHERITE;
-        };
-    }
-
-    static float getMineralMultiplier(MineralColor color, float baseValue) {
-        return switch (color) {
-            case AUTUNITE, WERNERITE -> baseValue;
-            case SCHEELITE -> baseValue * 1.3f;
-            case AGRELLITE -> baseValue * 1.5f;
-            case FLUONETHERITE -> baseValue * 1.7f;
-        };
     }
 
     private static Supplier<EntityType<KnifeProjectileEntity>> getKnifeEntityType(MineralColor color) {

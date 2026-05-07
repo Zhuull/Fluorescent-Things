@@ -139,7 +139,10 @@ public class ModTabs {
             ModItems.AGRELLITE_AXE,
             ModItems.WERNERITE_AXE,
             ModItems.AUTUNITE_HAMMER,
-            ModItems.AUTUNITE_NETHERITE_HAMMER,
+            ModItems.SCHEELITE_HAMMER,
+            ModItems.AGRELLITE_HAMMER,
+            ModItems.WERNERITE_HAMMER,
+            ModItems.FLUONETHERITE_HAMMER,
             ModItems.FLUORESCENT_WATER_BUCKET
     );
 

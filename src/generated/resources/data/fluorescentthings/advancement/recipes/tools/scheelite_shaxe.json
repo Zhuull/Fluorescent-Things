@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scheelite_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:scheelite_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:scheelite_shaxe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scheelite_axe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:scheelite_shaxe"
+    ]
+  }
+}

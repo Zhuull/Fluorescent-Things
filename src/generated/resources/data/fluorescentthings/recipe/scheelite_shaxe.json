@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "fluorescentthings:scheelite_axe",
+    "fluorescentthings:scheelite_shovel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:scheelite_shaxe"
+  }
+}

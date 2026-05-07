@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fluorescent_salmon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:fluorescent_salmon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorescent_cooked_salmon_from_smoking_fluorescent_salmon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fluorescent_salmon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorescent_cooked_salmon_from_smoking_fluorescent_salmon"
+    ]
+  }
+}

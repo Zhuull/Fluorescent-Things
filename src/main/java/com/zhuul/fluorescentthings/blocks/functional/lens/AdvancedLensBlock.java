@@ -43,7 +43,9 @@ public class AdvancedLensBlock extends BaseLensBlock {
 
     @Override
     protected void addAdditionalTooltips(List<Component> tooltipComponents) {
+        tooltipComponents.add(Component.empty());
         tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.advanced_lens.energy"));
+        tooltipComponents.add(Component.empty());
         tooltipComponents.add(Component.translatable("tooltip.fluorescentthings.advanced_lens.gui"));
     }
 

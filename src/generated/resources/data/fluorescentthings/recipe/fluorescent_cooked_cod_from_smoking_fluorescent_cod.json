@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "group": "fluorescent_cod",
+  "ingredient": "fluorescentthings:fluorescent_cod",
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorescent_cooked_cod"
+  }
+}

@@ -74,6 +74,7 @@ public class ModRecipeProvider extends RecipeProvider {
         buildCookRecipes();
         buildStoneCuttingRecipes();
         buildTrimRecipes();
+        buildCombinedToolRecipes();
     }
 
     private void buildShapedRecipes() {
@@ -109,17 +110,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.BOW)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output, "fluorescentthings:fluorescent_bow_from_bow");
 
-        //fluorite_hammer
-        shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_HAMMER.get())
-                .pattern("ggg")
-                .pattern("ggg")
-                .pattern(" / ")
-                .define('g', ModItems.AUTUNITE_GEM.get())
-                .define('/', Items.STICK)
-                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+        //hammers
+        createHammerRecipe(ModItems.AUTUNITE_HAMMER.get(), ModItems.AUTUNITE_GEM.get(), "autunite");
+        createHammerRecipe(ModItems.SCHEELITE_HAMMER.get(), ModItems.SCHEELITE_GEM.get(), "scheelite");
+        createHammerRecipe(ModItems.AGRELLITE_HAMMER.get(), ModItems.AGRELLITE_GEM.get(), "agrellite");
+        createHammerRecipe(ModItems.WERNERITE_HAMMER.get(), ModItems.WERNERITE_GEM.get(), "wernerite");
 
-        //fluorite_netherite_hammer
-        shaped(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
+        //fluonetherite_hammer
+        shaped(RecipeCategory.TOOLS, ModItems.FLUONETHERITE_HAMMER.get())
                 .pattern("ggg")
                 .pattern("gng")
                 .pattern(" / ")
@@ -201,11 +199,47 @@ public class ModRecipeProvider extends RecipeProvider {
         //Photonfarm lens
         shaped(RecipeCategory.MISC, ModBlocks.PHOTONFARM_LENS.get())
                 .pattern("iDi")
-                .pattern("iGi")
-                .define('G', Tags.Items.GLASS_PANES)
+                .pattern("ili")
+                .define('l', Items.DAYLIGHT_DETECTOR)
                 .define('D', ModTags.Items.MINERAL_DUST)
                 .define('i', Items.IRON_INGOT)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+
+        //Advanced Photonfarm lens (upgrade from basic lens)
+        shaped(RecipeCategory.MISC, ModBlocks.ADVANCED_PHOTONFARM_LENS.get())
+                .pattern("gRg")
+                .pattern("FPF")
+                .pattern("gRg")
+                .define('g', ModTags.Items.MINERAL_GEM)
+                .define('R', Items.REDSTONE)
+                .define('F', ModItems.RAINBOW_FLUORITE_INGOT)
+                .define('P', ModBlocks.PHOTONFARM_LENS.get())
+                .unlockedBy("has_photonfarm_lens", has(ModBlocks.PHOTONFARM_LENS)).save(output);
+
+        //Advanced Photonfarm lens (direct craft)
+        shaped(RecipeCategory.MISC, ModBlocks.ADVANCED_PHOTONFARM_LENS.get())
+                .pattern("gRg")
+                .pattern("FlF")
+                .pattern("gRg")
+                .define('g', ModTags.Items.MINERAL_GEM)
+                .define('R', Items.REDSTONE)
+                .define('F', ModItems.RAINBOW_FLUORITE_INGOT)
+                .define('l', Items.DAYLIGHT_DETECTOR)
+                .unlockedBy("has_rainbow_fluorite_ingot", has(ModItems.RAINBOW_FLUORITE_INGOT))
+                .save(output, "fluorescentthings:advanced_photonfarm_lens_direct");
+
+        //Auto Advanced Photonfarm lens (upgrade from advanced lens)
+        shaped(RecipeCategory.MISC, ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get())
+                .pattern("FHF")
+                .pattern("DAN")
+                .pattern("FhF")
+                .define('F', ModItems.RAINBOW_FLUORITE_INGOT)
+                .define('H', Items.HOPPER)
+                .define('D', Items.DISPENSER)
+                .define('A', ModBlocks.ADVANCED_PHOTONFARM_LENS.get())
+                .define('N', ModItems.FLUONETHERITE_INGOT)
+                .define('h', Items.CHEST)
+                .unlockedBy("has_advanced_photonfarm_lens", has(ModBlocks.ADVANCED_PHOTONFARM_LENS)).save(output);
 
         //glass
         createGlassRecipes(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModItems.AUTUNITE_DUST.get());
@@ -395,11 +429,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModTags.Items.FLUORESCENT_LOGS)
                 .unlockedBy("has_fluorescent_logs", has(ModTags.Items.FLUORESCENT_LOGS)).save(output, "fluorescentthings:fluorescent_planks_crafting");
 
-        //fluorite_netherite_hammer
-        shapeless(RecipeCategory.TOOLS, ModItems.AUTUNITE_NETHERITE_HAMMER.get())
-                .requires(ModItems.AUTUNITE_HAMMER.get())
+        //fluonetherite_hammer upgrade
+        shapeless(RecipeCategory.TOOLS, ModItems.FLUONETHERITE_HAMMER.get())
+                .requires(ModTags.Items.HAMMERS)
                 .requires(ModItems.FLUONETHERITE_INGOT)
-                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output, "fluorescentthings:autunite_netherite_hammer_upgrade");
+                .unlockedBy("has_fluonetherite_ingot", has(ModItems.FLUONETHERITE_INGOT)).save(output, "fluorescentthings:fluonetherite_hammer_upgrade");
 
         //rainbow_fluorite_ingot
         shapeless(RecipeCategory.MISC, ModItems.RAINBOW_FLUORITE_INGOT.get())
@@ -653,6 +687,40 @@ public class ModRecipeProvider extends RecipeProvider {
         trimSmithing(ModItems.FLUORESCENT_SMITHING_TEMPLATE.get(), ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "fluorite")));
     }
 
+    protected void buildCombinedToolRecipes() {
+        // Autunite combined tools
+        createCombinedToolRecipes(
+                ModItems.AUTUNITE_PICKAXE.get(), ModItems.AUTUNITE_AXE.get(), ModItems.AUTUNITE_SHOVEL.get(),
+                ModItems.AUTUNITE_PAXEL.get(), ModItems.AUTUNITE_SHAXE.get(), 
+                ModItems.AUTUNITE_PICKAXE_PLUS.get(), ModItems.AUTUNITE_PICKOVEL.get(),
+                "autunite"
+        );
+
+        // Wernerite combined tools
+        createCombinedToolRecipes(
+                ModItems.WERNERITE_PICKAXE.get(), ModItems.WERNERITE_AXE.get(), ModItems.WERNERITE_SHOVEL.get(),
+                ModItems.WERNERITE_PAXEL.get(), ModItems.WERNERITE_SHAXE.get(), 
+                ModItems.WERNERITE_PICKAXE_PLUS.get(), ModItems.WERNERITE_PICKOVEL.get(),
+                "wernerite"
+        );
+
+        // Scheelite combined tools
+        createCombinedToolRecipes(
+                ModItems.SCHEELITE_PICKAXE.get(), ModItems.SCHEELITE_AXE.get(), ModItems.SCHEELITE_SHOVEL.get(),
+                ModItems.SCHEELITE_PAXEL.get(), ModItems.SCHEELITE_SHAXE.get(), 
+                ModItems.SCHEELITE_PICKAXE_PLUS.get(), ModItems.SCHEELITE_PICKOVEL.get(),
+                "scheelite"
+        );
+
+        // Agrellite combined tools
+        createCombinedToolRecipes(
+                ModItems.AGRELLITE_PICKAXE.get(), ModItems.AGRELLITE_AXE.get(), ModItems.AGRELLITE_SHOVEL.get(),
+                ModItems.AGRELLITE_PAXEL.get(), ModItems.AGRELLITE_SHAXE.get(), 
+                ModItems.AGRELLITE_PICKAXE_PLUS.get(), ModItems.AGRELLITE_PICKOVEL.get(),
+                "agrellite"
+        );
+    }
+
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
@@ -781,5 +849,50 @@ public class ModRecipeProvider extends RecipeProvider {
         SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ingredientItem), Ingredient.of(upgradeItem), category, resultItem)
                 .unlocks("has_netherite_ingot", this.has(ItemTags.NETHERITE_TOOL_MATERIALS))
                 .save(this.output, getItemName(resultItem) + "_smithing");
+    }
+
+    protected void createHammerRecipe(ItemLike hammer, ItemLike gem, String mineralName) {
+        shaped(RecipeCategory.TOOLS, hammer)
+                .pattern("ggg")
+                .pattern("ggg")
+                .pattern(" / ")
+                .define('g', gem)
+                .define('/', Items.STICK)
+                .unlockedBy("has_" + mineralName + "_gem", has(gem)).save(output);
+    }
+
+    /**
+     * Creates combined tool recipes for a specific mineral type.
+     * Note: These are shapeless recipes for testing. A custom machine will be used later for enchantment copying.
+     */
+    protected void createCombinedToolRecipes(ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike paxel, ItemLike shaxe, ItemLike pickaxePlus, ItemLike pickovel, String mineralName) {
+        // Paxel = Pickaxe + Axe + Shovel
+        shapeless(RecipeCategory.TOOLS, paxel)
+                .requires(pickaxe)
+                .requires(axe)
+                .requires(shovel)
+                .unlockedBy("has_" + mineralName + "_pickaxe", has(pickaxe))
+                .save(output);
+
+        // Shaxe = Axe + Shovel
+        shapeless(RecipeCategory.TOOLS, shaxe)
+                .requires(axe)
+                .requires(shovel)
+                .unlockedBy("has_" + mineralName + "_axe", has(axe))
+                .save(output);
+
+        // Pickaxe+ = Pickaxe + Axe
+        shapeless(RecipeCategory.TOOLS, pickaxePlus)
+                .requires(pickaxe)
+                .requires(axe)
+                .unlockedBy("has_" + mineralName + "_pickaxe", has(pickaxe))
+                .save(output);
+
+        // Pickovel = Pickaxe + Shovel
+        shapeless(RecipeCategory.TOOLS, pickovel)
+                .requires(pickaxe)
+                .requires(shovel)
+                .unlockedBy("has_" + mineralName + "_pickaxe", has(pickaxe))
+                .save(output);
     }
 }

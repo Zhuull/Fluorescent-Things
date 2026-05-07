@@ -125,7 +125,34 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.WERNERITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateFlatItem(ModItems.AUTUNITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.AUTUNITE_NETHERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.FLUONETHERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        // Paxels (Pickaxe + Axe + Shovel)
+        itemModels.generateFlatItem(ModItems.AUTUNITE_PAXEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_PAXEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_PAXEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_PAXEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        // Shaxes (Axe + Shovel)
+        itemModels.generateFlatItem(ModItems.AUTUNITE_SHAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_SHAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_SHAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_SHAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        // Pickaxe+ (Pickaxe + Axe)
+        itemModels.generateFlatItem(ModItems.AUTUNITE_PICKAXE_PLUS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_PICKAXE_PLUS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_PICKAXE_PLUS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_PICKAXE_PLUS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        // Pickovels (Pickaxe + Shovel)
+        itemModels.generateFlatItem(ModItems.AUTUNITE_PICKOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.WERNERITE_PICKOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SCHEELITE_PICKOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AGRELLITE_PICKOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateFlatItem(ModItems.AUTUNITE_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
 

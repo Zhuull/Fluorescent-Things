@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scheelite_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:scheelite_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:scheelite_pickovel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scheelite_pickaxe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:scheelite_pickovel"
+    ]
+  }
+}

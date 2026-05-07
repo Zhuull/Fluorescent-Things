@@ -10,6 +10,7 @@ import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantmentEffects;
 import com.zhuul.fluorescentthings.gui.ModTabs;
 import com.zhuul.fluorescentthings.potion.ModPotions;
+import com.zhuul.fluorescentthings.recipe.ModRecipeSerializers;
 import com.zhuul.fluorescentthings.sound.ModSounds;
 
 import net.neoforged.bus.api.IEventBus;
@@ -48,6 +49,7 @@ public class FluorescentThings {
         ModEffects.register(modEventBus);
         ModPotions.register(modEventBus);
         ModEnchantmentEffects.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.

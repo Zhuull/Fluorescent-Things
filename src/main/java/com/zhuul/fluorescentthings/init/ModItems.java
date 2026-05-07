@@ -12,9 +12,16 @@ import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentWaterBucketItem;
 import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
-import com.zhuul.fluorescentthings.items.tools.AutuniteNetheriteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.AgrelliteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.FluonetheriteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.ChiselItem;
 import com.zhuul.fluorescentthings.items.tools.HammerItem;
+import com.zhuul.fluorescentthings.items.tools.PaxelItem;
+import com.zhuul.fluorescentthings.items.tools.ScheeliteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.WerneriteHammerItem;
+import com.zhuul.fluorescentthings.items.tools.ShaxeItem;
+import com.zhuul.fluorescentthings.items.tools.PickaxePlusItem;
+import com.zhuul.fluorescentthings.items.tools.PickovelItem;
 import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
@@ -100,7 +107,34 @@ public class ModItems {
     public static final DeferredItem<HoeItem> WERNERITE_HOE = register("wernerite_hoe", p -> new MineralToolFactory.Hoe(MineralColor.WERNERITE, p));
 
     public static final DeferredItem<HammerItem> AUTUNITE_HAMMER = register("autunite_hammer", AutuniteHammerItem::new);
-    public static final DeferredItem<HammerItem> AUTUNITE_NETHERITE_HAMMER = register("autunite_netherite_hammer", AutuniteNetheriteHammerItem::new);
+    public static final DeferredItem<HammerItem> SCHEELITE_HAMMER = register("scheelite_hammer", ScheeliteHammerItem::new);
+    public static final DeferredItem<HammerItem> AGRELLITE_HAMMER = register("agrellite_hammer", AgrelliteHammerItem::new);
+    public static final DeferredItem<HammerItem> WERNERITE_HAMMER = register("wernerite_hammer", WerneriteHammerItem::new);
+    public static final DeferredItem<HammerItem> FLUONETHERITE_HAMMER = register("fluonetherite_hammer", FluonetheriteHammerItem::new);
+
+    // Paxels (Pickaxe + Axe + Shovel)
+    public static final DeferredItem<PaxelItem> AUTUNITE_PAXEL = register("autunite_paxel", p -> new PaxelItem(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<PaxelItem> WERNERITE_PAXEL = register("wernerite_paxel", p -> new PaxelItem(MineralColor.WERNERITE, p));
+    public static final DeferredItem<PaxelItem> SCHEELITE_PAXEL = register("scheelite_paxel", p -> new PaxelItem(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<PaxelItem> AGRELLITE_PAXEL = register("agrellite_paxel", p -> new PaxelItem(MineralColor.AGRELLITE, p));
+
+    // Shaxes (Shovel + Axe)
+    public static final DeferredItem<ShaxeItem> AUTUNITE_SHAXE = register("autunite_shaxe", p -> new ShaxeItem(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<ShaxeItem> WERNERITE_SHAXE = register("wernerite_shaxe", p -> new ShaxeItem(MineralColor.WERNERITE, p));
+    public static final DeferredItem<ShaxeItem> SCHEELITE_SHAXE = register("scheelite_shaxe", p -> new ShaxeItem(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<ShaxeItem> AGRELLITE_SHAXE = register("agrellite_shaxe", p -> new ShaxeItem(MineralColor.AGRELLITE, p));
+
+    // Pickaxe+ (Pickaxe + Axe)
+    public static final DeferredItem<PickaxePlusItem> AUTUNITE_PICKAXE_PLUS = register("autunite_pickaxe_plus", p -> new PickaxePlusItem(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<PickaxePlusItem> WERNERITE_PICKAXE_PLUS = register("wernerite_pickaxe_plus", p -> new PickaxePlusItem(MineralColor.WERNERITE, p));
+    public static final DeferredItem<PickaxePlusItem> SCHEELITE_PICKAXE_PLUS = register("scheelite_pickaxe_plus", p -> new PickaxePlusItem(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<PickaxePlusItem> AGRELLITE_PICKAXE_PLUS = register("agrellite_pickaxe_plus", p -> new PickaxePlusItem(MineralColor.AGRELLITE, p));
+
+    // Pickovels (Pickaxe + Shovel)
+    public static final DeferredItem<PickovelItem> AUTUNITE_PICKOVEL = register("autunite_pickovel", p -> new PickovelItem(MineralColor.AUTUNITE, p));
+    public static final DeferredItem<PickovelItem> WERNERITE_PICKOVEL = register("wernerite_pickovel", p -> new PickovelItem(MineralColor.WERNERITE, p));
+    public static final DeferredItem<PickovelItem> SCHEELITE_PICKOVEL = register("scheelite_pickovel", p -> new PickovelItem(MineralColor.SCHEELITE, p));
+    public static final DeferredItem<PickovelItem> AGRELLITE_PICKOVEL = register("agrellite_pickovel", p -> new PickovelItem(MineralColor.AGRELLITE, p));
 
     public static final DeferredItem<BowItem> FLUORESCENT_BOW = register("fluorescent_bow", FluorescentBowItem::new);
 

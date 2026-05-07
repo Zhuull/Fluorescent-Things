@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "fluorescentthings:agrellite_pickaxe",
+    "fluorescentthings:agrellite_axe"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:agrellite_pickaxe_plus"
+  }
+}
