@@ -73,6 +73,10 @@ public class Config {
                     "Default: 100 (5 seconds)")
             .defineInRange("fluorescentWaterFluoDuration", 100, 20, 6000);
 
+    public static final ModConfigSpec.BooleanValue ENTITY_WITH_FLUO_EFFECT_DROP_FLUO_MEAT = builder
+            .comment("Whether entities dying with the 'Fluo' effect active, should drop fluorescent vairiant of their meat.")
+            .define("EntityDropFluoMeat", true);
+
     public static final ModConfigSpec SPEC = builder.build();
 
     private static boolean validateItemName(final Object obj) {

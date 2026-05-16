@@ -96,15 +96,11 @@ public class ChiselItem extends Item {
                         context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
                         context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 1);
 
-                // Dolphin Particles
-                ((ServerLevel) level).sendParticles(ParticleTypes.DOLPHIN,
-                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.5,
-                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 3);
-
-                // Custom Particles
-//                ((ServerLevel) level).sendParticles(ModParticles.FLUORITE_PARTICLES.get(),
-//                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
+                // GLOW Particles
+//                ((ServerLevel) level).sendParticles(ParticleTypes.GLOW,
+//                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.5,
 //                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 3);
+
 
                 //hurt and break used item
                 context.getItemInHand().hurtAndBreak(

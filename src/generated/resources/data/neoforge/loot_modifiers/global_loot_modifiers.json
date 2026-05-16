@@ -1,0 +1,10 @@
+{
+  "entries": [
+    "fluorescentthings:fluorescent_wheat_seeds_to_short_grass",
+    "fluorescentthings:fluorescent_wheat_seeds_to_tall_grass",
+    "fluorescentthings:chisel_from_jungle_temple",
+    "fluorescentthings:rainbow_fluorite_from_end_city",
+    "fluorescentthings:fluo_meat_from_entity_with_fluo_effect"
+  ],
+  "replace": false
+}

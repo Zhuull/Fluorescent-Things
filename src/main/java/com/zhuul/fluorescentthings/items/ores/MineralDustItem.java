@@ -1,8 +1,12 @@
 package com.zhuul.fluorescentthings.items.ores;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.particle.ModParticles;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -51,6 +55,15 @@ public class MineralDustItem extends Item {
         };
     }
 
+    private ParticleOptions getColoredParticle() {
+        return switch (getMineralColor()){
+            case AUTUNITE -> ModParticles.AUTUNITE.get();
+            case WERNERITE -> ModParticles.WERNERITE.get();
+            case SCHEELITE -> ModParticles.SCHEELITE.get();
+            case AGRELLITE -> ModParticles.AGRELLITE.get();
+            case FLUONETHERITE -> ModParticles.FLUONETHERITE.get();
+        };
+    }
     @Override
     public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
         Level level = context.getLevel();
@@ -85,11 +98,24 @@ public class MineralDustItem extends Item {
                 BlockState newState = targetFarmland.defaultBlockState().setValue(FarmBlock.MOISTURE, currentState.getValue(FarmBlock.MOISTURE));
                 level.setBlockAndUpdate(pos, newState);
                 context.getItemInHand().shrink(1);
+
+                level.playSound(null, context.getClickedPos(), ModSounds.CHISEL_USE.get(), SoundSource.BLOCKS);
+                //Particles of the block clicked (farmland)
+//                ((ServerLevel) level).sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, clickedBlock.defaultBlockState()),
+//                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
+//                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 1);
+
+                // Custom Particles
+                ((ServerLevel) level).sendParticles(getColoredParticle(),
+                        context.getClickedPos().getX() + 0.5, context.getClickedPos().getY() + 1.0,
+                        context.getClickedPos().getZ() + 0.5, 5, 0, 0, 0, 3);
+
                 return InteractionResult.SUCCESS;
             }
         }
         return InteractionResult.FAIL;
     }
+
 
     /*
      * When the item is in a water source, it will turn into fluorescent water

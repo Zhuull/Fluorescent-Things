@@ -1,7 +1,7 @@
 package com.zhuul.fluorescentthings.datagen;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.datagen.client.ModDatapackProvider;
+import com.zhuul.fluorescentthings.datagen.server.ModDatapackProvider;
 import com.zhuul.fluorescentthings.datagen.client.ModModelProvider;
 import com.zhuul.fluorescentthings.datagen.server.*;
 import net.minecraft.core.HolderLookup;
@@ -21,17 +21,32 @@ import java.util.concurrent.CompletableFuture;
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID)
 public class DataGenerators {
 
+    // --- CLIENT providers (models / blockstates / item models...)
+    // --- SERVER providers (loot tables / recipes / tags...)
+
+    /*
+    * See : https://neoforged.net/news/21.4release/
+    * A notable change in Minecraft 1.21.4 is that there are now two data generation entrypoints: one for client assets,
+    *  and one for server data. To reflect this, the GatherDataEvent has been split into GatherDataEvent.Client and GatherDataEvent.Server.
+    *
+    * -> While split data generation is possible and fully supported, we do not encourage it : Our recommendation is instead to generate all assets and data in a single clientData run.
+    *
+    * */
     @SubscribeEvent
-    public static void gatherServerData(GatherDataEvent.Client event) {
+    public static void gatherClientData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-        // --- SERVER providers (loot tables / recipes / tags...)
+        // Models
+        generator.addProvider(true, new ModModelProvider(packOutput));
+
+        // LootTables
         generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)),
                 lookupProvider
         ));
+        generator.addProvider(true, new ModGlobalLootModifierProvider(packOutput, lookupProvider));
 
         // Recipes
         generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
@@ -44,35 +59,7 @@ public class DataGenerators {
         generator.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter()));
         generator.addProvider(true, new ModFluidTagProvider(packOutput, lookupProvider));
 
-        // --- CLIENT providers (models / blockstates / item models...)
-        generator.addProvider(true, new ModModelProvider(packOutput));
-        generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
-    }
-
-    @SubscribeEvent
-    public static void gatherServerData(GatherDataEvent.Server event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-
-        // --- SERVER providers (loot tables / recipes / tags...)
-        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)),
-                lookupProvider
-        ));
-
-        // Recipes
-        generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
-        // Maps (fuel)
-        generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
-
-        // Tags
-        BlockTagsProvider blockTagsProvider = new ModBlockTagProvider(packOutput, lookupProvider);
-        generator.addProvider(true, blockTagsProvider);
-        generator.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter()));
-
-        // --- CLIENT providers (models / blockstates / item models...)
-        generator.addProvider(true, new ModModelProvider(packOutput));
+        // Datapacks
         generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
     }
 }

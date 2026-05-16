@@ -1,0 +1,33 @@
+{
+  "type": "fluorescentthings:replace_items_map",
+  "conditions": [
+    {
+      "condition": "fluorescentthings:fluo_meat_config_enabled"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "effects": {
+          "fluorescentthings:fluo": {}
+        }
+      }
+    }
+  ],
+  "replacements": {
+    "minecraft:beef": "fluorescentthings:fluorescent_steak",
+    "minecraft:chicken": "fluorescentthings:fluorescent_chicken",
+    "minecraft:cod": "fluorescentthings:fluorescent_cod",
+    "minecraft:cooked_beef": "fluorescentthings:fluorescent_cooked_steak",
+    "minecraft:cooked_chicken": "fluorescentthings:fluorescent_cooked_chicken",
+    "minecraft:cooked_cod": "fluorescentthings:fluorescent_cooked_cod",
+    "minecraft:cooked_mutton": "fluorescentthings:fluorescent_cooked_mutton",
+    "minecraft:cooked_porkchop": "fluorescentthings:fluorescent_cooked_porkchop",
+    "minecraft:cooked_rabbit": "fluorescentthings:fluorescent_cooked_rabbit",
+    "minecraft:cooked_salmon": "fluorescentthings:fluorescent_cooked_salmon",
+    "minecraft:mutton": "fluorescentthings:fluorescent_mutton",
+    "minecraft:porkchop": "fluorescentthings:fluorescent_porkchop",
+    "minecraft:rabbit": "fluorescentthings:fluorescent_rabbit",
+    "minecraft:salmon": "fluorescentthings:fluorescent_salmon"
+  }
+}

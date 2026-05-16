@@ -5,6 +5,8 @@ import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModFluids;
+import com.zhuul.fluorescentthings.particle.MineralParticles;
+import com.zhuul.fluorescentthings.particle.ModParticles;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -13,6 +15,7 @@ import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector4f;
@@ -162,5 +165,14 @@ public class ClientEventHandler {
             return (r << 16) | (g << 8) | b;
         }, ModBlocks.FLUORESCENT_MELON_STEM.get());
         event.register((state, level, pos, tintIndex) -> 0x00ff88, ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());
+    }
+
+    @SubscribeEvent
+    public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.AUTUNITE.get(), MineralParticles.Provider::new);
+        event.registerSpriteSet(ModParticles.WERNERITE.get(), MineralParticles.Provider::new);
+        event.registerSpriteSet(ModParticles.SCHEELITE.get(), MineralParticles.Provider::new);
+        event.registerSpriteSet(ModParticles.AGRELLITE.get(), MineralParticles.Provider::new);
+        event.registerSpriteSet(ModParticles.FLUONETHERITE.get(), MineralParticles.Provider::new);
     }
 }

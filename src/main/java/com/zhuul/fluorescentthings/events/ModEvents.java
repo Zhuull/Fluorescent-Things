@@ -173,52 +173,53 @@ public class ModEvents {
         builder.addMix(ModPotions.FLUORESCENCE_POTION, Items.GLOWSTONE_DUST, ModPotions.STRONG_FLUORESCENCE_POTION);
     }
 
-    @SubscribeEvent
-    public static void onLivingDeathEvent(LivingDeathEvent e) {
-        LivingEntity entity = e.getEntity();
-        if (entity instanceof Cow || entity instanceof Pig || entity instanceof Sheep || entity instanceof Chicken
-                || entity instanceof Salmon || entity instanceof Cod || entity instanceof Rabbit) {
-            // If the entity has the Fluo effect, set the death tag to true
-            if (entity.hasEffect(ModEffects.FLUO_EFFECT)) {
-                entity.getPersistentData().putBoolean(FLUO_DEATH_TAG, true);
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLivingDropsEvent(LivingDropsEvent e) {
-        LivingEntity entity = e.getEntity();
-        // If the death tag is not set, return because that means the entity didn't have the Fluo effect
-        if (!entity.getPersistentData().getBoolean(FLUO_DEATH_TAG)) {
-            return;
-        }
-
-        final Map<Item, Item> FLUO_MEAT_MAP = Map.ofEntries(
-                Map.entry(Items.BEEF, ModItems.FLUORESCENT_STEAK.get()),
-                Map.entry(Items.COOKED_BEEF, ModItems.FLUORESCENT_COOKED_STEAK.get()),
-                Map.entry(Items.PORKCHOP, ModItems.FLUORESCENT_PORKCHOP.get()),
-                Map.entry(Items.COOKED_PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get()),
-                Map.entry(Items.MUTTON, ModItems.FLUORESCENT_MUTTON.get()),
-                Map.entry(Items.COOKED_MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get()),
-                Map.entry(Items.CHICKEN, ModItems.FLUORESCENT_CHICKEN.get()),
-                Map.entry(Items.COOKED_CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get()),
-                Map.entry(Items.SALMON, ModItems.FLUORESCENT_SALMON.get()),
-                Map.entry(Items.COOKED_SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get()),
-                Map.entry(Items.COD, ModItems.FLUORESCENT_COD.get()),
-                Map.entry(Items.COOKED_COD, ModItems.FLUORESCENT_COOKED_COD.get()),
-                Map.entry(Items.RABBIT, ModItems.FLUORESCENT_RABBIT.get()),
-                Map.entry(Items.COOKED_RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get())
-        );
-
-        // Replace the drops with the fluorescent version of the item
-        for (ItemEntity itemEntity : e.getDrops()) {
-            ItemStack stack = itemEntity.getItem();
-            Item fluorescentVersion = FLUO_MEAT_MAP.get(stack.getItem());
-            if (fluorescentVersion != null) {
-                itemEntity.setItem(new ItemStack(fluorescentVersion, stack.getCount()));
-            }
-        }
-    }
+//    @SubscribeEvent
+//    public static void onLivingDeathEvent(LivingDeathEvent e) {
+//        LivingEntity entity = e.getEntity();
+//        // Do I really needs to filter this list ? Maybe let it open for mods compatibility ??
+//        if (entity instanceof Cow || entity instanceof Pig || entity instanceof Sheep || entity instanceof Chicken
+//                || entity instanceof Salmon || entity instanceof Cod || entity instanceof Rabbit) {
+//            // If the entity has the Fluo effect, set the death tag to true
+//            if (entity.hasEffect(ModEffects.FLUO_EFFECT)) {
+//                entity.getPersistentData().putBoolean(FLUO_DEATH_TAG, true);
+//            }
+//        }
+//    }
+//
+//    @SubscribeEvent
+//    public static void onLivingDropsEvent(LivingDropsEvent e) {
+//        LivingEntity entity = e.getEntity();
+//        // If the death tag is not set, return because that means the entity didn't have the Fluo effect
+//        if (!entity.getPersistentData().getBoolean(FLUO_DEATH_TAG)) {
+//            return;
+//        }
+//
+//        final Map<Item, Item> FLUO_MEAT_MAP = Map.ofEntries(
+//                Map.entry(Items.BEEF, ModItems.FLUORESCENT_STEAK.get()),
+//                Map.entry(Items.COOKED_BEEF, ModItems.FLUORESCENT_COOKED_STEAK.get()),
+//                Map.entry(Items.PORKCHOP, ModItems.FLUORESCENT_PORKCHOP.get()),
+//                Map.entry(Items.COOKED_PORKCHOP, ModItems.FLUORESCENT_COOKED_PORKCHOP.get()),
+//                Map.entry(Items.MUTTON, ModItems.FLUORESCENT_MUTTON.get()),
+//                Map.entry(Items.COOKED_MUTTON, ModItems.FLUORESCENT_COOKED_MUTTON.get()),
+//                Map.entry(Items.CHICKEN, ModItems.FLUORESCENT_CHICKEN.get()),
+//                Map.entry(Items.COOKED_CHICKEN, ModItems.FLUORESCENT_COOKED_CHICKEN.get()),
+//                Map.entry(Items.SALMON, ModItems.FLUORESCENT_SALMON.get()),
+//                Map.entry(Items.COOKED_SALMON, ModItems.FLUORESCENT_COOKED_SALMON.get()),
+//                Map.entry(Items.COD, ModItems.FLUORESCENT_COD.get()),
+//                Map.entry(Items.COOKED_COD, ModItems.FLUORESCENT_COOKED_COD.get()),
+//                Map.entry(Items.RABBIT, ModItems.FLUORESCENT_RABBIT.get()),
+//                Map.entry(Items.COOKED_RABBIT, ModItems.FLUORESCENT_COOKED_RABBIT.get())
+//        );
+//
+//        // Replace the drops with the fluorescent version of the item
+//        for (ItemEntity itemEntity : e.getDrops()) {
+//            ItemStack stack = itemEntity.getItem();
+//            Item fluorescentVersion = FLUO_MEAT_MAP.get(stack.getItem());
+//            if (fluorescentVersion != null) {
+//                itemEntity.setItem(new ItemStack(fluorescentVersion, stack.getCount()));
+//            }
+//        }
+//    }
 
     @SubscribeEvent
     public static void addCustomTrades(VillagerTradesEvent e) {

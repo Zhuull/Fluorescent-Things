@@ -1,6 +1,9 @@
 package com.zhuul.fluorescentthings;
 
 import com.zhuul.fluorescentthings.init.*;
+import com.zhuul.fluorescentthings.loot.ModLootConditions;
+import com.zhuul.fluorescentthings.loot.ModLootModifiers;
+import com.zhuul.fluorescentthings.particle.ModParticles;
 import com.zhuul.fluorescentthings.villager.ModVillagers;
 import org.slf4j.Logger;
 
@@ -52,6 +55,9 @@ public class FluorescentThings {
         ModVillagers.register(modEventBus);
         ModEnchantmentEffects.register(modEventBus);
         ModRecipeSerializers.register(modEventBus);
+        ModParticles.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
+        ModLootConditions.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
@@ -74,10 +80,10 @@ public class FluorescentThings {
         if(Config.ENABLE_SEASONAL_EVENTS.get()){
             LOGGER.info("FluorescentThings seasonal events are enabled by config");
             if(SeasonalEvents.isNewYear()){
-                LOGGER.info("HAPPY NEW YEAR");
+                LOGGER.info("HAPPY NEW YEAR -- By FluorescentThings mod team");
             }
             if(SeasonalEvents.isChristmas()){
-                LOGGER.info("WE WISH YOU A MERRY CHRISTMAS");
+                LOGGER.info("WE WISH YOU A MERRY CHRISTMAS -- By FluorescentThings mod team");
             }
         }else {
             LOGGER.info("FluorescentThings seasonal events are disabled by config");

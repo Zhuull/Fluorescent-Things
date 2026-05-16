@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.datagen.client;
+package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
