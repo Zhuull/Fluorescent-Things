@@ -281,6 +281,7 @@ public class ModModelProvider extends ModelProvider {
                 .filter(block -> !block.is(ModBlocks.PHOTONFARM_LENS)
                         && !block.is(ModBlocks.ADVANCED_PHOTONFARM_LENS)
                         && !block.is(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS)
+                        && !block.is(ModBlocks.PEDESTAL)
                         && !block.is(ModBlocks.FLUORESCENT_WATER));
     }
 

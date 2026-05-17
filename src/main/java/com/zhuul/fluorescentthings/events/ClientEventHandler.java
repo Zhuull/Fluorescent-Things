@@ -96,6 +96,7 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUORESCENT_WATER.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.FLUORESCENT_WATER_SOURCE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.FLUORESCENT_WATER_FLOWING.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PEDESTAL.get(), RenderType.cutout());
         });
 
         EntityRenderers.register(ModEntities.QUOLL.get(), QuollRenderer::new);

@@ -5,6 +5,7 @@ import com.zhuul.fluorescentthings.blocks.food.FluorescentFarmlandBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.lens.AdvancedLensBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.lens.AutoAdvancedLensBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.lens.LensBlockEntity;
+import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,10 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<AutoAdvancedLensBlockEntity>> AUTO_ADVANCED_LENS_BLOCK_ENTITY = BLOCK_ENTITIES.register("auto_advanced_lens_block_entity",
             () -> new BlockEntityType<>(AutoAdvancedLensBlockEntity::new, ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get())
+    );
+
+    public static final Supplier<BlockEntityType<PedestalBlockEntity>> PEDESTAL_BLOCK_ENTITY = BLOCK_ENTITIES.register("pedestal_block_entity",
+            () -> new BlockEntityType<>(PedestalBlockEntity::new, ModBlocks.PEDESTAL.get())
     );
 
     public static void register(IEventBus eventBus) {

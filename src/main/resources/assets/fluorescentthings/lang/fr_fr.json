@@ -87,6 +87,7 @@
   "block.fluorescentthings.photonfarm_lens": "Lentille de ferme à photons",
   "block.fluorescentthings.advanced_photonfarm_lens": "Lentille avancée de ferme à photons",
   "block.fluorescentthings.auto_advanced_photonfarm_lens": "Lentille avancée de ferme à photons (auto)",
+  "block.fluorescentthings.pedestal": "Piedestal",
 
   "item.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
   "item.fluorescentthings.fluorescent_stairs": "Escaliers fluorescents",
@@ -360,6 +361,9 @@
 
   "enchantment.fluorescentthings.fluo": "Fluo",
   "enchantment.fluorescentthings.fluo.desc": "Applique l'effet fluo à l'impact.",
+
+  "enchantment.fluorescentthings.skillful": "Habilité",
+  "enchantment.fluorescentthings.skillful.desc": "Réduis le temps de recharge des couteaux.",
 
   "entity.fluorescentthings.quoll" : "Quoll",
   "entity.fluorescentthings.autunite_knife" : "Couteau d'autunite",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fluorescentthings:block/pedestal"
+    },
+    "facing=south": {
+      "model": "fluorescentthings:block/pedestal",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "fluorescentthings:block/pedestal",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "fluorescentthings:block/pedestal",
+      "y": 270
+    }
+  }
+}

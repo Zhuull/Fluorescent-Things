@@ -1,4 +1,4 @@
-// 1.21.4	2026-05-16T18:30:56.2874104	Loot Tables
+// 1.21.4	2026-05-17T02:33:27.5161179	Loot Tables
 782335944273f937a227dba774ec91eb9e89afe9 data/fluorescentthings/loot_table/blocks/advanced_photonfarm_lens.json
 ef2a5b1fe4c8f2d9bba91f4fd70619890f264923 data/fluorescentthings/loot_table/blocks/agrellite_block.json
 6aab7526afb8229f25a1ff2d4da17f191d97b4fb data/fluorescentthings/loot_table/blocks/agrellite_door.json
@@ -58,6 +58,7 @@ fd331c749333b6a3e10fe1489a21b983234e322c data/fluorescentthings/loot_table/block
 8f20380a499930e02e961c25bc22d66c32557936 data/fluorescentthings/loot_table/blocks/fluorescent_wood_pressure_plate.json
 e2713ae9dcad040d37b71861cb2d3a1f495a70c1 data/fluorescentthings/loot_table/blocks/fluorescent_wood_slab.json
 2a0cdad24f53b3f5bb329c16184e80f9f64fa2ee data/fluorescentthings/loot_table/blocks/fluorescent_wood_stairs.json
+2f03ce93cb27ac0f2dd6de099fd441e0e1147c46 data/fluorescentthings/loot_table/blocks/pedestal.json
 3e54b0ba19b563f95fe2890957d5fcbee38d20bc data/fluorescentthings/loot_table/blocks/photonfarm_lens.json
 cdef0ef113e9a1023afdd3eae745126dfcdbb333 data/fluorescentthings/loot_table/blocks/rainbow_fluorite_block.json
 5562dbd9e963db0e7146145c5fa58e2b2d47cfdf data/fluorescentthings/loot_table/blocks/scheelite_block.json

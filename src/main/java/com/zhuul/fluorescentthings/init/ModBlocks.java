@@ -10,6 +10,7 @@ import com.zhuul.fluorescentthings.blocks.functional.*;
 import com.zhuul.fluorescentthings.blocks.functional.lens.AdvancedLensBlock;
 import com.zhuul.fluorescentthings.blocks.functional.lens.AutoAdvancedLensBlock;
 import com.zhuul.fluorescentthings.blocks.functional.lens.LensBlock;
+import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.DeepslateMineralOreBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.FluonetheriteBlockBlock;
 import com.zhuul.fluorescentthings.blocks.ingredients.MineralBlockBlock;
@@ -130,9 +131,11 @@ public class ModBlocks {
     public static final DeferredBlock<IronBarsBlock> AGRELLITE_FLUORESCENT_GLASS_PANE = register("agrellite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_PINK, p));
     public static final DeferredBlock<IronBarsBlock> WERNERITE_FLUORESCENT_GLASS_PANE = register("wernerite_fluorescent_glass_pane", p -> new FluorescentGlassPaneBlock(MapColor.COLOR_YELLOW, p));
 
+    // FUNCTIONAL
     public static final DeferredBlock<Block> PHOTONFARM_LENS = register("photonfarm_lens", LensBlock::new);
     public static final DeferredBlock<Block> ADVANCED_PHOTONFARM_LENS = register("advanced_photonfarm_lens", AdvancedLensBlock::new);
     public static final DeferredBlock<Block> AUTO_ADVANCED_PHOTONFARM_LENS = register("auto_advanced_photonfarm_lens", AutoAdvancedLensBlock::new);
+    public static final DeferredBlock<Block> PEDESTAL = register("pedestal", PedestalBlock::new);
 
     // OTHERS - Torches use StandingAndWallBlockItem, so we register blocks without items
     public static final DeferredBlock<Block> FLUORESCENT_TORCH = registerWithoutItem("fluorescent_torch", FluorescentTorchBlock::new);
