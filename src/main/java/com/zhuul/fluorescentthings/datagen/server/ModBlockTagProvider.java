@@ -60,7 +60,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUONETHERITE_BLOCK.get(),
                 ModBlocks.PHOTONFARM_LENS.get(),
                 ModBlocks.ADVANCED_PHOTONFARM_LENS.get(),
-                ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get()
+                ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get(),
+                ModBlocks.PEDESTAL.get()
         );
         tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ModBlocks.FLUORESCENT_WOOD.get(),

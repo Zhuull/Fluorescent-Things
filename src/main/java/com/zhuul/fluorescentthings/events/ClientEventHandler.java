@@ -1,10 +1,10 @@
 package com.zhuul.fluorescentthings.events;
 
 import com.mojang.blaze3d.shaders.FogShape;
+import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntityRenderer;
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
-import com.zhuul.fluorescentthings.init.ModEntities;
-import com.zhuul.fluorescentthings.init.ModFluids;
+import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.particle.MineralParticles;
 import com.zhuul.fluorescentthings.particle.ModParticles;
 import com.zhuul.fluorescentthings.utils.MineralColor;
@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -23,8 +24,6 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.init.ModBlocks;
-import com.zhuul.fluorescentthings.init.ModItems;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -175,5 +174,10 @@ public class ClientEventHandler {
         event.registerSpriteSet(ModParticles.SCHEELITE.get(), MineralParticles.Provider::new);
         event.registerSpriteSet(ModParticles.AGRELLITE.get(), MineralParticles.Provider::new);
         event.registerSpriteSet(ModParticles.FLUONETHERITE.get(), MineralParticles.Provider::new);
+    }
+
+    @SubscribeEvent
+    public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL_BLOCK_ENTITY.get(), PedestalBlockEntityRenderer::new);
     }
 }

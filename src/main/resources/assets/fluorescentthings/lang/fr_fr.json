@@ -330,7 +330,11 @@
   "jade.fluorescentthings.lens.crop_detected": "✓ Culture détectée",
   "jade.fluorescentthings.lens.no_crop": "✗ Aucune culture détectée",
   "jade.fluorescentthings.lens.efficiency": "Efficacité lumineuse : %s%%",
-  "config.jade.plugin_fluorescentthings.lens_block" : "Information du block inférieur",
+  "config.jade.plugin_fluorescentthings.lens_block" : "Information du bloc inférieur",
+  "jade.fluorescentthings.pedestal.contains": "Contains : ",
+  "jade.fluorescentthings.pedestal.item_detected": "Contains an item",
+  "jade.fluorescentthings.pedestal.no_item": "Does not contains any item",
+  "config.jade.plugin_fluorescentthings.pedestal": "Information du bloc contenu dans le piedestal",
 
   "subtitles.fluorescentthings.chisel_use": "Burin utilisé",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

@@ -330,6 +330,10 @@
   "jade.fluorescentthings.lens.no_crop": "✗ No crop detected",
   "jade.fluorescentthings.lens.efficiency": "Light efficiency: %s%%",
   "config.jade.plugin_fluorescentthings.lens_block" : "Below block information",
+  "jade.fluorescentthings.pedestal.contains": "Contains : ",
+  "jade.fluorescentthings.pedestal.item_detected": "Contains an item",
+  "jade.fluorescentthings.pedestal.no_item": "Does not contains any item",
+  "config.jade.plugin_fluorescentthings.pedestal": "Pedestal bloc information",
 
   "subtitles.fluorescentthings.chisel_use" : "Chisel Used",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

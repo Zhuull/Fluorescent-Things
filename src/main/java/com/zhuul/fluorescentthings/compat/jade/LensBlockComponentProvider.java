@@ -28,20 +28,18 @@ public enum LensBlockComponentProvider implements IBlockComponentProvider, IServ
             boolean cropDetected = serverData.getBoolean("CropDetected");
             float efficiency = serverData.getFloat("CurrentEfficiency");
 
-            boolean iconFound = false;
             if (cropDetected) {
+                boolean iconFound = false;
                 if (serverData.contains("DetectedCropId")) { // Display crop item icon if available
                     String cropId = serverData.getString("DetectedCropId");
                     try {
                         Block block = BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(cropId));
-                        if (block != null) {
-                            ItemStack blockItem = new ItemStack(block.asItem());
-                            if (!blockItem.isEmpty()) {
-                                iconFound = true;
-                                tooltip.add(IElementHelper.get().item(blockItem, 0.5f));
-                                tooltip.append(IElementHelper.get().spacer(1,1));
-                                tooltip.append(Component.translatable("jade.fluorescentthings.lens.crop_detected").withStyle(ChatFormatting.GREEN));
-                            }
+                        ItemStack blockItem = new ItemStack(block.asItem());
+                        if (!blockItem.isEmpty()) {
+                            iconFound = true;
+                            tooltip.add(IElementHelper.get().item(blockItem, 0.5f));
+                            tooltip.append(IElementHelper.get().spacer(1,1));
+                            tooltip.append(Component.translatable("jade.fluorescentthings.lens.crop_detected").withStyle(ChatFormatting.GREEN));
                         }
                     } catch (Exception e) {
                         // Skip if invalid block ID
