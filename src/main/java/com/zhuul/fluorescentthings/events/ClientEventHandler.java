@@ -4,6 +4,8 @@ import com.mojang.blaze3d.shaders.FogShape;
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntityRenderer;
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
+import com.zhuul.fluorescentthings.gui.ModMenuTypes;
+import com.zhuul.fluorescentthings.gui.screen.PedestalScreen;
 import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.particle.MineralParticles;
 import com.zhuul.fluorescentthings.particle.ModParticles;
@@ -15,8 +17,7 @@ import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector4f;
@@ -32,8 +33,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -179,5 +178,10 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL_BLOCK_ENTITY.get(), PedestalBlockEntityRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenuTypes.PEDESTAL_MENU.get(), PedestalScreen::new);
     }
 }

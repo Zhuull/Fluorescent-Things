@@ -241,6 +241,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('h', Items.CHEST)
                 .unlockedBy("has_advanced_photonfarm_lens", has(ModBlocks.ADVANCED_PHOTONFARM_LENS)).save(output);
 
+        //pedestal
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.PEDESTAL.get())
+                .pattern("AbS")
+                .pattern(" b ")
+                .pattern("WbG")
+                .define('A', ModItems.AUTUNITE_GEM.get())
+                .define('S', ModItems.SCHEELITE_GEM.get())
+                .define('W', ModItems.WERNERITE_GEM.get())
+                .define('G', ModItems.AGRELLITE_GEM.get())
+                .define('b', Items.STONE_BRICKS)
+                .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
+
         //glass
         createGlassRecipes(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModItems.AUTUNITE_DUST.get());
         createGlassRecipes(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), ModItems.SCHEELITE_DUST.get());

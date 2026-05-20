@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "fluorescentthings:autunite_gem",
+    "G": "fluorescentthings:agrellite_gem",
+    "S": "fluorescentthings:scheelite_gem",
+    "W": "fluorescentthings:wernerite_gem",
+    "b": "minecraft:stone_bricks"
+  },
+  "pattern": [
+    "AbS",
+    " b ",
+    "WbG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:pedestal"
+  }
+}

@@ -102,7 +102,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_BRICKS.get(),
                 ModBlocks.FLUORESCENT_BRICK_STAIRS.get(),
                 ModBlocks.FLUORESCENT_BRICK_SLAB.get(),
-                ModBlocks.FLUORESCENT_BRICK_WALL.get()
+                ModBlocks.FLUORESCENT_BRICK_WALL.get(),
+                ModBlocks.PEDESTAL.get()
         );
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 ModBlocks.AUTUNITE_ORE.get(),
@@ -165,7 +166,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.WOODEN_FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.PLANKS).add(ModBlocks.FLUORESCENT_PLANKS.get());
-        tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get(),ModBlocks.FLUORESCENT_LOG.get());
+        tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get(), ModBlocks.FLUORESCENT_LOG.get());
         tag(Tags.Blocks.STRIPPED_LOGS).add(
                 ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),
                 ModBlocks.FLUORESCENT_STRIPPED_LOG.get()
@@ -266,5 +267,18 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.BEE_GROWABLES).add(
                 ModBlocks.FLUORESCENT_BERRY_BUSH.get()
         );
+
+        tag(ModTags.Blocks.PEDESTALS).add(
+                ModBlocks.PEDESTAL.get()
+        );
+        tag(ModTags.Blocks.LENS).add(
+                ModBlocks.PHOTONFARM_LENS.get(),
+                ModBlocks.ADVANCED_PHOTONFARM_LENS.get(),
+                ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get()
+        );
+        tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).addTags(ModTags.Blocks.PEDESTALS, ModTags.Blocks.LENS);
+        tag(BlockTags.FEATURES_CANNOT_REPLACE).addTags(ModTags.Blocks.PEDESTALS, ModTags.Blocks.LENS);
+        tag(BlockTags.DRAGON_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
+        tag(BlockTags.WITHER_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
     }
 }

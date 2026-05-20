@@ -17,6 +17,7 @@
     "fluorescentthings:fluorescent_bricks",
     "fluorescentthings:fluorescent_brick_stairs",
     "fluorescentthings:fluorescent_brick_slab",
-    "fluorescentthings:fluorescent_brick_wall"
+    "fluorescentthings:fluorescent_brick_wall",
+    "fluorescentthings:pedestal"
   ]
 }

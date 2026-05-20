@@ -565,5 +565,14 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.PAXELS)
                 .addTag(ModTags.Items.SHAXES)
                 .addTag(ModTags.Items.PICKAXE_PLUS);
+
+        tag(ModTags.Items.PEDESTALS).add(
+                ModBlocks.PEDESTAL.asItem()
+        );
+        tag(ModTags.Items.LENS).add(
+                ModBlocks.PHOTONFARM_LENS.asItem(),
+                ModBlocks.ADVANCED_PHOTONFARM_LENS.asItem(),
+                ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.asItem()
+        );
     }
 }

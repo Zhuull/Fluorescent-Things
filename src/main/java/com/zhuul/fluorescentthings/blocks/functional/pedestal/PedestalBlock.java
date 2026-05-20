@@ -2,12 +2,13 @@ package com.zhuul.fluorescentthings.blocks.functional.pedestal;
 
 import com.mojang.serialization.MapCodec;
 import com.zhuul.fluorescentthings.Config;
-import com.zhuul.fluorescentthings.blocks.functional.lens.BaseLensBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -85,10 +86,19 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestalBlockEntity) {
+
+            // open block entity menu on shift+right Click
+            if (player.isCrouching()) {
+                if (!level.isClientSide()) {
+                    player.openMenu(new SimpleMenuProvider(pedestalBlockEntity, Component.translatable("block.fluorescentthings.pedestal")), pos);
+                }
+                return InteractionResult.SUCCESS;
+            }
+
             if (pedestalBlockEntity.inventory.getStackInSlot(0).isEmpty() && !stack.isEmpty()) {
                 // pourquoi ne pas utiliser le retour de la fonction insertItem ici pour vérifier si le stack a pu être inséré ?
                 pedestalBlockEntity.inventory.insertItem(0, stack.copy(), false);
-                // ici on ne vérifie pas et on shrink le stack de 1 mais il peut y avoir eu un problème à la ligne précédente
+                // ici on ne vérifie pas et on shrink le stack de 1 mais il pourrait y avoir eu un problème à la ligne précédente ??
                 stack.shrink(1);
                 level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
             } else if (!pedestalBlockEntity.inventory.getStackInSlot(0).isEmpty() && !stack.isEmpty()) {
@@ -106,6 +116,7 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
                 pedestalBlockEntity.clearContents();
                 level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
             }
+
         }
 
         return InteractionResult.SUCCESS;
@@ -121,7 +132,7 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     @Override
     protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestalBlockEntity) {
-            return pedestalBlockEntity.inventory.getStackInSlot(0).isEmpty()? 0 : 15;
+            return pedestalBlockEntity.inventory.getStackInSlot(0).isEmpty() ? 0 : 15;
         }
         return 0;
     }

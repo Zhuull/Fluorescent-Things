@@ -1,15 +1,21 @@
 package com.zhuul.fluorescentthings.blocks.functional.pedestal;
 
+import com.zhuul.fluorescentthings.gui.screen.PedestalMenu;
 import com.zhuul.fluorescentthings.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,13 +23,13 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;;
 
-public class PedestalBlockEntity extends BlockEntity {
+public class PedestalBlockEntity extends BlockEntity implements MenuProvider {
 
     // Inventory of the pedestal
     public final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
-        protected int getStackLimit(int slot, ItemStack stack) {
-            return 1; //how many item per slot
+        public int getSlotLimit(int slot) {
+            return 1; // one item per slot — consulted by both insertItem and SlotItemHandler#getMaxStackSize
         }
 
         @Override
@@ -72,6 +78,7 @@ public class PedestalBlockEntity extends BlockEntity {
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
     }
 
+    // ==================== Synchronisation methods ====================
     @Nullable
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
@@ -81,6 +88,18 @@ public class PedestalBlockEntity extends BlockEntity {
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
         return saveWithoutMetadata(pRegistries);
+    }
+
+// ==================== MenuProvider ====================
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.fluorescentthings.pedestal");
+    }
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new PedestalMenu(containerId, playerInventory, this);
     }
 
 // ==================== Getters for Jade Integration ====================

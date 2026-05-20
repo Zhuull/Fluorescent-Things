@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings;
 
+import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.loot.ModLootConditions;
 import com.zhuul.fluorescentthings.loot.ModLootModifiers;
@@ -58,6 +59,7 @@ public class FluorescentThings {
         ModParticles.register(modEventBus);
         ModLootModifiers.register(modEventBus);
         ModLootConditions.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.

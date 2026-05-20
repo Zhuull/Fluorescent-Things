@@ -6,7 +6,7 @@ bin
 .classpath
 .project
 
-# idea
+# IDE
 out
 *.ipr
 *.iws
@@ -14,6 +14,7 @@ out
 .idea
 .vscode
 .cursor
+.claude
 
 # gradle
 build
@@ -24,6 +25,8 @@ eclipse
 run
 runs
 run-data
+
+ src/generated/resources/.cache
 
 repo
 
