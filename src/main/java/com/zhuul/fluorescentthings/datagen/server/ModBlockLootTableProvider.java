@@ -95,6 +95,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get());
 
         dropSelf(ModBlocks.PEDESTAL.get());
+        dropSelf(ModBlocks.PULVERIZER.get());
 
         dropSelf(ModBlocks.FLUORESCENT_BRICK_WALL.get());
         dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());

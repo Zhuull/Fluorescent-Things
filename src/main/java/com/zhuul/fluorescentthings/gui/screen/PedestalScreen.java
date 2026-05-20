@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class PedestalScreen extends AbstractContainerScreen<PedestalMenu> {
-    public static final ResourceLocation GUI_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/gui/pedestal/pedestal_gui.png");
+    public static final ResourceLocation GUI_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/gui/pedestal_gui.png");
 
     public PedestalScreen(PedestalMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);

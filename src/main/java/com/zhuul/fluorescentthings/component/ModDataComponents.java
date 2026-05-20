@@ -26,10 +26,10 @@ public class ModDataComponents {
             builder -> builder.persistent(BlockState.CODEC)
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LAST_KNIFE_USE = register(
-            "last_knife_use",
-            builder -> builder.persistent(Codec.INT)
-    );
+//    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LAST_KNIFE_USE = register(
+//            "last_knife_use",
+//            builder -> builder.persistent(Codec.INT)
+//    );
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return DATA_COMPONENT_TYPES.register(name, () -> builderOperator.apply(DataComponentType.builder()).build());

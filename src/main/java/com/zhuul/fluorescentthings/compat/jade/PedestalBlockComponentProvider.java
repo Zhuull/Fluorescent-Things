@@ -58,7 +58,7 @@ public enum PedestalBlockComponentProvider implements IBlockComponentProvider, I
             data.putBoolean("HasItem", pedestalBlockEntity.hasItem());
 
             // Get item ID (ResourceLocation as String)
-            String itemId = pedestalBlockEntity.getItemIdInInventory();
+            String itemId = pedestalBlockEntity.getItemIdInInventory(0);
             if (itemId != null) {
                 data.putString("ItemId", itemId);
             }

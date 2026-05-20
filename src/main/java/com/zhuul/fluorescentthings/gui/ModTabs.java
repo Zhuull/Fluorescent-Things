@@ -115,7 +115,8 @@ public class ModTabs {
             ModBlocks.PHOTONFARM_LENS,
             ModBlocks.ADVANCED_PHOTONFARM_LENS,
             ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS,
-            ModBlocks.PEDESTAL
+            ModBlocks.PEDESTAL,
+            ModBlocks.PULVERIZER
     );
 
     private static final List<ItemLike> REDSTONE_BLOCKS_LIST = List.of(

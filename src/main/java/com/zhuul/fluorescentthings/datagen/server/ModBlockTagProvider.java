@@ -271,13 +271,19 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.PEDESTALS).add(
                 ModBlocks.PEDESTAL.get()
         );
+
+        tag(ModTags.Blocks.MACHINES).addTag(ModTags.Blocks.LENS).add(
+                ModBlocks.PEDESTAL.get(),
+                ModBlocks.PULVERIZER.get()
+        );
+
         tag(ModTags.Blocks.LENS).add(
                 ModBlocks.PHOTONFARM_LENS.get(),
                 ModBlocks.ADVANCED_PHOTONFARM_LENS.get(),
                 ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.get()
         );
-        tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).addTags(ModTags.Blocks.PEDESTALS, ModTags.Blocks.LENS);
-        tag(BlockTags.FEATURES_CANNOT_REPLACE).addTags(ModTags.Blocks.PEDESTALS, ModTags.Blocks.LENS);
+        tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).addTag(ModTags.Blocks.MACHINES);
+        tag(BlockTags.FEATURES_CANNOT_REPLACE).addTag(ModTags.Blocks.MACHINES);
         tag(BlockTags.DRAGON_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
         tag(BlockTags.WITHER_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
     }

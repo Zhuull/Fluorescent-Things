@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.gui;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.gui.screen.PedestalMenu;
+import com.zhuul.fluorescentthings.gui.screen.PulverizerMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -15,6 +16,7 @@ public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, FluorescentThings.MOD_ID);
 
     public static final DeferredHolder<MenuType<?>, MenuType<PedestalMenu>> PEDESTAL_MENU = registerMenu("pedestal_menu", PedestalMenu::new);
+    public static final DeferredHolder<MenuType<?>, MenuType<PulverizerMenu>> PULVERIZER_MENU = registerMenu("pulverizer_menu", PulverizerMenu::new);
 
     private static <T extends AbstractContainerMenu>DeferredHolder<MenuType<?>, MenuType<T>> registerMenu(String name, IContainerFactory<T> factory){
         return  MENUS.register(name, () -> IMenuTypeExtension.create(factory));

@@ -6,6 +6,7 @@ import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.gui.screen.PedestalScreen;
+import com.zhuul.fluorescentthings.gui.screen.PulverizerScreen;
 import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.particle.MineralParticles;
 import com.zhuul.fluorescentthings.particle.ModParticles;
@@ -183,5 +184,6 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.PEDESTAL_MENU.get(), PedestalScreen::new);
+        event.register(ModMenuTypes.PULVERIZER_MENU.get(), PulverizerScreen::new);
     }
 }

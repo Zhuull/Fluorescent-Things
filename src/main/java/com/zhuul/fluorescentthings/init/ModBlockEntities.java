@@ -6,6 +6,7 @@ import com.zhuul.fluorescentthings.blocks.functional.lens.AdvancedLensBlockEntit
 import com.zhuul.fluorescentthings.blocks.functional.lens.AutoAdvancedLensBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.lens.LensBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntity;
+import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -37,6 +38,9 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<PedestalBlockEntity>> PEDESTAL_BLOCK_ENTITY = BLOCK_ENTITIES.register("pedestal_block_entity",
             () -> new BlockEntityType<>(PedestalBlockEntity::new, ModBlocks.PEDESTAL.get())
+    );
+    public static final Supplier<BlockEntityType<PulverizerBlockEntity>> PULVERIZER_BLOCK_ENTITY = BLOCK_ENTITIES.register("pulverizer_block_entity",
+            () -> new BlockEntityType<>(PulverizerBlockEntity::new, ModBlocks.PULVERIZER.get())
     );
 
     public static void register(IEventBus eventBus) {

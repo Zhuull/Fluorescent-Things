@@ -313,7 +313,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .addTag(ModTags.Items.MINERAL_KNIFE)
                 .addTag(ModTags.Items.HAMMERS)
-                .add(ModItems.FLUORESCENT_BOW.get(),ModItems.FLUONETHERITE_HAMMER.get());
+                .add(ModItems.FLUORESCENT_BOW.get(), ModItems.FLUONETHERITE_HAMMER.get());
         tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.VANISHING_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
@@ -568,6 +568,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ModTags.Items.PEDESTALS).add(
                 ModBlocks.PEDESTAL.asItem()
+        );
+        tag(ModTags.Items.MACHINES).addTag(ModTags.Items.LENS).add(
+                ModBlocks.PEDESTAL.asItem(),
+                ModBlocks.PULVERIZER.asItem()
         );
         tag(ModTags.Items.LENS).add(
                 ModBlocks.PHOTONFARM_LENS.asItem(),

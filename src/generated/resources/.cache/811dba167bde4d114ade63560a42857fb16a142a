@@ -1,4 +1,4 @@
-// 1.21.4	2026-05-19T01:14:48.1911881	Tags for minecraft:block mod id fluorescentthings
+// 1.21.4	2026-05-21T01:10:09.374824	Tags for minecraft:block mod id fluorescentthings
 30bf0df88fdfd72d39f8db4a2b980b1922e49bc5 data/c/tags/block/dyed.json
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks.json
 ab613a9bfa997211b113f14d46ca311142d64631 data/c/tags/block/glass_blocks/cheap.json
@@ -7,13 +7,14 @@ abd0a00b2789d8083ffb5a0cc13c0308cf08ed3b data/c/tags/block/glass_panes.json
 d30eaabd7b9c781bfd46b363d8d348bdfa06b22a data/c/tags/block/ores_in_ground/deepslate.json
 912992b9ab071f41ec622aad8ebc8d97dd1adf07 data/c/tags/block/ores_in_ground/netherrack.json
 912992b9ab071f41ec622aad8ebc8d97dd1adf07 data/c/tags/block/ores_in_ground/stone.json
-d28ecaed6e58858cc5ad99dd531639d5796615e4 data/c/tags/block/relocation_not_supported.json
+d8a30e19501b01288c54b5bb89375b0671b3bc59 data/c/tags/block/relocation_not_supported.json
 3fd7dcf970d8c206a582f2c873288f3676b4ba65 data/c/tags/block/storage_blocks.json
 bc560ff0f456c7907091b474a421e66680925b4b data/c/tags/block/stripped_logs.json
 c209c47aee58fae1993695201c80e863ffe5a056 data/fluorescentthings/tags/block/fluorescent_logs.json
 b95fa1ef53cad3380a5b942b61f4444a49b250c1 data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool_diamond_tier.json
 935882290a62c988e3fb8110bc0c2d56e88892dd data/fluorescentthings/tags/block/incorrect_for_fluorescent_tool_iron_tier.json
 e1d20b55915b470f80bba6e1353f48311de9b123 data/fluorescentthings/tags/block/lens.json
+4bc3e69b00f758c725bc29e3dddde34598a913bc data/fluorescentthings/tags/block/machines.json
 a249c46329a41538f49a564e1f14338aaf1be5a0 data/fluorescentthings/tags/block/needs_fluorescent_tool_diamond_tier.json
 32b13946c4cd1f944b029659ccce5fcb2adad4ff data/fluorescentthings/tags/block/needs_fluorescent_tool_iron_tier.json
 344321fb0dd3b43c806c26aca0114729a70212c5 data/fluorescentthings/tags/block/pedestals.json
@@ -24,7 +25,7 @@ ba68a014211b0c05840bdbea1ea17f40cf6907e8 data/minecraft/tags/block/bee_growables
 a05812ed129f6ef51b3be75d52240a3d46df15b7 data/minecraft/tags/block/dragon_immune.json
 26e4310f051420029d0a6411171eee1a13a94e45 data/minecraft/tags/block/enderman_holdable.json
 ba68a014211b0c05840bdbea1ea17f40cf6907e8 data/minecraft/tags/block/fall_damage_resetting.json
-d28ecaed6e58858cc5ad99dd531639d5796615e4 data/minecraft/tags/block/features_cannot_replace.json
+d8a30e19501b01288c54b5bb89375b0671b3bc59 data/minecraft/tags/block/features_cannot_replace.json
 340c3afcc4e88f56a438a5907a5518727995441d data/minecraft/tags/block/fences.json
 6749e37bd192d191dbc03b51a21176f6abeda0ad data/minecraft/tags/block/fence_gates.json
 f170709e2aa122f4b21976d95c683e058bdb1d62 data/minecraft/tags/block/leaves.json

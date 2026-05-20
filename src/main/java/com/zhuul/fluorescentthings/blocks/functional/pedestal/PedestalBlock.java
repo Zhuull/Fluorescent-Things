@@ -31,7 +31,9 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     public static final MapCodec<PedestalBlock> CODEC = simpleCodec(PedestalBlock::new);
 
     public PedestalBlock(Properties properties) {
-        super(properties.requiresCorrectToolForDrops());
+        super(properties
+                .requiresCorrectToolForDrops()
+        );
     }
 
     @Override
