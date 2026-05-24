@@ -216,7 +216,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_WERNERITE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.RAINBOW_FLUORITE_BLOCK.get());
 
-        blockModels.createTrivialCube(ModBlocks.PULVERIZER.get());
+        blockModels.createFurnace(ModBlocks.PULVERIZER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
 
         blockModels.createTrivialBlock(ModBlocks.FLUORESCENT_MELON.get(), TexturedModel.COLUMN);
         blockModels.createStems(ModBlocks.FLUORESCENT_MELON_STEM.get(), ModBlocks.FLUORESCENT_ATTACHED_MELON_STEM.get());

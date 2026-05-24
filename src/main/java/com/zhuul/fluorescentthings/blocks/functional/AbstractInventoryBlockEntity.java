@@ -21,9 +21,11 @@ import org.jetbrains.annotations.Nullable;
 public abstract class AbstractInventoryBlockEntity extends BlockEntity implements MenuProvider {
 
     public final ItemStackHandler inventory;
+    private final int expectedSlots;
 
     protected AbstractInventoryBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, int slots) {
         super(type, pos, blockState);
+        this.expectedSlots = slots;
         this.inventory = new ItemStackHandler(slots) {
             @Override
             public int getSlotLimit(int slot) {
@@ -31,10 +33,16 @@ public abstract class AbstractInventoryBlockEntity extends BlockEntity implement
             }
 
             @Override
+            public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+                return AbstractInventoryBlockEntity.this.isItemValid(slot, stack);
+            }
+
+            @Override
             protected void onContentsChanged(int slot) {
                 setChanged();
                 if (level != null && !level.isClientSide()) {
                     level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+                    level.invalidateCapabilities(getBlockPos());
                 }
             }
         };
@@ -42,6 +50,10 @@ public abstract class AbstractInventoryBlockEntity extends BlockEntity implement
 
     protected int getSlotLimit(int slot) {
         return 64;
+    }
+
+    protected boolean isItemValid(int slot, ItemStack stack) {
+        return true;
     }
 
     public void drops() {
@@ -64,6 +76,9 @@ public abstract class AbstractInventoryBlockEntity extends BlockEntity implement
     protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
+        if(inventory.getSlots() != expectedSlots){
+            inventory.setSize(expectedSlots);
+        }
         loadExtra(tag, registries);
     }
 

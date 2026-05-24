@@ -253,6 +253,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('b', Items.STONE_BRICKS)
                 .unlockedBy("has_mineral_gem", has(ModTags.Items.MINERAL_GEM)).save(output);
 
+        //pulverizer
+        shaped(RecipeCategory.MISC, ModBlocks.PULVERIZER.get())
+                .pattern("iFi")
+                .pattern("wPw")
+                .pattern("sAs")
+                .define('i', Items.IRON_INGOT)
+                .define('F', Items.FLINT)
+                .define('w', ModItems.WERNERITE_GEM.get())
+                .define('P', Items.PISTON)
+                .define('s', Items.STONE)
+                .define('A', ModItems.AUTUNITE_GEM.get())
+                .unlockedBy("has_wernerite_gem", has(ModItems.WERNERITE_GEM)).save(output);
+
         //glass
         createGlassRecipes(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModItems.AUTUNITE_DUST.get());
         createGlassRecipes(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), ModItems.SCHEELITE_DUST.get());

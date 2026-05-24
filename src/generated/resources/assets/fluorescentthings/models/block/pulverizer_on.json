@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "fluorescentthings:block/pulverizer_front_on",
+    "side": "fluorescentthings:block/pulverizer_side",
+    "top": "fluorescentthings:block/pulverizer_top"
+  }
+}

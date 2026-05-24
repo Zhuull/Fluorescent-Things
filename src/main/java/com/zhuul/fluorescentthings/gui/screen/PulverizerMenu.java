@@ -5,13 +5,17 @@ import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity> {
 
-    public static final int PULVERIZER_SLOTS = 2;
+    public static final int PULVERIZER_SLOTS = 3;
 
     public final ContainerData data;
 
@@ -22,13 +26,14 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
     }
 
     public PulverizerMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
-        this(containerId, inventory, (PulverizerBlockEntity) inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(PULVERIZER_SLOTS));
+        this(containerId, inventory, (PulverizerBlockEntity) inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(PulverizerBlockEntity.DATA_SLOTS));
     }
 
     @Override
     protected void addContainerSlots() {
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, 0, 54, 34));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, 1, 104, 34));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.INPUT_SLOT, 54, 34));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.OUTPUT_SLOT, 104, 34));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.ENERGY_SLOT, 137, 57));
     }
 
     public boolean isCrafting() {
@@ -39,5 +44,58 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
         int progress = this.data.get(PulverizerBlockEntity.DATA_PROGRESS_INDEX);
         int maxProgress = this.data.get(PulverizerBlockEntity.DATA_MAX_PROGRESS_INDEX);
         return maxProgress != 0 && progress != 0 ? progress * PulverizerScreen.ARROW_WIDTH / maxProgress : 0;
+    }
+
+    public int getScaledEnergy() {
+        int energy = this.data.get(PulverizerBlockEntity.DATA_ENERGY_INDEX);
+        int maxEnergy = this.data.get(PulverizerBlockEntity.DATA_MAX_ENERGY_INDEX);
+        return maxEnergy != 0 && energy != 0 ? energy * PulverizerScreen.ENERGY_HEIGHT / maxEnergy : 0;
+    }
+
+    public int getEnergy() {
+        return this.data.get(PulverizerBlockEntity.DATA_ENERGY_INDEX);
+    }
+
+    public int getMaxEnergy() {
+        return this.data.get(PulverizerBlockEntity.DATA_MAX_ENERGY_INDEX);
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        Slot sourceSlot = slots.get(index);
+        if (sourceSlot == null || !sourceSlot.hasItem()) return ItemStack.EMPTY;
+
+        ItemStack sourceStack = sourceSlot.getItem();
+        int containerFirst = getContainerFirstSlot();
+        int inputSlotIndex = containerFirst + PulverizerBlockEntity.INPUT_SLOT;
+        int energySlotIndex = containerFirst + PulverizerBlockEntity.ENERGY_SLOT;
+        int containerEnd = containerFirst + PULVERIZER_SLOTS;
+
+        if (index < containerFirst) { // vanilla slot clicked → move to container
+            // Handle item with energy capabilities
+            boolean isEnergyItem = sourceStack.getCapability(Capabilities.EnergyStorage.ITEM) != null;
+            int targetStart = isEnergyItem ? energySlotIndex : inputSlotIndex;
+            int targetEnd = targetStart + 1;
+
+            if (!moveItemStackTo(sourceStack, targetStart, targetEnd, false)) {
+                return ItemStack.EMPTY;
+            }
+
+        } else if (index < containerEnd) { // container slot clicked → move to vanilla
+            if (!moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT, containerFirst, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else {
+            System.out.println("Invalid slotIndex:" + index);
+            return ItemStack.EMPTY;
+        }
+
+        if (sourceStack.getCount() == 0) {
+            sourceSlot.set(ItemStack.EMPTY);
+        } else {
+            sourceSlot.setChanged();
+        }
+        sourceSlot.onTake(player, sourceStack);
+        return sourceStack.copy();
     }
 }

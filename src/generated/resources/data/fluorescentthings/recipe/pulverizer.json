@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "fluorescentthings:autunite_gem",
+    "F": "minecraft:flint",
+    "P": "minecraft:piston",
+    "c": "minecraft:cobblestone",
+    "i": "minecraft:iron_ingot",
+    "w": "fluorescentthings:wernerite_gem"
+  },
+  "pattern": [
+    "iFi",
+    "wPw",
+    "cAc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:pulverizer"
+  }
+}
