@@ -15,7 +15,7 @@ import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantmentEffects;
 import com.zhuul.fluorescentthings.gui.ModTabs;
 import com.zhuul.fluorescentthings.potion.ModPotions;
-import com.zhuul.fluorescentthings.recipe.ModRecipeSerializers;
+import com.zhuul.fluorescentthings.recipe.ModRecipes;
 import com.zhuul.fluorescentthings.sound.ModSounds;
 
 import net.neoforged.bus.api.IEventBus;
@@ -55,7 +55,7 @@ public class FluorescentThings {
         ModPotions.register(modEventBus);
         ModVillagers.register(modEventBus);
         ModEnchantmentEffects.register(modEventBus);
-        ModRecipeSerializers.register(modEventBus);
+        ModRecipes.register(modEventBus);
         ModParticles.register(modEventBus);
         ModLootModifiers.register(modEventBus);
         ModLootConditions.register(modEventBus);

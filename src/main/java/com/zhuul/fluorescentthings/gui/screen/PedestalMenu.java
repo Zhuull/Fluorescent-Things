@@ -11,14 +11,16 @@ public class PedestalMenu extends AbstractInventoryMenu<PedestalBlockEntity> {
 
     public static final int PEDESTAL_SLOTS = 1;
 
+    private static final Layout LAYOUT = Layout.DEFAULT
+            .withInventoryYPosition(58)
+            .withHotbarYPosition(116);
+
     public PedestalMenu(int containerId, Inventory inventory, PedestalBlockEntity blockEntity) {
-        super(ModMenuTypes.PEDESTAL_MENU.get(), containerId, inventory, blockEntity, ModBlocks.PEDESTAL.get(), PEDESTAL_SLOTS);
+        super(ModMenuTypes.PEDESTAL_MENU.get(), containerId, inventory, blockEntity, ModBlocks.PEDESTAL.get(), PEDESTAL_SLOTS, LAYOUT);
     }
 
     public PedestalMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
         this(containerId, inventory, (PedestalBlockEntity) inventory.player.level().getBlockEntity(extraData.readBlockPos()));
-        this.inventoryYPosition = 58;
-        this.hotbarYPosition = 116;
     }
 
     @Override

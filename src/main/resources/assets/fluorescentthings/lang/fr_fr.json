@@ -277,6 +277,14 @@
   "item.fluorescentthings.scheelite_pickovel": "Pickovel en scheelite",
   "item.fluorescentthings.agrellite_pickovel": "Pickovel en agrellite",
 
+  "item.fluorescentthings.pedestal": "Piedestal",
+  "item.fluorescentthings.pulverizer": "Pulveriseur",
+
+  "item.fluorescentthings.speed_upgrade": "Amélioration de vitesse",
+  "item.fluorescentthings.efficiency_upgrade": "Amélioration d'efficacité",
+  "item.fluorescentthings.capacity_upgrade": "Amélioration de capacité",
+  "item.fluorescentthings.redstone_upgrade": "Amélioration de Redstone",
+
   "item.fluorescentthings.fluorescent_smithing_template": "Modèle de parement fluorescent",
   "trim_pattern.fluorescentthings.fluorescent": "Parement d'armure fluorescent",
   "trim_material.fluorescentthings.autunite": "Matériau autunite",

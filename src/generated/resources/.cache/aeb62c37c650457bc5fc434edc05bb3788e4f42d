@@ -1,4 +1,4 @@
-// 1.21.4	2026-05-21T01:10:09.3768253	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2026-05-25T01:30:23.2368899	Tags for minecraft:item mod id fluorescentthings
 eb56bf26bdff7a9517c5c3c00f675ad437518d2f data/c/tags/item/crops.json
 30bf0df88fdfd72d39f8db4a2b980b1922e49bc5 data/c/tags/item/dyed.json
 1b749673b8e792b29ef934d3653a4d06fa591706 data/c/tags/item/enchantables.json
@@ -49,6 +49,7 @@ ac308b03897af39ef3328215dd235ccbedb1ee53 data/fluorescentthings/tags/item/quoll_
 40e59339040a7d722027e73f6baf4c42849c524e data/fluorescentthings/tags/item/shaxes.json
 d19cc08202950f7fc4ccffd1dfba027da946eb95 data/fluorescentthings/tags/item/skillful_enchantable.json
 be5d53feeb97f56436dfe0e84cc661aa9457df49 data/fluorescentthings/tags/item/transformable_items.json
+b7d489e0f90743a1260072a738c4e0a202dfba72 data/fluorescentthings/tags/item/upgrade.json
 dd3b0875cea704a0583ed379c541a298de03878b data/fluorescentthings/tags/item/warnerite_tool_materials.json
 4ff2fbea044f4bfe994df80468edfc1578046a9e data/minecraft/tags/item/axes.json
 e7fd53b7e29d5653795b7e96027d878b28a21306 data/minecraft/tags/item/beacon_payment_items.json

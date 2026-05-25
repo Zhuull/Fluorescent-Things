@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.events;
 
 import com.mojang.blaze3d.shaders.FogShape;
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntityRenderer;
+import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntityRenderer;
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
@@ -179,6 +180,7 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL_BLOCK_ENTITY.get(), PedestalBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), PulverizerBlockEntityRenderer::new);
     }
 
     @SubscribeEvent

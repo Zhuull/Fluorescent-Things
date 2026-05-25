@@ -4,7 +4,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -29,6 +34,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.SmokingRecipe;
@@ -75,6 +81,7 @@ public class ModRecipeProvider extends RecipeProvider {
         buildStoneCuttingRecipes();
         buildTrimRecipes();
         buildCombinedToolRecipes();
+        buildPulverizerRecipes();
     }
 
     private void buildShapedRecipes() {
@@ -134,14 +141,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_fluorescent_stone", has(ModBlocks.FLUORESCENT_STONE)).save(output, "fluorescentthings:fluorescent_bricks_crafting");
 
         //fluorescent_wood
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get(),3)
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_WOOD.get(), 3)
                 .pattern("LL")
                 .pattern("LL")
                 .define('L', ModBlocks.FLUORESCENT_LOG.get())
                 .unlockedBy("has_fluorescent_log", has(ModBlocks.FLUORESCENT_LOG)).save(output, "fluorescentthings:fluorescent_wood_crafting");
 
         //fluorescent_log
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(),3)
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORESCENT_STRIPPED_WOOD.get(), 3)
                 .pattern("LL")
                 .pattern("LL")
                 .define('L', ModBlocks.FLUORESCENT_STRIPPED_LOG.get())
@@ -716,7 +723,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Autunite combined tools
         createCombinedToolRecipes(
                 ModItems.AUTUNITE_PICKAXE.get(), ModItems.AUTUNITE_AXE.get(), ModItems.AUTUNITE_SHOVEL.get(),
-                ModItems.AUTUNITE_PAXEL.get(), ModItems.AUTUNITE_SHAXE.get(), 
+                ModItems.AUTUNITE_PAXEL.get(), ModItems.AUTUNITE_SHAXE.get(),
                 ModItems.AUTUNITE_PICKAXE_PLUS.get(), ModItems.AUTUNITE_PICKOVEL.get(),
                 "autunite"
         );
@@ -724,7 +731,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Wernerite combined tools
         createCombinedToolRecipes(
                 ModItems.WERNERITE_PICKAXE.get(), ModItems.WERNERITE_AXE.get(), ModItems.WERNERITE_SHOVEL.get(),
-                ModItems.WERNERITE_PAXEL.get(), ModItems.WERNERITE_SHAXE.get(), 
+                ModItems.WERNERITE_PAXEL.get(), ModItems.WERNERITE_SHAXE.get(),
                 ModItems.WERNERITE_PICKAXE_PLUS.get(), ModItems.WERNERITE_PICKOVEL.get(),
                 "wernerite"
         );
@@ -732,7 +739,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Scheelite combined tools
         createCombinedToolRecipes(
                 ModItems.SCHEELITE_PICKAXE.get(), ModItems.SCHEELITE_AXE.get(), ModItems.SCHEELITE_SHOVEL.get(),
-                ModItems.SCHEELITE_PAXEL.get(), ModItems.SCHEELITE_SHAXE.get(), 
+                ModItems.SCHEELITE_PAXEL.get(), ModItems.SCHEELITE_SHAXE.get(),
                 ModItems.SCHEELITE_PICKAXE_PLUS.get(), ModItems.SCHEELITE_PICKOVEL.get(),
                 "scheelite"
         );
@@ -740,12 +747,18 @@ public class ModRecipeProvider extends RecipeProvider {
         // Agrellite combined tools
         createCombinedToolRecipes(
                 ModItems.AGRELLITE_PICKAXE.get(), ModItems.AGRELLITE_AXE.get(), ModItems.AGRELLITE_SHOVEL.get(),
-                ModItems.AGRELLITE_PAXEL.get(), ModItems.AGRELLITE_SHAXE.get(), 
+                ModItems.AGRELLITE_PAXEL.get(), ModItems.AGRELLITE_SHAXE.get(),
                 ModItems.AGRELLITE_PICKAXE_PLUS.get(), ModItems.AGRELLITE_PICKOVEL.get(),
                 "agrellite"
         );
     }
 
+    protected void buildPulverizerRecipes() {
+        createPulverizerRecipe(ModItems.AUTUNITE_GEM.get(), 1, ModItems.AUTUNITE_DUST.get(), 3);
+        createPulverizerRecipe(ModItems.WERNERITE_GEM.get(), 1, ModItems.WERNERITE_DUST.get(), 3);
+        createPulverizerRecipe(ModItems.SCHEELITE_GEM.get(), 1, ModItems.SCHEELITE_DUST.get(), 3);
+        createPulverizerRecipe(ModItems.AGRELLITE_GEM.get(), 1, ModItems.AGRELLITE_DUST.get(), 3);
+    }
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
@@ -919,5 +932,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(shovel)
                 .unlockedBy("has_" + mineralName + "_pickaxe", has(pickaxe))
                 .save(output);
+    }
+
+    protected void createPulverizerRecipe(ItemLike ingredients, int ingredientsCount, ItemLike recipeOutput, int outputCount) {
+        String name = BuiltInRegistries.ITEM.getKey(recipeOutput.asItem()).getPath() + "_from_" + BuiltInRegistries.ITEM.getKey(ingredients.asItem()).getPath() + "_pulverizer";
+
+        PulverizerRecipe recipe = new PulverizerRecipe(SizedIngredient.of(ingredients, ingredientsCount), new ItemStack(recipeOutput, outputCount));
+
+        output.accept(ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name)), recipe, null);
     }
 }

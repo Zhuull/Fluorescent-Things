@@ -3,6 +3,7 @@ package com.zhuul.fluorescentthings.gui.screen;
 import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntity;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -15,12 +16,16 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity> {
 
-    public static final int PULVERIZER_SLOTS = 3;
+    public static final int PULVERIZER_SLOTS = 7;
 
     public final ContainerData data;
 
+    private static final Layout LAYOUT = Layout.DEFAULT
+            .withInventoryYPosition(89)
+            .withHotbarYPosition(147);
+
     public PulverizerMenu(int containerId, Inventory inventory, PulverizerBlockEntity blockEntity, ContainerData data) {
-        super(ModMenuTypes.PULVERIZER_MENU.get(), containerId, inventory, blockEntity, ModBlocks.PULVERIZER.get(), PULVERIZER_SLOTS);
+        super(ModMenuTypes.PULVERIZER_MENU.get(), containerId, inventory, blockEntity, ModBlocks.PULVERIZER.get(), PULVERIZER_SLOTS, LAYOUT);
         this.data = data;
         addDataSlots(data);
     }
@@ -31,9 +36,13 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
 
     @Override
     protected void addContainerSlots() {
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.INPUT_SLOT, 54, 34));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.OUTPUT_SLOT, 104, 34));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.INPUT_SLOT, 54, 29));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.OUTPUT_SLOT, 104, 29));
         this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.ENERGY_SLOT, 137, 57));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.SPEED_UPGRADE_SLOT, 8, 57));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.EFFICIENCY_UPGRADE_SLOT, 26, 57));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.CAPACITY_UPGRADE_SLOT, 44, 57));
+        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.REDSTONE_UPGRADE_SLOT, 62, 57));
     }
 
     public boolean isCrafting() {
@@ -69,18 +78,25 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
         int containerFirst = getContainerFirstSlot();
         int inputSlotIndex = containerFirst + PulverizerBlockEntity.INPUT_SLOT;
         int energySlotIndex = containerFirst + PulverizerBlockEntity.ENERGY_SLOT;
+        int upgradesStartSlotIndex = containerFirst + PulverizerBlockEntity.SPEED_UPGRADE_SLOT;
+        int upgradesEndSlotIndex = containerFirst + PulverizerBlockEntity.REDSTONE_UPGRADE_SLOT;
         int containerEnd = containerFirst + PULVERIZER_SLOTS;
 
         if (index < containerFirst) { // vanilla slot clicked → move to container
-            // Handle item with energy capabilities
-            boolean isEnergyItem = sourceStack.getCapability(Capabilities.EnergyStorage.ITEM) != null;
-            int targetStart = isEnergyItem ? energySlotIndex : inputSlotIndex;
-            int targetEnd = targetStart + 1;
+            // Handle upgrade items
+            if (sourceStack.is(ModTags.Items.UPGRADE)) {
+                if (!moveItemStackTo(sourceStack, upgradesStartSlotIndex, upgradesEndSlotIndex + 1, false)) {
+                    return ItemStack.EMPTY;
+                }
+            } else {
+                // Handle item with energy capabilities
+                boolean isEnergyItem = sourceStack.getCapability(Capabilities.EnergyStorage.ITEM) != null;
+                int targetStart = isEnergyItem ? energySlotIndex : inputSlotIndex;
 
-            if (!moveItemStackTo(sourceStack, targetStart, targetEnd, false)) {
-                return ItemStack.EMPTY;
+                if (!moveItemStackTo(sourceStack, targetStart, targetStart + 1, false)) {
+                    return ItemStack.EMPTY;
+                }
             }
-
         } else if (index < containerEnd) { // container slot clicked → move to vanilla
             if (!moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT, containerFirst, false)) {
                 return ItemStack.EMPTY;

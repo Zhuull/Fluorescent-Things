@@ -104,7 +104,7 @@ public class CombinedToolRecipe extends CustomRecipe {
     @Override
     @NotNull
     public RecipeSerializer<? extends CombinedToolRecipe> getSerializer() {
-        return ModRecipeSerializers.COMBINED_TOOL_SERIALIZER.get();
+        return ModRecipes.COMBINED_TOOL_SERIALIZER.get();
     }
 
     public Ingredient getIngredient1() {

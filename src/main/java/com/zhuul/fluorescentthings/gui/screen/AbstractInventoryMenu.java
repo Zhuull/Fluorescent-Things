@@ -25,30 +25,37 @@ public abstract class AbstractInventoryMenu<T extends AbstractInventoryBlockEnti
     public final Level level;
     private final Block block;
     private final int containerSlotCount;
+    private final Layout layout;
 
-    protected int slotSize = 18;
-    protected int screenPadding = 8;
-    protected int inventoryYPosition = 84;
-    protected int hotbarYPosition = 142;
+    /**
+     * Layout configuration for the menu (slot size, padding, vanilla inventory placement).
+     * Use {@link Layout#DEFAULT} as a base and chain {@code with*} methods to override only what you need.
+     */
+    public record Layout(int slotSize, int screenPadding, int inventoryYPosition, int hotbarYPosition) {
+        public static final Layout DEFAULT = new Layout(18, 8, 84, 142);
+
+        public Layout withSlotSize(int v)          { return new Layout(v, screenPadding, inventoryYPosition, hotbarYPosition); }
+        public Layout withScreenPadding(int v)     { return new Layout(slotSize, v, inventoryYPosition, hotbarYPosition); }
+        public Layout withInventoryYPosition(int v){ return new Layout(slotSize, screenPadding, v, hotbarYPosition); }
+        public Layout withHotbarYPosition(int v)   { return new Layout(slotSize, screenPadding, inventoryYPosition, v); }
+    }
 
     protected AbstractInventoryMenu(MenuType<?> menuType, int containerId, Inventory playerInventory, T blockEntity, Block block, int containerSlotCount) {
+        this(menuType, containerId, playerInventory, blockEntity, block, containerSlotCount, Layout.DEFAULT);
+    }
+
+    protected AbstractInventoryMenu(MenuType<?> menuType, int containerId, Inventory playerInventory, T blockEntity, Block block, int containerSlotCount, Layout layout) {
         super(menuType, containerId);
         this.blockEntity = blockEntity;
         this.level = playerInventory.player.level();
         this.block = block;
         this.containerSlotCount = containerSlotCount;
+        this.layout = layout;
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
         addContainerSlots();
     }
-
-    // ==================== Layout hooks (override per-screen if needed) ====================
-
-    protected int getSlotSize() { return slotSize; }
-    protected int getScreenPadding() { return screenPadding; }
-    protected int getInventoryYPosition() { return inventoryYPosition; }
-    protected int getHotbarYPosition() { return hotbarYPosition; }
 
     // ==================== Container-specific slots ====================
 
@@ -61,26 +68,20 @@ public abstract class AbstractInventoryMenu<T extends AbstractInventoryBlockEnti
     // ==================== Player inventory & hotbar ====================
 
     private void addPlayerInventory(Inventory playerInventory) {
-        int slotSize = getSlotSize();
-        int padding = getScreenPadding();
-        int yStart = getInventoryYPosition();
         for (int row = 0; row < PLAYER_INVENTORY_ROWS; row++) {
             for (int col = 0; col < PLAYER_INVENTORY_COLUMNS; col++) {
                 this.addSlot(new Slot(playerInventory,
                         col + (row * PLAYER_INVENTORY_COLUMNS) + PLAYER_HOTBAR_SLOTS,
-                        padding + (col * slotSize),
-                        yStart + (row * slotSize)
+                        layout.screenPadding + (col * layout.slotSize),
+                        layout.inventoryYPosition + (row * layout.slotSize)
                 ));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
-        int slotSize = getSlotSize();
-        int padding = getScreenPadding();
-        int y = getHotbarYPosition();
         for (int i = 0; i < PLAYER_HOTBAR_SLOTS; i++) {
-            this.addSlot(new Slot(playerInventory, i, padding + i * slotSize, y));
+            this.addSlot(new Slot(playerInventory, i, layout.screenPadding + i * layout.slotSize, layout.hotbarYPosition));
         }
     }
 

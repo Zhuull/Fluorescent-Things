@@ -578,5 +578,11 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.ADVANCED_PHOTONFARM_LENS.asItem(),
                 ModBlocks.AUTO_ADVANCED_PHOTONFARM_LENS.asItem()
         );
+        tag(ModTags.Items.UPGRADE).add(
+                ModItems.SPEED_UPGRADE.get(),
+                ModItems.EFFICIENCY_UPGRADE.get(),
+                ModItems.CAPACITY_UPGRADE.get(),
+                ModItems.REDSTONE_UPGRADE.get()
+        );
     }
 }

@@ -276,6 +276,14 @@
   "item.fluorescentthings.scheelite_pickovel": "Scheelite Pickovel",
   "item.fluorescentthings.agrellite_pickovel": "Agrellite Pickovel",
 
+  "item.fluorescentthings.pedestal": "Pedestal",
+  "item.fluorescentthings.pulverizer": "Pulverizer",
+
+  "item.fluorescentthings.speed_upgrade": "Speed upgrade",
+  "item.fluorescentthings.efficiency_upgrade": "Efficiency upgrade",
+  "item.fluorescentthings.capacity_upgrade": "Capacity upgrade",
+  "item.fluorescentthings.redstone_upgrade": "Redstone upgrade",
+
   "item.fluorescentthings.fluorescent_smithing_template": "Fluorescent Trim Template",
   "trim_pattern.fluorescentthings.fluorescent": "Fluorescent Armor Trim",
   "trim_material.fluorescentthings.autunite": "Autunite Material",

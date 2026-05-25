@@ -109,11 +109,11 @@ public class PulverizerBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        // Handle use of items that stores energy
+        // Let energy items handle the right-click themselves (their Item.useOn willsee our EnergyStorage.BLOCK capability and transfer their charge into us).
         ItemStack itemInHand = player.getItemInHand(hand);
         IEnergyStorage itemEnergy = itemInHand.getCapability(Capabilities.EnergyStorage.ITEM);
-        if(itemEnergy != null && !player.isShiftKeyDown()){
-            return InteractionResult.SUCCESS;
+        if (itemEnergy != null && !player.isShiftKeyDown() && itemEnergy.getEnergyStored() > 0) {
+            return InteractionResult.PASS; // Returning PASS allows the item's useOn to run after this.
         }
 
         // Open Menu

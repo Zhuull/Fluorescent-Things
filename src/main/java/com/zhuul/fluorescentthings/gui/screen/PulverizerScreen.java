@@ -14,7 +14,7 @@ public class PulverizerScreen extends AbstractContainerScreen<PulverizerMenu> {
     public static final ResourceLocation ENERGY_BAR_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/gui/energy_bar.png");
 
     private final int ARROW_X_POSITION = 73;
-    private final int ARROW_Y_POSITION = 35;
+    private final int ARROW_Y_POSITION = 30;
     public static final int ARROW_WIDTH = 24;
     public static final int ARROW_HEIGHT = 16;
     private final int ENERGY_X_POSITION = 156;
@@ -25,7 +25,7 @@ public class PulverizerScreen extends AbstractContainerScreen<PulverizerMenu> {
     public PulverizerScreen(PulverizerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 166;
+        this.imageHeight = 171;
         this.inventoryLabelY = this.imageHeight - 94;
     }
 

@@ -120,6 +120,10 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> REDSTONE_BLOCKS_LIST = List.of(
+            ModItems.SPEED_UPGRADE,
+            ModItems.CAPACITY_UPGRADE,
+            ModItems.EFFICIENCY_UPGRADE,
+            ModItems.REDSTONE_UPGRADE
     );
 
     private static final List<ItemLike> TOOLS_BLOCKS_LIST = List.of(

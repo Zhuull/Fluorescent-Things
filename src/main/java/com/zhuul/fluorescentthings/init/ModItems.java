@@ -10,6 +10,10 @@ import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.*;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentWaterBucketItem;
+import com.zhuul.fluorescentthings.items.functional.upgrades.CapacityUpgrade;
+import com.zhuul.fluorescentthings.items.functional.upgrades.EfficiencyUpgrade;
+import com.zhuul.fluorescentthings.items.functional.upgrades.RedstoneUpgrade;
+import com.zhuul.fluorescentthings.items.functional.upgrades.SpeedUpgrade;
 import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.AgrelliteHammerItem;
@@ -22,7 +26,6 @@ import com.zhuul.fluorescentthings.items.tools.WerneriteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.ShaxeItem;
 import com.zhuul.fluorescentthings.items.tools.PickaxePlusItem;
 import com.zhuul.fluorescentthings.items.tools.PickovelItem;
-import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 
 import net.minecraft.core.Direction;
@@ -183,6 +186,13 @@ public class ModItems {
     public static final DeferredItem<Item> QUOLL_SPAWN_EGG = register("quoll_spawn_egg", p -> new SpawnEggItem(ModEntities.QUOLL.get(), p));
 
     public static final DeferredItem<BucketItem> FLUORESCENT_WATER_BUCKET = register("fluorescent_water_bucket", FluorescentWaterBucketItem::new);
+
+    // UPGRADES
+    public static final DeferredItem<Item> SPEED_UPGRADE= register("speed_upgrade", SpeedUpgrade::new);
+    public static final DeferredItem<Item> EFFICIENCY_UPGRADE= register("efficiency_upgrade", EfficiencyUpgrade::new);
+    public static final DeferredItem<Item> CAPACITY_UPGRADE= register("capacity_upgrade", CapacityUpgrade::new);
+    public static final DeferredItem<Item> REDSTONE_UPGRADE= register("redstone_upgrade", RedstoneUpgrade::new);
+
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

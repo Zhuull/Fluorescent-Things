@@ -196,6 +196,12 @@ public class ModModelProvider extends ModelProvider {
 
         // fluids
         itemModels.generateFlatItem(ModItems.FLUORESCENT_WATER_BUCKET.get(), ModelTemplates.FLAT_ITEM);
+
+        //upgrades
+        itemModels.generateFlatItem(ModItems.SPEED_UPGRADE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.EFFICIENCY_UPGRADE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.CAPACITY_UPGRADE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.REDSTONE_UPGRADE.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
