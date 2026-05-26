@@ -336,6 +336,12 @@
   "tooltip.fluorescentthings.automatic_lens.replant": "§7Inventaire 4 slots + tampon de graines pour replanter§r",
   "tooltip.fluorescentthings.automatic_lens.export": "§7Exporte automatiquement vers un stockage proche§r",
 
+  "tooltip.fluorescentthings.energy_per_tick" : "Utilise : %s FE/t",
+  "tooltip.fluorescentthings.energy_per_operation" : "%s FE par opération",
+  "tooltip.fluorescentthings.redstone_mode.disabled" : "Redstone ignorée (defaut)",
+  "tooltip.fluorescentthings.redstone_mode.high" : "Active uniquement AVEC un signal redstone ACTIF",
+  "tooltip.fluorescentthings.redstone_mode.low" : "Active uniquement SANS signal redstone",
+
   "jade.fluorescentthings.lens.crop_detected": "✓ Culture détectée",
   "jade.fluorescentthings.lens.no_crop": "✗ Aucune culture détectée",
   "jade.fluorescentthings.lens.efficiency": "Efficacité lumineuse : %s%%",

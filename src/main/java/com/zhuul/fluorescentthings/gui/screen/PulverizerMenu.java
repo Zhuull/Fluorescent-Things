@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.gui.screen;
 
 import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntity;
+import com.zhuul.fluorescentthings.blocks.functional.pulverizer.RedstoneMode;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.utils.ModTags;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity> {
 
     public static final int PULVERIZER_SLOTS = 7;
+    public static final int BUTTON_ID_REDSTONE = 0;
 
     public final ContainerData data;
 
@@ -67,6 +69,27 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
 
     public int getMaxEnergy() {
         return this.data.get(PulverizerBlockEntity.DATA_MAX_ENERGY_INDEX);
+    }
+
+    public int getEnergyPerTick() {
+        return this.data.get(PulverizerBlockEntity.DATA_ENERGY_PER_TICK_INDEX);
+    }
+
+    public int getEnergyPerOperation() {
+        return this.data.get(PulverizerBlockEntity.DATA_ENERGY_PER_OPERATION_INDEX);
+    }
+
+    public RedstoneMode getRedstoneMode() {
+        return RedstoneMode.values()[this.data.get(PulverizerBlockEntity.DATA_REDSTONE_MODE_INDEX)];
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if(id == BUTTON_ID_REDSTONE){
+            blockEntity.cycleRedstoneMode();
+            return true;
+        }
+        return false;
     }
 
     @Override

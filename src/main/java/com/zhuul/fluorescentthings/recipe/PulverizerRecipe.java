@@ -7,7 +7,9 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
-public record PulverizerRecipe(SizedIngredient inputItem, ItemStack output) implements Recipe<PulverizerRecipeInput> {
+import java.util.Optional;
+
+public record PulverizerRecipe(SizedIngredient inputItem, ItemStack output, Optional<Integer> processingTime) implements Recipe<PulverizerRecipeInput> {
 
     @Override
     public boolean matches(PulverizerRecipeInput pulverizerRecipeInput, Level level) {

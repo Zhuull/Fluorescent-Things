@@ -44,9 +44,12 @@ public abstract class AbstractInventoryBlockEntity extends BlockEntity implement
                     level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
                     level.invalidateCapabilities(getBlockPos());
                 }
+                AbstractInventoryBlockEntity.this.onSlotChanged(slot);
             }
         };
     }
+
+    protected void onSlotChanged(int slot) {}
 
     protected int getSlotLimit(int slot) {
         return 64;

@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings.blocks.functional.pulverizer;
 
+import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.blocks.functional.AbstractInventoryBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.SlotRestrictedHandler;
 import com.zhuul.fluorescentthings.gui.screen.PulverizerMenu;
@@ -45,29 +46,28 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
     public static final int EFFICIENCY_UPGRADE_SLOT = 4;
     public static final int CAPACITY_UPGRADE_SLOT = 5;
     public static final int REDSTONE_UPGRADE_SLOT = 6;
-    public static final int MAX_SPEED_UPGRADE = 4;//TODO: put it in config
-    public static final int MAX_EFFICIENCY_UPGRADE = 4;//TODO: put it in config
-    public static final int MAX_CAPACITY_UPGRADE = 4;//TODO: put it in config
     public static final int MAX_REDSTONE_UPGRADE = 1;
-    public static final int BASE_PROGRESS_LENGTH = 70;
     private static final int DEFAULT_STACK_SIZE = 64;
     public static final int DATA_PROGRESS_INDEX = 0;
     public static final int DATA_MAX_PROGRESS_INDEX = 1;
     public static final int DATA_ENERGY_INDEX = 2;
     public static final int DATA_MAX_ENERGY_INDEX = 3;
-    public static final int DATA_SLOTS = 4;
-    private static final int ENERGY_CAPACITY = 10000;
-    private static final int ENERGY_MAX_RECEIVE = 256;
-    private static final int ENERGY_COST_PER_TICK = 20;
-
+    public static final int DATA_ENERGY_PER_TICK_INDEX = 4;
+    public static final int DATA_ENERGY_PER_OPERATION_INDEX = 5;
+    public static final int DATA_REDSTONE_MODE_INDEX = 6;
+    public static final int DATA_SLOTS = 7;
 
     protected final ContainerData data;
     private final IItemHandler externalHandler;
     private int progress = 0;
-    private int maxProgress = BASE_PROGRESS_LENGTH;
+    private int maxProgress = Config.PULVERIZER_DEFAULT_PROCESSING_TIME.get();
+    private int currentEnergyPerTick = Config.PULVERIZER_BASE_ENERGY_PER_TICK.get();
+    private int currentEnergyPerOperation = this.currentEnergyPerTick * this.maxProgress;
     private int energy = 0;
-    private int maxEnergy = ENERGY_CAPACITY;
+    private int maxEnergy = Config.MACHINE_BASE_ENERGY_CAPACITY.get();
     private final PulverizerEnergyStorage energyStorage;
+    private boolean needsRecompute = true; // initialized to compute on first tick on world load
+    private RedstoneMode redstoneMode = RedstoneMode.DISABLED;
 
     public PulverizerBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), pos, blockState, PulverizerMenu.PULVERIZER_SLOTS);
@@ -82,6 +82,9 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
                     case DATA_MAX_PROGRESS_INDEX -> PulverizerBlockEntity.this.maxProgress;
                     case DATA_ENERGY_INDEX -> PulverizerBlockEntity.this.energy;
                     case DATA_MAX_ENERGY_INDEX -> PulverizerBlockEntity.this.maxEnergy;
+                    case DATA_ENERGY_PER_TICK_INDEX -> PulverizerBlockEntity.this.currentEnergyPerTick;
+                    case DATA_ENERGY_PER_OPERATION_INDEX -> PulverizerBlockEntity.this.currentEnergyPerOperation;
+                    case DATA_REDSTONE_MODE_INDEX -> PulverizerBlockEntity.this.redstoneMode.ordinal();
                     default -> DATA_PROGRESS_INDEX;
                 };
             }
@@ -101,6 +104,15 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
                     case DATA_MAX_ENERGY_INDEX:
                         PulverizerBlockEntity.this.maxEnergy = value;
                         break;
+                    case DATA_ENERGY_PER_TICK_INDEX:
+                        PulverizerBlockEntity.this.currentEnergyPerTick = value;
+                        break;
+                    case DATA_ENERGY_PER_OPERATION_INDEX:
+                        PulverizerBlockEntity.this.currentEnergyPerOperation = value;
+                        break;
+                    case DATA_REDSTONE_MODE_INDEX:
+                        PulverizerBlockEntity.this.redstoneMode = RedstoneMode.values()[value];
+                        break;
                 }
             }
 
@@ -110,14 +122,14 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
             }
         };
 
-        this.energyStorage = new PulverizerEnergyStorage(ENERGY_CAPACITY, ENERGY_MAX_RECEIVE, 0, 0);
+        this.energyStorage = new PulverizerEnergyStorage(Config.MACHINE_BASE_ENERGY_CAPACITY.get(), Config.MACHINE_BASE_ENERGY_MAX_RECEIVE.get(), 0, 0);
     }
 
     private void onEnergyChanged() {
         setChanged();
         if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
-            level.invalidateCapabilities(getBlockPos());
+            //level.invalidateCapabilities(getBlockPos());
         }
     }
 
@@ -155,6 +167,19 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
             }
             return accepted;
         }
+
+        public void updateLimits(int capacity, int maxReceive) {
+            this.capacity = capacity;
+            this.maxReceive = maxReceive;
+            if (this.energy > this.capacity) {
+                this.energy = this.capacity; // void energy over the limit
+                onEnergyChanged();
+            }
+        }
+
+        public int getMaxReceive() {
+            return this.maxReceive;
+        }
     }
 
     @Override
@@ -162,6 +187,7 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         tag.putInt("pulverizer.progress", progress);
         tag.putInt("pulverizer.max_progress", maxProgress);
         tag.put("pulverizer.energy", energyStorage.serializeNBT(registries));
+        tag.putInt("pulverizer.redstoneMode", redstoneMode.ordinal());
     }
 
     @Override
@@ -169,26 +195,46 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         progress = tag.getInt("pulverizer.progress");
         maxProgress = tag.getInt("pulverizer.max_progress");
         energyStorage.deserializeNBT(registries, tag.get("pulverizer.energy"));
+        // For redstoneMode : ensure the value is in the accepted range of the enum or the game will crash (in case of corrupted NBT)
+        int idx = tag.getInt("pulverizer.redstoneMode");
+        this.redstoneMode = (idx >=0 && idx < RedstoneMode.values().length) ? RedstoneMode.values()[idx] : RedstoneMode.DISABLED;
     }
 
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {
-        chargeFromBatterySlot();
+        //If an upgrade has been inserted or removed, we need to recompute machine stats
+        if (needsRecompute) {
+            this.needsRecompute = false;
+            recomputeMachineParams();
+        }
+
+        // check redstone mode before any other action because the entity could be disabled by a redstone signal
+        boolean redstonePaused = false;
+        boolean hasRedstoneUpgrade = !inventory.getStackInSlot(REDSTONE_UPGRADE_SLOT).isEmpty();
+        if (hasRedstoneUpgrade && redstoneMode != RedstoneMode.DISABLED) {
+            boolean powered = level.hasNeighborSignal(blockPos);
+            boolean shouldRun = (redstoneMode == RedstoneMode.HIGH && powered) || (redstoneMode == RedstoneMode.LOW && !powered);
+            redstonePaused = !shouldRun;
+        }
+
+        chargeFromBatterySlot();   // Machine can always charge even if powered by redstone
         this.energy = energyStorage.getEnergyStored();
+
         boolean wasLit = blockState.getValue(PulverizerBlock.LIT);
         boolean isLit = false;
 
-        if (hasRecipe()) {
-            energyStorage.consumeEnergy(ENERGY_COST_PER_TICK);
+        if (!redstonePaused && hasRecipe()) {
+            energyStorage.consumeEnergy(this.currentEnergyPerTick);
             progress();
             isLit = true;
-
             if (hasFinished()) {
                 craftItem();
                 resetProgress();
             }
-        } else {
+            // don't reset the progress if machine is paused by redstone
+        } else if (!redstonePaused) {
             resetProgress();
         }
+
         if (wasLit != isLit) {
             level.setBlock(blockPos, blockState.setValue(PulverizerBlock.LIT, isLit), Block.UPDATE_ALL);
         }
@@ -206,7 +252,7 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         if (spaceLeft <= 0) return;
 
         // Standard incremental batteries: extract up to our per-tick rate.
-        int incrementalSim = itemEnergy.extractEnergy(Math.min(ENERGY_MAX_RECEIVE, spaceLeft), true);
+        int incrementalSim = itemEnergy.extractEnergy(Math.min(energyStorage.getMaxReceive(), spaceLeft), true);
         if (incrementalSim > 0) {
             int extracted = itemEnergy.extractEnergy(incrementalSim, false);
             if (extracted > 0) {
@@ -230,7 +276,6 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
 
     private void resetProgress() {
         progress = 0;
-        maxProgress = BASE_PROGRESS_LENGTH;
     }
 
     private void progress() {
@@ -259,7 +304,7 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
 
         return canInsertAmountIntoOutputSlot(output.getCount())
                 && canInsertItemIntoOutputSlot(output)
-                && energyStorage.getEnergyStored() >= ENERGY_COST_PER_TICK;
+                && energyStorage.getEnergyStored() >= this.currentEnergyPerTick;
     }
 
     private Optional<RecipeHolder<PulverizerRecipe>> getCurrentRecipe() {
@@ -309,15 +354,65 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         return false;
     }
 
+    private void recomputeMachineParams() {
+        if (level == null || level.isClientSide()) return;
+
+        // Base values based on configs
+        int baseTicks = getCurrentRecipe().flatMap(recipeHolder -> recipeHolder.value().processingTime()).orElseGet(Config.PULVERIZER_DEFAULT_PROCESSING_TIME);
+        int baseEnergy = Config.PULVERIZER_BASE_ENERGY_PER_TICK.get();
+        int maxSpeedUpgrades = Config.MAX_SPEED_UPGRADE.get();
+        int maxEfficiencyUpgrades = Config.MAX_EFFICIENCY_UPGRADE.get();
+        int maxCapacityUpgrades = Config.MAX_CAPACITY_UPGRADE.get();
+        double multiplier = Config.MACHINE_UPGRADE_MULTIPLIER.get();
+
+        // count upgrade in each slot
+        int speedCount = inventory.getStackInSlot(SPEED_UPGRADE_SLOT).getCount();
+        int efficiencyCount = inventory.getStackInSlot(EFFICIENCY_UPGRADE_SLOT).getCount();
+        int capacityCount = inventory.getStackInSlot(CAPACITY_UPGRADE_SLOT).getCount();
+
+        // comsumption and speed formulas
+        double speed = (double) -speedCount / maxSpeedUpgrades;
+        double energy = 2.0 * speedCount / maxSpeedUpgrades - (double) efficiencyCount / maxEfficiencyUpgrades;
+        double capacity = Math.pow(multiplier, (double) capacityCount / maxCapacityUpgrades);
+
+        int newCapacity = Math.max(1, (int) Math.round(Config.MACHINE_BASE_ENERGY_CAPACITY.get() * capacity));
+        int newMaxReceive = Math.max(1, (int) Math.round(Config.MACHINE_BASE_ENERGY_MAX_RECEIVE.get() * capacity));
+
+        this.maxProgress = Math.max(1, (int) Math.round(baseTicks * Math.pow(multiplier, speed)));
+        this.currentEnergyPerTick = Math.max(1, (int) Math.round(baseEnergy * Math.pow(multiplier, energy)));
+        energyStorage.updateLimits(newCapacity, newMaxReceive);
+        this.maxEnergy = newCapacity;
+        this.currentEnergyPerOperation = this.currentEnergyPerTick * this.maxProgress;
+    }
+
+    @Override
+    protected void onSlotChanged(int slot) {
+        if (slot == SPEED_UPGRADE_SLOT || slot == EFFICIENCY_UPGRADE_SLOT || slot == CAPACITY_UPGRADE_SLOT || slot == INPUT_SLOT)
+            this.needsRecompute = true;
+
+        // reset mode if the upgrade is removed
+        if (slot == REDSTONE_UPGRADE_SLOT && inventory.getStackInSlot(REDSTONE_UPGRADE_SLOT).isEmpty())
+            this.redstoneMode = RedstoneMode.DISABLED;
+    }
+
     @Override
     protected int getSlotLimit(int slot) {
         return switch (slot) {
-            case SPEED_UPGRADE_SLOT -> MAX_SPEED_UPGRADE;
-            case EFFICIENCY_UPGRADE_SLOT -> MAX_EFFICIENCY_UPGRADE;
-            case CAPACITY_UPGRADE_SLOT -> MAX_CAPACITY_UPGRADE;
+            case SPEED_UPGRADE_SLOT -> Config.MAX_SPEED_UPGRADE.get();
+            case EFFICIENCY_UPGRADE_SLOT -> Config.MAX_EFFICIENCY_UPGRADE.get();
+            case CAPACITY_UPGRADE_SLOT -> Config.MAX_CAPACITY_UPGRADE.get();
             case REDSTONE_UPGRADE_SLOT -> MAX_REDSTONE_UPGRADE;
             default -> super.getSlotLimit(slot);
         };
+    }
+
+    public void cycleRedstoneMode() {
+        this.redstoneMode = redstoneMode.next();
+        setChanged();
+    }
+
+    public RedstoneMode getRedstoneMode() {
+        return redstoneMode;
     }
 
     public IItemHandler getExternalItemHandler() {

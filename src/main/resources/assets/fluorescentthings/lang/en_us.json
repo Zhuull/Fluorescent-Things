@@ -335,6 +335,12 @@
   "tooltip.fluorescentthings.automatic_lens.replant": "§74-slot inventory + seed buffer for replanting§r",
   "tooltip.fluorescentthings.automatic_lens.export": "§7Auto exports to nearby storage§r",
 
+  "tooltip.fluorescentthings.energy_per_tick" : "Use : %s FE/t",
+  "tooltip.fluorescentthings.energy_per_operation" : "%s FE per operation",
+  "tooltip.fluorescentthings.redstone_mode.disabled" : "Redstone ignored (default)",
+  "tooltip.fluorescentthings.redstone_mode.high" : "Active on redstone signal HIGH only",
+  "tooltip.fluorescentthings.redstone_mode.low" : "Active on redstone signal LOW only",
+
   "jade.fluorescentthings.lens.crop_detected": "Crop detected",
   "jade.fluorescentthings.lens.no_crop": "✗ No crop detected",
   "jade.fluorescentthings.lens.efficiency": "Light efficiency: %s%%",

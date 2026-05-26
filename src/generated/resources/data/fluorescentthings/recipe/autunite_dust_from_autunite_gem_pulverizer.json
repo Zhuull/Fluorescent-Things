@@ -2,6 +2,7 @@
   "type": "fluorescentthings:pulverizer",
   "count": 1,
   "ingredient": "fluorescentthings:autunite_gem",
+  "processingTime": 70,
   "result": {
     "count": 3,
     "id": "fluorescentthings:autunite_dust"

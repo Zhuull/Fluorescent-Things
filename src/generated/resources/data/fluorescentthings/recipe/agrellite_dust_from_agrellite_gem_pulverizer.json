@@ -2,6 +2,7 @@
   "type": "fluorescentthings:pulverizer",
   "count": 1,
   "ingredient": "fluorescentthings:agrellite_gem",
+  "processingTime": 100,
   "result": {
     "count": 3,
     "id": "fluorescentthings:agrellite_dust"

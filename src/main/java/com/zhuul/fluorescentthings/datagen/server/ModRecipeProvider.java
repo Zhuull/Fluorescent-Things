@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.datagen.server;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;
@@ -754,10 +755,10 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     protected void buildPulverizerRecipes() {
-        createPulverizerRecipe(ModItems.AUTUNITE_GEM.get(), 1, ModItems.AUTUNITE_DUST.get(), 3);
-        createPulverizerRecipe(ModItems.WERNERITE_GEM.get(), 1, ModItems.WERNERITE_DUST.get(), 3);
-        createPulverizerRecipe(ModItems.SCHEELITE_GEM.get(), 1, ModItems.SCHEELITE_DUST.get(), 3);
-        createPulverizerRecipe(ModItems.AGRELLITE_GEM.get(), 1, ModItems.AGRELLITE_DUST.get(), 3);
+        createPulverizerRecipe(ModItems.AUTUNITE_GEM.get(), 1, ModItems.AUTUNITE_DUST.get(), 3, 70);
+        createPulverizerRecipe(ModItems.WERNERITE_GEM.get(), 1, ModItems.WERNERITE_DUST.get(), 3, 80);
+        createPulverizerRecipe(ModItems.SCHEELITE_GEM.get(), 1, ModItems.SCHEELITE_DUST.get(), 3, 90);
+        createPulverizerRecipe(ModItems.AGRELLITE_GEM.get(), 1, ModItems.AGRELLITE_DUST.get(), 3, 100);
     }
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
@@ -934,10 +935,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
-    protected void createPulverizerRecipe(ItemLike ingredients, int ingredientsCount, ItemLike recipeOutput, int outputCount) {
+    protected void createPulverizerRecipe(ItemLike ingredients, int ingredientsCount, ItemLike recipeOutput, int outputCount, int processingTime) {
         String name = BuiltInRegistries.ITEM.getKey(recipeOutput.asItem()).getPath() + "_from_" + BuiltInRegistries.ITEM.getKey(ingredients.asItem()).getPath() + "_pulverizer";
 
-        PulverizerRecipe recipe = new PulverizerRecipe(SizedIngredient.of(ingredients, ingredientsCount), new ItemStack(recipeOutput, outputCount));
+        PulverizerRecipe recipe = new PulverizerRecipe(SizedIngredient.of(ingredients, ingredientsCount), new ItemStack(recipeOutput, outputCount), Optional.of(processingTime));
 
         output.accept(ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name)), recipe, null);
     }
