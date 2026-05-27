@@ -20,8 +20,8 @@ public class PulverizerScreen extends AbstractContainerScreen<PulverizerMenu> {
     public static final ResourceLocation ARROW_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/gui/arrow_progress.png");
     public static final ResourceLocation ENERGY_BAR_TEXTURE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/gui/energy_bar.png");
 
-    private final int ARROW_X_POSITION = 73;
-    private final int ARROW_Y_POSITION = 30;
+    public static final int ARROW_X_POSITION = 73;
+    public static final int ARROW_Y_POSITION = 30;
     public static final int ARROW_WIDTH = 24;
     public static final int ARROW_HEIGHT = 16;
     private final int ENERGY_X_POSITION = 156;
@@ -114,6 +114,8 @@ public class PulverizerScreen extends AbstractContainerScreen<PulverizerMenu> {
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, PulverizerMenu.BUTTON_ID_REDSTONE);
                 }
         );
+        this.redstoneButton.visible = false;
+        this.redstoneButton.active = false;
         this.addRenderableWidget(redstoneButton);
     }
 

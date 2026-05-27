@@ -37,6 +37,8 @@ public record PulverizerRecipe(SizedIngredient inputItem, ItemStack output, Opti
         return PlacementInfo.create(inputItem.ingredient());
     }
 
+
+
     @Override
     public RecipeBookCategory recipeBookCategory() {
         return RecipeBookCategories.CRAFTING_MISC;

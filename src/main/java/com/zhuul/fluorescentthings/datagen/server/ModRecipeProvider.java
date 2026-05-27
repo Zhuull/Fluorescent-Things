@@ -10,7 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
@@ -270,7 +269,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('F', Items.FLINT)
                 .define('w', ModItems.WERNERITE_GEM.get())
                 .define('P', Items.PISTON)
-                .define('s', Items.STONE)
+                .define('s', Items.SMOOTH_STONE)
                 .define('A', ModItems.AUTUNITE_GEM.get())
                 .unlockedBy("has_wernerite_gem", has(ModItems.WERNERITE_GEM)).save(output);
 

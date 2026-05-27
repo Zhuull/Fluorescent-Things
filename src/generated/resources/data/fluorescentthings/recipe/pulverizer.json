@@ -6,7 +6,7 @@
     "F": "minecraft:flint",
     "P": "minecraft:piston",
     "i": "minecraft:iron_ingot",
-    "s": "minecraft:stone",
+    "s": "minecraft:smooth_stone",
     "w": "fluorescentthings:wernerite_gem"
   },
   "pattern": [
