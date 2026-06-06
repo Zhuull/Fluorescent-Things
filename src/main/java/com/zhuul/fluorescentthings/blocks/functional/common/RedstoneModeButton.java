@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks.functional.pulverizer;
+package com.zhuul.fluorescentthings.blocks.functional.common;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import net.minecraft.client.gui.GuiGraphics;

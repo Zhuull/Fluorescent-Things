@@ -115,6 +115,11 @@ public class Config {
             .comment("Maximum energy transfer rate (RF/tick) the machines can accept from external sources")
             .defineInRange("pulverizerBaseEnergyMaxReceive", 256, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.BooleanValue MACHINE_AUTO_OUTPUT_ENABLED = builder
+            .comment("Activate the auto-output toggle in the machines")
+            .define("machineAutoOutputEnabled", true);
+
+
     public static final ModConfigSpec SPEC = builder.build();
 
     private static boolean validateItemName(final Object obj) {

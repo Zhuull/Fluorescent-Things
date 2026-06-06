@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.blocks.functional.pulverizer;
+package com.zhuul.fluorescentthings.blocks.functional.common;
 
 public enum RedstoneMode {
     DISABLED, HIGH, LOW;

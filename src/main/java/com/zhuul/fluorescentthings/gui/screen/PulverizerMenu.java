@@ -1,7 +1,9 @@
 package com.zhuul.fluorescentthings.gui.screen;
 
+import com.zhuul.fluorescentthings.blocks.functional.common.RelativeFace;
 import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntity;
-import com.zhuul.fluorescentthings.blocks.functional.pulverizer.RedstoneMode;
+import com.zhuul.fluorescentthings.blocks.functional.common.RedstoneMode;
+import com.zhuul.fluorescentthings.blocks.functional.common.SideConfig;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.utils.ModTags;
@@ -19,6 +21,13 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
 
     public static final int PULVERIZER_SLOTS = 7;
     public static final int BUTTON_ID_REDSTONE = 0;
+    public static final int BUTTON_ID_SIDE_FRONT = 1;
+    public static final int BUTTON_ID_SIDE_BACK = 2;
+    public static final int BUTTON_ID_SIDE_LEFT = 3;
+    public static final int BUTTON_ID_SIDE_RIGHT = 4;
+    public static final int BUTTON_ID_SIDE_TOP = 5;
+    public static final int BUTTON_ID_SIDE_BOTTOM = 6;
+    public static final int BUTTON_ID_AUTO_OUTPUT = 7;
 
     public final ContainerData data;
 
@@ -83,10 +92,27 @@ public class PulverizerMenu extends AbstractInventoryMenu<PulverizerBlockEntity>
         return RedstoneMode.values()[this.data.get(PulverizerBlockEntity.DATA_REDSTONE_MODE_INDEX)];
     }
 
+    public SideConfig getSideConfig(RelativeFace face) {
+        int idx = this.data.get(PulverizerBlockEntity.DATA_SIDECONFIG_START_INDEX + face.ordinal());
+        return SideConfig.values()[idx];
+    }
+
+    public boolean isAutoOutput() {
+        return this.data.get(PulverizerBlockEntity.DATA_SIDECONFIG_OUTPUT_INDEX) == 1;
+    }
+
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if(id == BUTTON_ID_REDSTONE){
+        if (id == BUTTON_ID_REDSTONE) {
             blockEntity.cycleRedstoneMode();
+            return true;
+        }
+        if (id >= BUTTON_ID_SIDE_FRONT && id <= BUTTON_ID_SIDE_BOTTOM) {
+            blockEntity.cycleSideConfig(RelativeFace.values()[id - BUTTON_ID_SIDE_FRONT]);
+            return true;
+        }
+        if (id == BUTTON_ID_AUTO_OUTPUT) {
+            blockEntity.toggleAutoOutput();
             return true;
         }
         return false;

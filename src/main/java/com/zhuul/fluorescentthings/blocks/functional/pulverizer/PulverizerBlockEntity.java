@@ -3,6 +3,9 @@ package com.zhuul.fluorescentthings.blocks.functional.pulverizer;
 import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.blocks.functional.AbstractInventoryBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.SlotRestrictedHandler;
+import com.zhuul.fluorescentthings.blocks.functional.common.RedstoneMode;
+import com.zhuul.fluorescentthings.blocks.functional.common.RelativeFace;
+import com.zhuul.fluorescentthings.blocks.functional.common.SideConfig;
 import com.zhuul.fluorescentthings.gui.screen.PulverizerMenu;
 import com.zhuul.fluorescentthings.init.ModBlockEntities;
 import com.zhuul.fluorescentthings.items.functional.upgrades.CapacityUpgrade;
@@ -14,6 +17,7 @@ import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;
 import com.zhuul.fluorescentthings.recipe.PulverizerRecipeInput;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -31,14 +35,17 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
 
 public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
 
+    public static final int BLOCK_FACE_COUNT = 6;
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
     public static final int ENERGY_SLOT = 2;
@@ -55,7 +62,9 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
     public static final int DATA_ENERGY_PER_TICK_INDEX = 4;
     public static final int DATA_ENERGY_PER_OPERATION_INDEX = 5;
     public static final int DATA_REDSTONE_MODE_INDEX = 6;
-    public static final int DATA_SLOTS = 7;
+    public static final int DATA_SIDECONFIG_START_INDEX = 7;
+    public static final int DATA_SIDECONFIG_OUTPUT_INDEX = 13;
+    public static final int DATA_SLOTS = 14;
 
     protected final ContainerData data;
     private final IItemHandler externalHandler;
@@ -68,6 +77,8 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
     private final PulverizerEnergyStorage energyStorage;
     private boolean needsRecompute = true; // initialized to compute on first tick on world load
     private RedstoneMode redstoneMode = RedstoneMode.DISABLED;
+    private final SideConfig[] sideConfigs = new SideConfig[BLOCK_FACE_COUNT];
+    private boolean autoOutput = false;
 
     public PulverizerBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), pos, blockState, PulverizerMenu.PULVERIZER_SLOTS);
@@ -77,6 +88,9 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         data = new ContainerData() {
             @Override
             public int get(int index) {
+                if (index >= DATA_SIDECONFIG_START_INDEX && index < DATA_SIDECONFIG_OUTPUT_INDEX) {
+                    return sideConfigs[index - DATA_SIDECONFIG_START_INDEX].ordinal();
+                }
                 return switch (index) {
                     case DATA_PROGRESS_INDEX -> PulverizerBlockEntity.this.progress;
                     case DATA_MAX_PROGRESS_INDEX -> PulverizerBlockEntity.this.maxProgress;
@@ -85,12 +99,16 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
                     case DATA_ENERGY_PER_TICK_INDEX -> PulverizerBlockEntity.this.currentEnergyPerTick;
                     case DATA_ENERGY_PER_OPERATION_INDEX -> PulverizerBlockEntity.this.currentEnergyPerOperation;
                     case DATA_REDSTONE_MODE_INDEX -> PulverizerBlockEntity.this.redstoneMode.ordinal();
+                    case DATA_SIDECONFIG_OUTPUT_INDEX -> PulverizerBlockEntity.this.autoOutput ? 1 : 0;
                     default -> DATA_PROGRESS_INDEX;
                 };
             }
 
             @Override
             public void set(int index, int value) {
+                if (index >= DATA_SIDECONFIG_START_INDEX && index < DATA_SIDECONFIG_START_INDEX + BLOCK_FACE_COUNT) {
+                    sideConfigs[index - DATA_SIDECONFIG_START_INDEX] = SideConfig.values()[value];
+                }
                 switch (index) {
                     case DATA_PROGRESS_INDEX:
                         PulverizerBlockEntity.this.progress = value;
@@ -113,6 +131,9 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
                     case DATA_REDSTONE_MODE_INDEX:
                         PulverizerBlockEntity.this.redstoneMode = RedstoneMode.values()[value];
                         break;
+                    case DATA_SIDECONFIG_OUTPUT_INDEX:
+                        PulverizerBlockEntity.this.autoOutput = value == 1;
+                        break;
                 }
             }
 
@@ -123,6 +144,8 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         };
 
         this.energyStorage = new PulverizerEnergyStorage(Config.MACHINE_BASE_ENERGY_CAPACITY.get(), Config.MACHINE_BASE_ENERGY_MAX_RECEIVE.get(), 0, 0);
+        // Init all face configs to NONE
+        Arrays.fill(sideConfigs, SideConfig.NONE);
     }
 
     private void onEnergyChanged() {
@@ -131,6 +154,20 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
             //level.invalidateCapabilities(getBlockPos());
         }
+    }
+
+    public @Nullable IItemHandler getItemHandlerForSide(@Nullable Direction worldSide) {
+        if (worldSide == null) return inventory; // null = internal access (menus, etc.)
+
+        Direction facing = getBlockState().getValue(PulverizerBlock.FACING);
+        RelativeFace relativeFace = RelativeFace.fromWorld(worldSide, facing);
+        SideConfig config = sideConfigs[relativeFace.ordinal()];
+        return switch (config) {
+            case NONE -> null;
+            case INPUT -> new SlotRestrictedHandler(inventory, Set.of(INPUT_SLOT, ENERGY_SLOT), Set.of());
+            case OUTPUT -> new SlotRestrictedHandler(inventory, Set.of(), Set.of(OUTPUT_SLOT));
+            case BOTH -> new SlotRestrictedHandler(inventory, Set.of(INPUT_SLOT, ENERGY_SLOT), Set.of(OUTPUT_SLOT));
+        };
     }
 
     private class PulverizerEnergyStorage extends EnergyStorage {
@@ -188,6 +225,10 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         tag.putInt("pulverizer.max_progress", maxProgress);
         tag.put("pulverizer.energy", energyStorage.serializeNBT(registries));
         tag.putInt("pulverizer.redstoneMode", redstoneMode.ordinal());
+        tag.putBoolean("pulverizer.autoOutput", autoOutput);
+        for (RelativeFace face : RelativeFace.values()) {
+            tag.putInt("pulverize.sideconfig." + face.name(), sideConfigs[face.ordinal()].ordinal());
+        }
     }
 
     @Override
@@ -197,7 +238,14 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         energyStorage.deserializeNBT(registries, tag.get("pulverizer.energy"));
         // For redstoneMode : ensure the value is in the accepted range of the enum or the game will crash (in case of corrupted NBT)
         int idx = tag.getInt("pulverizer.redstoneMode");
-        this.redstoneMode = (idx >=0 && idx < RedstoneMode.values().length) ? RedstoneMode.values()[idx] : RedstoneMode.DISABLED;
+        this.redstoneMode = (idx >= 0 && idx < RedstoneMode.values().length) ? RedstoneMode.values()[idx] : RedstoneMode.DISABLED;
+
+        autoOutput = tag.getBoolean("pulverizer.autoOutput");
+
+        for (RelativeFace face : RelativeFace.values()) {
+            int i = tag.getInt("pulverize.sideconfig." + face.name());
+            sideConfigs[face.ordinal()] = (i >= 0 && i < SideConfig.values().length) ? SideConfig.values()[i] : SideConfig.NONE;
+        }
     }
 
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {
@@ -222,6 +270,9 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         boolean wasLit = blockState.getValue(PulverizerBlock.LIT);
         boolean isLit = false;
 
+        if (this.autoOutput && Config.MACHINE_AUTO_OUTPUT_ENABLED.get()) {
+            autoOutputItems();
+        }
         if (!redstonePaused && hasRecipe()) {
             energyStorage.consumeEnergy(this.currentEnergyPerTick);
             progress();
@@ -240,6 +291,7 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         }
         setChanged(level, blockPos, blockState);
     }
+
 
     private void chargeFromBatterySlot() {
         ItemStack stack = inventory.getStackInSlot(ENERGY_SLOT);
@@ -292,6 +344,41 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
 
         inventory.extractItem(INPUT_SLOT, recipe.get().value().inputItem().count(), false);
         inventory.setStackInSlot(OUTPUT_SLOT, new ItemStack(output.getItem(), inventory.getStackInSlot(OUTPUT_SLOT).getCount() + output.getCount()));
+    }
+
+    private void autoOutputItems() {
+        ItemStack outputStack = inventory.getStackInSlot(OUTPUT_SLOT);
+        if (outputStack.isEmpty()) return;
+
+        Direction facing = getBlockState().getValue(PulverizerBlock.FACING);
+
+        // cycle all faces
+        for (RelativeFace face : RelativeFace.values()) {
+            // skip if the face does not allow output
+            if (!sideConfigs[face.ordinal()].allowsOutput()) continue;
+
+            Direction worldDir = face.toWorld(facing);
+            IItemHandler adjacent = level.getCapability(
+                    Capabilities.ItemHandler.BLOCK,
+                    worldPosition.relative(worldDir),
+                    worldDir.getOpposite() // ex : push to EAST = WEST side of the adjacent block
+            );
+
+            // Skip if no adjacent block with an inventory
+            if (adjacent == null) continue;
+
+            // Try to insert items -> simulate to see if items can be transfered (if there is enough space for example)
+            ItemStack toInsert = inventory.extractItem(OUTPUT_SLOT, outputStack.getCount(), true);
+            ItemStack remainder = ItemHandlerHelper.insertItemStacked(adjacent, toInsert, false);
+            int inserted = toInsert.getCount() - remainder.getCount();
+
+            if (inserted > 0) {
+                inventory.extractItem(OUTPUT_SLOT, inserted, false); //insert for real now
+            }
+
+            // If all items have been transfered : stop the process here. No need to check the other faces
+            if (inventory.getStackInSlot(OUTPUT_SLOT).isEmpty()) break;
+        }
     }
 
     private boolean hasRecipe() {
@@ -411,6 +498,22 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         setChanged();
     }
 
+    public SideConfig getSideConfig(RelativeFace face) {
+        return sideConfigs[face.ordinal()];
+    }
+
+    public void cycleSideConfig(RelativeFace face) {
+        sideConfigs[face.ordinal()] = sideConfigs[face.ordinal()].next();
+        setChanged();
+        invalidateCapabilities();
+    }
+
+    public void toggleAutoOutput() {
+        autoOutput = !autoOutput;
+        setChanged();
+    }
+
+
     public RedstoneMode getRedstoneMode() {
         return redstoneMode;
     }
@@ -419,7 +522,7 @@ public class PulverizerBlockEntity extends AbstractInventoryBlockEntity {
         return externalHandler;
     }
 
-    public IEnergyStorage getEnergyStorage() {
+    public IEnergyStorage getEnergyStorage(Direction side) {
         return energyStorage;
     }
 }
