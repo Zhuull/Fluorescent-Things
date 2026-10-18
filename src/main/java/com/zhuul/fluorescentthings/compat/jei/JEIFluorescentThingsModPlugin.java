@@ -2,7 +2,7 @@ package com.zhuul.fluorescentthings.compat.jei;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.compat.jei.types.PulverizerRecipeCategory;
-import com.zhuul.fluorescentthings.gui.screen.PulverizerScreen;
+import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerScreen;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.recipe.ModRecipes;
 import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;

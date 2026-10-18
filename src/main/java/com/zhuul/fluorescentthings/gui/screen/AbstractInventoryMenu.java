@@ -65,6 +65,9 @@ public abstract class AbstractInventoryMenu<T extends AbstractInventoryBlockEnti
         return VANILLA_FIRST_SLOT + VANILLA_SLOTS;
     }
 
+    public Slot getContainerSlot(int inventoryIndex) {
+        return slots.get(getContainerFirstSlot() + inventoryIndex);
+    }
     // ==================== Player inventory & hotbar ====================
 
     private void addPlayerInventory(Inventory playerInventory) {

@@ -6,8 +6,8 @@ import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockE
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
-import com.zhuul.fluorescentthings.gui.screen.PedestalScreen;
-import com.zhuul.fluorescentthings.gui.screen.PulverizerScreen;
+import com.zhuul.fluorescentthings.gui.screen.pedestal.PedestalScreen;
+import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerScreen;
 import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.particle.MineralParticles;
 import com.zhuul.fluorescentthings.particle.ModParticles;

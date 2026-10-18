@@ -7,6 +7,10 @@ public enum SideConfig {
         return values()[(ordinal() + 1) % values().length];
     }
 
+    public SideConfig previous() {
+        return values()[(ordinal() + values().length - 1) % values().length];
+    }
+
     public boolean allowsInput() {
         return this == INPUT || this == BOTH;
     }

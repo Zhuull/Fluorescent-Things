@@ -1,6 +1,7 @@
-// 1.21.4	2026-05-16T18:30:56.2894113	Registries
+// 1.21.4	2026-10-18T17:48:52.0695623	Registries
 ff18de16e39f5ea352a33c090c215d74572586c5 data/fluorescentthings/enchantment/fluo.json
 30d631237894b52c45c8f6d3e207afe12eefc9af data/fluorescentthings/enchantment/skillful.json
+2f4fb7e75a4e6a1e01af5dc5f28b657b36c82fc1 data/fluorescentthings/enchantment/velocity.json
 3857563fbbfd93a9acac68768bf4b7f74484e472 data/fluorescentthings/neoforge/biome_modifier/add_autunite_ore.json
 29b073cc4f0fb7dfa0867244341774d1814d261a data/fluorescentthings/neoforge/biome_modifier/add_autunite_ore_small.json
 4098a7c42907a9bb81f51a91cbfdcb8a76d4e32f data/fluorescentthings/neoforge/biome_modifier/add_end_agrellite_ore.json

@@ -336,8 +336,9 @@
   "tooltip.fluorescentthings.automatic_lens.replant": "§7Inventaire 4 slots + tampon de graines pour replanter§r",
   "tooltip.fluorescentthings.automatic_lens.export": "§7Exporte automatiquement vers un stockage proche§r",
 
-  "tooltip.fluorescentthings.energy_per_tick" : "Utilise : %s FE/t",
-  "tooltip.fluorescentthings.energy_per_operation" : "%s FE par opération",
+  "tooltip.fluorescentthings.energy_input" : "§3Entrée : %s/%sFE/t§r",
+  "tooltip.fluorescentthings.energy_per_tick" : "§3Utilise : %sFE/t§r",
+  "tooltip.fluorescentthings.energy_per_operation" : "§3%sFE par opération§r",
   "tooltip.fluorescentthings.redstone_mode.disabled" : "Redstone ignorée (defaut)",
   "tooltip.fluorescentthings.redstone_mode.high" : "Active uniquement AVEC un signal redstone ACTIF",
   "tooltip.fluorescentthings.redstone_mode.low" : "Active uniquement SANS signal redstone",
@@ -399,6 +400,9 @@
 
   "enchantment.fluorescentthings.skillful": "Habilité",
   "enchantment.fluorescentthings.skillful.desc": "Réduis le temps de recharge des couteaux.",
+
+  "enchantment.fluorescentthings.velocity": "Vélocité",
+  "enchantment.fluorescentthings.velocity.desc": "Lance les couteaux plus vite et plus loin.",
 
   "entity.fluorescentthings.quoll" : "Quoll",
   "entity.fluorescentthings.autunite_knife" : "Couteau d'autunite",

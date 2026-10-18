@@ -42,8 +42,7 @@ public class KnifeProjectileEntity extends AbstractArrow {
         super(entityType, shooter, level, itemStack, itemStack);
         this.referencedItem = itemStack.getItem();
         this.pickup = AbstractArrow.Pickup.DISALLOWED;
-        this.xRotO = shooter.getXRot();
-        this.setXRot(shooter.getXRot());
+        this.setPos(shooter.getX(), shooter.getY(0.7),shooter.getZ());
         this.attackDamage = attackDamage;
     }
 
@@ -56,10 +55,14 @@ public class KnifeProjectileEntity extends AbstractArrow {
         return MineralColor.AUTUNITE; // fallback
     }
 
+    @Override
+    protected double getDefaultGravity() {
+        return 0.05; // AbstractArrow uses 0.05
+    }
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        super.onHitEntity(result);
+        super.onHitEntity(result); // Double damage ??
         Entity entity = result.getEntity();
         float damage = attackDamage == 0 && this.referencedItem instanceof MineralToolFactory.Knife knife
                 ? knife.getAttackDamage()

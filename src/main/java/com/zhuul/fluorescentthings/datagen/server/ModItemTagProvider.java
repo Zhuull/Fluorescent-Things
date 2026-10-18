@@ -321,6 +321,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(Tags.Items.ENCHANTABLES).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(Tags.Items.MELEE_WEAPON_TOOLS).addTag(ModTags.Items.MINERAL_KNIFE);
         tag(ModTags.Items.SKILLFUL_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
+        tag(ModTags.Items.VELOCITY_ENCHANTABLE).addTag(ModTags.Items.MINERAL_KNIFE);
 
         tag(ItemTags.ARMOR_ENCHANTABLE).add(
                 ModItems.AUTUNITE_HELMET.get(),

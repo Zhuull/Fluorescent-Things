@@ -1,7 +1,7 @@
 package com.zhuul.fluorescentthings.blocks.functional.pedestal;
 
 import com.zhuul.fluorescentthings.blocks.functional.AbstractInventoryBlockEntity;
-import com.zhuul.fluorescentthings.gui.screen.PedestalMenu;
+import com.zhuul.fluorescentthings.gui.screen.pedestal.PedestalMenu;
 import com.zhuul.fluorescentthings.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

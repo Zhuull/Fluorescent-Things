@@ -1,4 +1,4 @@
-package com.zhuul.fluorescentthings.gui.screen;
+package com.zhuul.fluorescentthings.gui.screen.pedestal;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
 import net.minecraft.client.gui.GuiGraphics;

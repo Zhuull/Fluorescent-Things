@@ -1,8 +1,8 @@
 package com.zhuul.fluorescentthings.gui;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.gui.screen.PedestalMenu;
-import com.zhuul.fluorescentthings.gui.screen.PulverizerMenu;
+import com.zhuul.fluorescentthings.gui.screen.pedestal.PedestalMenu;
+import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;

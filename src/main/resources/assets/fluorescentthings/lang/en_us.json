@@ -335,8 +335,9 @@
   "tooltip.fluorescentthings.automatic_lens.replant": "§74-slot inventory + seed buffer for replanting§r",
   "tooltip.fluorescentthings.automatic_lens.export": "§7Auto exports to nearby storage§r",
 
-  "tooltip.fluorescentthings.energy_per_tick" : "Use : %s FE/t",
-  "tooltip.fluorescentthings.energy_per_operation" : "%s FE per operation",
+  "tooltip.fluorescentthings.energy_input" : "§3Input : %s/%sFE/t§r",
+  "tooltip.fluorescentthings.energy_per_tick" : "§3Use : %sFE/t§r",
+  "tooltip.fluorescentthings.energy_per_operation" : "§3%sFE per operation§r",
   "tooltip.fluorescentthings.redstone_mode.disabled" : "Redstone ignored (default)",
   "tooltip.fluorescentthings.redstone_mode.high" : "Active on redstone signal HIGH only",
   "tooltip.fluorescentthings.redstone_mode.low" : "Active on redstone signal LOW only",
@@ -398,6 +399,9 @@
 
   "enchantment.fluorescentthings.skillful": "Skillful",
   "enchantment.fluorescentthings.skillful.desc": "Reduces the cooldown of knives.",
+
+  "enchantment.fluorescentthings.velocity": "Velocity",
+  "enchantment.fluorescentthings.velocity.desc": "Throws knives faster and farther.",
 
   "entity.fluorescentthings.quoll" : "Quoll",
   "entity.fluorescentthings.autunite_knife" : "Autunite Knife",

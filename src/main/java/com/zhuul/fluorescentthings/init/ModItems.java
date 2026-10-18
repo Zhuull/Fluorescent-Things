@@ -3,6 +3,8 @@ package com.zhuul.fluorescentthings.init;
 import java.util.function.Function;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.items.functional.upgrades.UpgradeItem;
+import com.zhuul.fluorescentthings.items.functional.upgrades.UpgradeType;
 import com.zhuul.fluorescentthings.items.armor.AutuniteHorseArmorItem;
 import com.zhuul.fluorescentthings.items.armor.FluoNetheriteArmorFactory;
 import com.zhuul.fluorescentthings.items.armor.MineralArmorFactory;
@@ -10,10 +12,6 @@ import com.zhuul.fluorescentthings.items.combat.*;
 import com.zhuul.fluorescentthings.items.food.*;
 import com.zhuul.fluorescentthings.items.functional.FluorescentCoalItem;
 import com.zhuul.fluorescentthings.items.functional.FluorescentWaterBucketItem;
-import com.zhuul.fluorescentthings.items.functional.upgrades.CapacityUpgrade;
-import com.zhuul.fluorescentthings.items.functional.upgrades.EfficiencyUpgrade;
-import com.zhuul.fluorescentthings.items.functional.upgrades.RedstoneUpgrade;
-import com.zhuul.fluorescentthings.items.functional.upgrades.SpeedUpgrade;
 import com.zhuul.fluorescentthings.items.ores.*;
 import com.zhuul.fluorescentthings.items.tools.AutuniteHammerItem;
 import com.zhuul.fluorescentthings.items.tools.AgrelliteHammerItem;
@@ -188,11 +186,10 @@ public class ModItems {
     public static final DeferredItem<BucketItem> FLUORESCENT_WATER_BUCKET = register("fluorescent_water_bucket", FluorescentWaterBucketItem::new);
 
     // UPGRADES
-    public static final DeferredItem<Item> SPEED_UPGRADE= register("speed_upgrade", SpeedUpgrade::new);
-    public static final DeferredItem<Item> EFFICIENCY_UPGRADE= register("efficiency_upgrade", EfficiencyUpgrade::new);
-    public static final DeferredItem<Item> CAPACITY_UPGRADE= register("capacity_upgrade", CapacityUpgrade::new);
-    public static final DeferredItem<Item> REDSTONE_UPGRADE= register("redstone_upgrade", RedstoneUpgrade::new);
-
+    public static final DeferredItem<Item> SPEED_UPGRADE= register("speed_upgrade", p -> new UpgradeItem(p, UpgradeType.SPEED));
+    public static final DeferredItem<Item> EFFICIENCY_UPGRADE= register("efficiency_upgrade", p -> new UpgradeItem(p, UpgradeType.EFFICIENCY));
+    public static final DeferredItem<Item> CAPACITY_UPGRADE= register("capacity_upgrade", p -> new UpgradeItem(p, UpgradeType.CAPACITY));
+    public static final DeferredItem<Item> REDSTONE_UPGRADE= register("redstone_upgrade", p -> new UpgradeItem(p, UpgradeType.REDSTONE));
 
     private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
         return ITEMS.registerItem(name, supplier, new Item.Properties());

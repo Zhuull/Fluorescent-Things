@@ -17,6 +17,7 @@ public class ModEnchantments {
 
     public static final ResourceKey<Enchantment> FLUO = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "fluo"));
     public static final ResourceKey<Enchantment> SKILLFUL = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "skillful"));
+    public static final ResourceKey<Enchantment> VELOCITY = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "velocity"));
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         var enchantments = context.lookup(Registries.ENCHANTMENT);
@@ -40,6 +41,17 @@ public class ModEnchantments {
                         items.getOrThrow(ModTags.Items.MINERAL_KNIFE),
                         10,
                         5,
+                        Enchantment.dynamicCost(1, 11),
+                        Enchantment.dynamicCost(21, 11),
+                        2,
+                        EquipmentSlotGroup.MAINHAND))
+        );
+
+        register(context, VELOCITY, Enchantment.enchantment(Enchantment.definition(
+                        items.getOrThrow(ModTags.Items.VELOCITY_ENCHANTABLE),
+                        items.getOrThrow(ModTags.Items.MINERAL_KNIFE),
+                        5,
+                        3,
                         Enchantment.dynamicCost(1, 11),
                         Enchantment.dynamicCost(21, 11),
                         2,

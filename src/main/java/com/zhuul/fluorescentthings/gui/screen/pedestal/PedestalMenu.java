@@ -1,7 +1,8 @@
-package com.zhuul.fluorescentthings.gui.screen;
+package com.zhuul.fluorescentthings.gui.screen.pedestal;
 
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntity;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
+import com.zhuul.fluorescentthings.gui.screen.AbstractInventoryMenu;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;

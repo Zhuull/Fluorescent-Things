@@ -759,6 +759,7 @@ public class ModRecipeProvider extends RecipeProvider {
         createPulverizerRecipe(ModItems.SCHEELITE_GEM.get(), 1, ModItems.SCHEELITE_DUST.get(), 3, 90);
         createPulverizerRecipe(ModItems.AGRELLITE_GEM.get(), 1, ModItems.AGRELLITE_DUST.get(), 3, 100);
     }
+
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/

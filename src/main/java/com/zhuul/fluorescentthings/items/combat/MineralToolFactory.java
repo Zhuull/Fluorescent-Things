@@ -136,6 +136,8 @@ public class MineralToolFactory {
         private static final float DAMAGE_BASE_VALUE = 1.5f;
         private static final float DAMAGE_MULTIPLIER = 1.5f;
         public static final int COOLDOWN = 15;// 15 tick delay between 2 shots
+        public static final float THROW_VELOCITY = 3.0f;
+        public static final float VELOCITY_BONUS_PER_LEVEL = 0.2f; //20%
 
         private static final Logger LOGGER = LogUtils.getLogger(); // Directly reference a slf4j logger
 
@@ -155,6 +157,7 @@ public class MineralToolFactory {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
 
             if (!level.isClientSide) {
+                HolderLookup.RegistryLookup<Enchantment> registrylookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
                 // used to determine total damage: material bonus + damage modifier + base player damage
                 float materialBonus = color.getToolMaterial().attackDamageBonus();
                 float damageModifier = color.getMultiplier(DAMAGE_BASE_VALUE);
@@ -166,10 +169,13 @@ public class MineralToolFactory {
                         level,
                         (materialBonus + damageModifier + 1.0f) * DAMAGE_MULTIPLIER // deals more damage by throwing rather than a classical attack
                 );
-                knifeProjectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 1.5f, 0f);
+
+                int velocityLevel = itemStack.getEnchantmentLevel(registrylookup.getOrThrow(ModEnchantments.VELOCITY));
+                float velocity = THROW_VELOCITY * (1.0f + VELOCITY_BONUS_PER_LEVEL * velocityLevel);
+                knifeProjectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, velocity, 0f);
+
                 level.addFreshEntity(knifeProjectile);
 
-                HolderLookup.RegistryLookup<Enchantment> registrylookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
                 //get enchantement level of SKILLFUL enchantment and adjust cooldown
                 float cdr = 1 - getCooldownReduction(itemStack.getEnchantmentLevel(registrylookup.getOrThrow(ModEnchantments.SKILLFUL)));
                 player.getCooldowns().addCooldown(itemStack, Math.round(COOLDOWN * cdr));

@@ -2,9 +2,10 @@ package com.zhuul.fluorescentthings.compat.jei.types;
 
 import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.gui.screen.PulverizerScreen;
+import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerScreen;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;
+import com.zhuul.fluorescentthings.utils.FormatUtils;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -24,8 +25,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-
-import java.awt.*;
 
 public class PulverizerRecipeCategory implements IRecipeCategory<PulverizerRecipe> {
     public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "pulverizer");
@@ -103,9 +102,9 @@ public class PulverizerRecipeCategory implements IRecipeCategory<PulverizerRecip
         int ENERGY_W = 14;
         int ENERGY_H = 56;
         if (mouseX >= ENERGY_X && mouseX < ENERGY_X + ENERGY_W && mouseY >= ENERGY_Y && mouseY < ENERGY_Y + ENERGY_H) {
-            int totalEnergy = recipe.processingTime().orElseGet(() -> Config.PULVERIZER_DEFAULT_PROCESSING_TIME.get()) * Config.PULVERIZER_BASE_ENERGY_PER_TICK.get();
-            tooltip.add(Component.translatable("tooltip.fluorescentthings.energy_per_operation", totalEnergy));
-            tooltip.add(Component.translatable("tooltip.fluorescentthings.energy_per_tick", Config.PULVERIZER_BASE_ENERGY_PER_TICK.get()));
+            int totalEnergy = recipe.processingTime().orElseGet(Config.PULVERIZER_DEFAULT_PROCESSING_TIME) * Config.PULVERIZER_BASE_ENERGY_PER_TICK.get();
+            tooltip.add(Component.translatable("tooltip.fluorescentthings.energy_per_operation", FormatUtils.exact(totalEnergy)));
+            tooltip.add(Component.translatable("tooltip.fluorescentthings.energy_per_tick", FormatUtils.exact(Config.PULVERIZER_BASE_ENERGY_PER_TICK.get())));
         }
     }
 }
