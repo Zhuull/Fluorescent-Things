@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.blocks.functional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
@@ -33,6 +34,10 @@ public class CustomWallTorchBlock extends WallTorchBlock {
         if (withSmoke)
             level.addParticle(ParticleTypes.SMOKE, d0 + d4 * (double) direction1.getStepX(), d1 + d3, d2 + d4 * (double) direction1.getStepZ(), 0.0F, 0.0F, 0.0F);
 
-        level.addParticle(this.flameParticle, d0 + d4 * (double) direction1.getStepX(), d1 + d3, d2 + d4 * (double) direction1.getStepZ(), 0.0F, 0.0F, 0.0F);
+        level.addParticle(this.getFlameParticle(randSource), d0 + d4 * (double) direction1.getStepX(), d1 + d3, d2 + d4 * (double) direction1.getStepZ(), 0.0F, 0.0F, 0.0F);
+    }
+
+    protected ParticleOptions getFlameParticle(RandomSource random) {
+        return this.flameParticle;
     }
 }

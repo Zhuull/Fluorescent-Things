@@ -379,6 +379,7 @@
   "subtitles.fluorescentthings.entity.quoll.ambient": "Quoll groans",
   "subtitles.fluorescentthings.entity.quoll.death": "Quoll dies",
   "subtitles.fluorescentthings.entity.quoll.hurt": "Quoll hurts",
+  "subtitles.fluorescentthings.entity.knife.throw": "Knife thrown",
 
   "item.fluorescentthings.bar_brawl_music_disc": "Bar Brawl Music Disc",
   "item.fluorescentthings.bar_brawl_music_disc.desc": "Bryan Tech - Bar Brawl (CC0)",
@@ -392,6 +393,8 @@
   "painting.fluorescentthings.holy_dust.author": "Zhuul",
 
   "effect.fluorescentthings.fluo": "Fluo",
+  "effect.fluorescentthings.fluo_halloween": "Ghostly Glow",
+  "effect.fluorescentthings.fluo_aprilfools": "Stealth Mode",
   "effect.fluorescentthings.fluo.description": "Make an entity shining in the dark",
 
   "enchantment.fluorescentthings.fluo": "Fluo",
@@ -409,6 +412,9 @@
   "entity.fluorescentthings.agrellite_knife" : "Agrellite Knife",
   "entity.fluorescentthings.wernerite_knife" : "Wernerite Knife",
 
-  "entity.minecraft.villager.fluorescentthings.fluorer" : "Fluorer"
-
+  "entity.minecraft.villager.fluorescentthings.fluorer" : "Fluorer",
+  "message.fluorescentthings.login_halloween": "Happy Halloween, %s ! The quolls are in a strange mood tonight...",
+  "message.fluorescentthings.login_christmas": "Merry Christmas, %s! The quolls have put on their finest hats.",
+  "message.fluorescentthings.login_new_year": "Happy New Year, %s! May your year be as bright as a fluorescent torch.",
+  "message.fluorescentthings.login_aprilfools": "Welcome back, %s! Your quolls have been replaced by exact replicas. Please do not be alarmed."
 }

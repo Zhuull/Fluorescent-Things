@@ -1,23 +1,17 @@
 package com.zhuul.fluorescentthings.items.combat;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
-
-import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-
 import com.mojang.logging.LogUtils;
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
 import com.zhuul.fluorescentthings.enchantment.ModEnchantments;
 import com.zhuul.fluorescentthings.entity.custom.KnifeProjectileEntity;
 import com.zhuul.fluorescentthings.init.ModEntities;
+import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.MineralColor;
-
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -26,17 +20,16 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public class MineralToolFactory {
 
@@ -154,14 +147,14 @@ public class MineralToolFactory {
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack itemStack = player.getItemInHand(hand);
 
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.KNIFE_THROW.get(), SoundSource.NEUTRAL, 0.5f, 0.4f / (player.getRandom().nextFloat() * 0.4f + 0.8f));
 
             if (!level.isClientSide) {
                 HolderLookup.RegistryLookup<Enchantment> registrylookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
                 // used to determine total damage: material bonus + damage modifier + base player damage
                 float materialBonus = color.getToolMaterial().attackDamageBonus();
                 float damageModifier = color.getMultiplier(DAMAGE_BASE_VALUE);
-                
+
                 KnifeProjectileEntity knifeProjectile = new KnifeProjectileEntity(
                         getKnifeEntityType(color).get(),
                         itemStack,

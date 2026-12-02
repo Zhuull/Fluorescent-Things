@@ -1,6 +1,8 @@
 package com.zhuul.fluorescentthings.sound;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
+import com.zhuul.fluorescentthings.common.SeasonalEvents.SeasonType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -17,16 +19,26 @@ public class ModSounds {
 
     public static final Supplier<SoundEvent> CHISEL_USE = registerSoundEvent("chisel_use");
 
-    public static final Supplier<SoundEvent> QUOLL_AMBIENT = registerSoundEvent("entity.quoll.ambient");
-    public static final Supplier<SoundEvent> QUOLL_HURT = registerSoundEvent("entity.quoll.hurt");
-    public static final Supplier<SoundEvent> QUOLL_DEATH = registerSoundEvent("entity.quoll.death");
+    public static final Supplier<SoundEvent> QUOLL_AMBIENT = registerSeasonalSoundEvent("entity.quoll.ambient", SeasonType.HALLOWEEN);
+    public static final Supplier<SoundEvent> QUOLL_HURT = registerSeasonalSoundEvent("entity.quoll.hurt", SeasonType.HALLOWEEN);
+    public static final Supplier<SoundEvent> QUOLL_DEATH = registerSeasonalSoundEvent("entity.quoll.death", SeasonType.HALLOWEEN);
+
+    public static final Supplier<SoundEvent> KNIFE_THROW = registerSeasonalSoundEvent("entity.knife.throw", SeasonType.APRIL_FOOLS);
 
     private static ResourceKey<JukeboxSong> createSong(String name) {
         return ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
     }
 
     private static Supplier<SoundEvent> registerSoundEvent(String name) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name);
+        return registerSoundEvent(name, name);
+    }
+
+    private static Supplier<SoundEvent> registerSeasonalSoundEvent(String name, SeasonType... seasons) {
+        return registerSoundEvent(name, name + SeasonalEvents.getSuffix(seasons));
+    }
+
+    private static Supplier<SoundEvent> registerSoundEvent(String name,  String soundPath) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, soundPath);
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 
@@ -34,3 +46,4 @@ public class ModSounds {
         SOUND_EVENTS.register(eventBus);
     }
 }
+

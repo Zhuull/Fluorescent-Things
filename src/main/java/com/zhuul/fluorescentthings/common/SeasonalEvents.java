@@ -8,7 +8,11 @@ public class SeasonalEvents {
     private static int lastCheckedDay = -1;
 
     public enum SeasonType {
-        NONE, CHRISTMAS, HALLOWEEN, APRIL_FOOLS, VALENTINE, NEW_YEAR
+        NONE(""), CHRISTMAS("_christmas"), HALLOWEEN("_halloween"), APRIL_FOOLS("_aprilfools"), VALENTINE("_valentine"), NEW_YEAR("_newyear");
+
+        private final String suffix;
+        SeasonType(String suffix) { this.suffix = suffix; }
+        public String getSuffix() { return suffix; }
     }
 
     // Cache the result and check 1 time per day only
@@ -42,17 +46,22 @@ public class SeasonalEvents {
     public static boolean isHalloween() { return getCurrentSeason() == SeasonType.HALLOWEEN; }
     public static boolean isChristmas() { return getCurrentSeason() == SeasonType.CHRISTMAS; }
 
+    public static String getSuffix() {
+        return getCurrentSeason().getSuffix();
+    }
+
+    public static String getSuffix(SeasonType... supportedSeasons) {
+        SeasonType current = getCurrentSeason();
+        for (SeasonType season : supportedSeasons) {
+            if (season == current) return current.getSuffix();
+        }
+        return "";
+    }
     /*
     Idées noel :
     - Message dans le chat au login
     - Quoll : Porte un petit bonnet de Noël
     - Torches fluorescentes : Clignotent doucement (tempo random) comme des guirlandes (voir si c'est faisable avec une texture animée)
-     */
-    /*
-    Idées Halloween :
-    - Message dans le chat au login
-    - Quoll : changer leurs sons pour quelque chose de plus inquiétant
-    - Effet "Fluo" : Renommé temporairement en "Ghostly Glow" avec une icône différente
      */
     /*
     Idées Saint valentin :
@@ -65,7 +74,7 @@ public class SeasonalEvents {
     Idées 1er avril :
     - Message dans le chat au login (humour)
     - Knives : Font un son de "BOING" au lieu du whoosh normal
-    - Effet "Fluo" : Renommé temporairement en "Ghostly Glow" avec une icône différente
+    - Effet "Fluo" : Renommé temporairement en "???" avec une icône différente
      */
     /*
     Idées nouvel an :

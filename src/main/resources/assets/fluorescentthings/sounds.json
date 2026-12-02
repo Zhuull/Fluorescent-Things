@@ -13,10 +13,24 @@
       "fluorescentthings:quoll_idle3"
     ]
   },
+  "entity.quoll.ambient_halloween": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.ambient",
+    "sounds": [
+      "fluorescentthings:quoll_idle1_halloween",
+      "fluorescentthings:quoll_idle2_halloween",
+      "fluorescentthings:quoll_idle3_halloween"
+    ]
+  },
   "entity.quoll.death": {
     "subtitle": "subtitles.fluorescentthings.entity.quoll.death",
     "sounds": [
       "fluorescentthings:quoll_death"
+    ]
+  },
+  "entity.quoll.death_halloween": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.death",
+    "sounds": [
+      "fluorescentthings:quoll_death_halloween"
     ]
   },
   "entity.quoll.hurt": {
@@ -24,6 +38,25 @@
     "sounds": [
       "fluorescentthings:quoll_hurt1",
       "fluorescentthings:quoll_hurt2"
+    ]
+  },
+  "entity.quoll.hurt_halloween": {
+    "subtitle": "subtitles.fluorescentthings.entity.quoll.hurt",
+    "sounds": [
+      "fluorescentthings:quoll_hurt1_halloween",
+      "fluorescentthings:quoll_hurt2_halloween"
+    ]
+  },
+  "entity.knife.throw_aprilfools": {
+    "subtitle": "subtitles.fluorescentthings.entity.knife.throw",
+    "sounds": [
+      "fluorescentthings:knife_throw_aprilfools"
+    ]
+  },
+  "entity.knife.throw": {
+    "subtitle": "subtitles.fluorescentthings.entity.knife.throw",
+    "sounds": [
+      { "name": "minecraft:entity.snowball.throw", "type": "event" }
     ]
   }
 }

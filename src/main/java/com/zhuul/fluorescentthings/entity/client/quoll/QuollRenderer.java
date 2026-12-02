@@ -3,6 +3,7 @@ package com.zhuul.fluorescentthings.entity.client.quoll;
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
 import com.zhuul.fluorescentthings.entity.QuollVariant;
 import com.zhuul.fluorescentthings.entity.custom.QuollEntity;
 import net.minecraft.Util;
@@ -58,5 +59,6 @@ public class QuollRenderer extends MobRenderer<QuollEntity, QuollRenderState, Qu
         // Quoll  glow when he is lighted in the night
         // get light from block source at this pos (not sky light)
         reusedState.shouldGlow = entity.level().getBrightness(LightLayer.BLOCK, entity.blockPosition()) >= GLOW_LIGHT_THRESHOLD && entity.level().isNight();
+        reusedState.hasChristmasHat = SeasonalEvents.isChristmas();
     }
 }

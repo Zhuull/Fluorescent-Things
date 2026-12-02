@@ -1,10 +1,15 @@
 package com.zhuul.fluorescentthings.events;
 
 import com.mojang.blaze3d.shaders.FogShape;
+import com.mojang.logging.LogUtils;
+import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntityRenderer;
 import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntityRenderer;
-import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
+import com.zhuul.fluorescentthings.common.SeasonalEvents.SeasonType;
+import com.zhuul.fluorescentthings.effect.ModEffects;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileRenderer;
+import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.gui.screen.pedestal.PedestalScreen;
 import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerScreen;
@@ -14,29 +19,33 @@ import com.zhuul.fluorescentthings.particle.ModParticles;
 import com.zhuul.fluorescentthings.utils.MineralColor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.FogRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.event.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector4f;
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-import com.zhuul.fluorescentthings.FluorescentThings;
-
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector4f;
+import org.slf4j.Logger;
+
+import java.util.Map;
 
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID, value = Dist.CLIENT)
@@ -143,6 +152,29 @@ public class ClientEventHandler {
                         fogParameters.red(), fogParameters.green(), fogParameters.blue(), fogParameters.alpha());
             }
         }, ModFluids.FLUORESCENT_WATER_TYPE.get());
+
+        event.registerMobEffect(new IClientMobEffectExtensions() {
+            private static final ResourceLocation FLUO_HALLOWEEN_ICON = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/mob_effect/fluo_halloween.png");
+            private static final Map<SeasonType, ResourceLocation> FLUO_SEASONAL_ICONS = Map.of(
+                    SeasonType.HALLOWEEN, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/mob_effect/fluo_halloween.png"),
+                    SeasonType.APRIL_FOOLS, ResourceLocation.withDefaultNamespace("textures/mob_effect/fluo_aprilfools.png")
+            );
+            @Override
+            public boolean renderInventoryIcon(MobEffectInstance instance, AbstractContainerScreen<?> screen, GuiGraphics guiGraphics, int x, int y, int blitOffset) {
+                ResourceLocation icon = FLUO_SEASONAL_ICONS.get(SeasonalEvents.getCurrentSeason());
+                if (icon == null) return false;
+                guiGraphics.blit(RenderType::guiTextured, icon, x, y + 7, 0, 0, 18, 18, 18, 18);
+                return true;
+            }
+
+            @Override
+            public boolean renderGuiIcon(MobEffectInstance instance, Gui gui, GuiGraphics guiGraphics, int x, int y, float z, float alpha) {
+                ResourceLocation icon = FLUO_SEASONAL_ICONS.get(SeasonalEvents.getCurrentSeason());
+                if (icon == null) return false;
+                guiGraphics.blit(RenderType::guiTextured, icon, x + 3, y + 3, 0, 0, 18, 18, 18, 18, ARGB.white(alpha));
+                return true;
+            }
+        }, ModEffects.FLUO_EFFECT);
     }
 
     @SubscribeEvent

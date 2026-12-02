@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.blocks.functional;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
@@ -28,6 +29,11 @@ public class CustomTorchBlock extends TorchBlock {
 
         if (withSmoke) level.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0F, 0.0F, 0.0F);
 
-        level.addParticle(this.flameParticle, d0, d1, d2, 0.0F, 0.0F, 0.0F);
+        level.addParticle(this.getFlameParticle(randSource), d0, d1, d2, 0.0F, 0.0F, 0.0F);
     }
+
+    protected ParticleOptions getFlameParticle(RandomSource random) {
+        return this.flameParticle;
+    }
+
 }

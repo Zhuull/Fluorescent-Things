@@ -1,19 +1,20 @@
 package com.zhuul.fluorescentthings.effect;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
-
+import com.zhuul.fluorescentthings.common.SeasonalEvents;
+import com.zhuul.fluorescentthings.common.SeasonalEvents.SeasonType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class FluoEffect extends MobEffect {
     private static final Map<LivingEntity, BlockPos> LIGHT_BLOCKS = new HashMap<>();
@@ -94,4 +95,10 @@ public class FluoEffect extends MobEffect {
 //        return duration % 5 == 0;
         return true;
     }
+
+    @Override
+    public @NotNull String getDescriptionId() {
+        return super.getDescriptionId() + SeasonalEvents.getSuffix(SeasonType.HALLOWEEN, SeasonType.APRIL_FOOLS);
+    }
+
 }

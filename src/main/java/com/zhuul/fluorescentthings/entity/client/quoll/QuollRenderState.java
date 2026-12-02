@@ -8,4 +8,5 @@ public class QuollRenderState extends LivingEntityRenderState {
     public final AnimationState idleAnimationState = new AnimationState();
     public QuollVariant variant;
     public boolean shouldGlow;
+    public boolean hasChristmasHat;
 }
