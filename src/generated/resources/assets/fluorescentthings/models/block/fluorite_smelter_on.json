@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "fluorescentthings:block/fluorite_smelter_front_on",
+    "side": "fluorescentthings:block/fluorite_smelter_side",
+    "top": "fluorescentthings:block/fluorite_smelter_top"
+  }
+}

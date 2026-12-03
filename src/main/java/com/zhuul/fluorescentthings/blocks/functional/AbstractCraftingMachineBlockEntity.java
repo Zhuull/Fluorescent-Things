@@ -163,6 +163,28 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
         return stack.getCapability(Capabilities.EnergyStorage.ITEM) == null && !stack.is(ModTags.Items.UPGRADE);
     }
 
+    /**
+     * Optional: true if the machine can pay for one tick of work. By default: enough RF.
+     */
+    protected boolean hasPowerForTick(R recipe) {
+        return energyStorage.getEnergyStored() >= this.currentEnergyPerTick;
+    }
+
+    /**
+     * Optional: speed bonus that does not come from upgrades (1.0 = none, 1.2 = 20% faster).
+     * Call requestRecompute() when it changes.
+     */
+    protected double speedBonus() {
+        return 1.0;
+    }
+
+    /**
+     * Optional: pay for one tick of work. By default: consume RF.
+     */
+    protected void consumePowerForTick(R recipe) {
+        energyStorage.consumeEnergy(this.currentEnergyPerTick);
+    }
+
     // ==================== Slots ====================
 
     public final int inputSlot(int index) {
@@ -173,7 +195,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
         return features.inputSlots() + index;
     }
 
-    public final CraftingFeatures getFeatures(){
+    public final CraftingFeatures getFeatures() {
         return features;
     }
 
@@ -221,6 +243,34 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
             this.redstoneMode = RedstoneMode.DISABLED;
         }
     }
+
+    protected final int getMaxProgress() {
+        return maxProgress;
+    }
+
+    /**
+     * @return true if {@code result} can be added to the output slot (same item and components, enough room)
+     */
+    protected final boolean canFitInOutput(int slot, ItemStack result) {
+        ItemStack current = inventory.getStackInSlot(slot);
+        if (current.isEmpty()) {
+            return result.getCount() <= result.getMaxStackSize();
+        }
+        return ItemStack.isSameItemSameComponents(current, result) && current.getCount() + result.getCount() <= current.getMaxStackSize();
+    }
+
+    /**
+     * Add {@code result} to the output slot. Check canFitInOutput first.
+     */
+    protected final void insertIntoOutput(int slot, ItemStack result) {
+        ItemStack current = inventory.getStackInSlot(slot);
+        if (current.isEmpty()) {
+            inventory.setStackInSlot(slot, result.copy());
+        } else {
+            inventory.setStackInSlot(slot, current.copyWithCount(current.getCount() + result.getCount()));
+        }
+    }
+
     // ==================== Tick ====================
 
     @Override
@@ -254,7 +304,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
                 }
 
                 if (canWork(holder.value())) {
-                    energyStorage.consumeEnergy(this.currentEnergyPerTick);
+                    consumePowerForTick(holder.value());
                     progress();
                     isLit = true;
                     if (hasFinished()) {
@@ -291,7 +341,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
      * @return true if the machine can advance its craft this tick: room in the output and enough energy
      */
     private boolean canWork(R recipe) {
-        return hasRoomForOutput(recipe) && energyStorage.getEnergyStored() >= this.currentEnergyPerTick;
+        return hasRoomForOutput(recipe) && hasPowerForTick(recipe);
     }
 
     protected final Optional<RecipeHolder<R>> getCurrentRecipe() {
@@ -314,6 +364,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
     private boolean hasFinished() {
         return this.progress >= this.maxProgress;
     }
+
     // ==================== Upgrades effect ====================
 
     @Override
@@ -333,7 +384,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
         int newCapacity = Math.max(1, (int) Math.round(Config.MACHINE_BASE_ENERGY_CAPACITY.get() * capacity));
         int newMaxReceive = Math.max(1, (int) Math.round(Config.MACHINE_BASE_ENERGY_MAX_RECEIVE.get() * capacity));
 
-        this.maxProgress = Math.max(1, (int) Math.round(baseTicks * Math.pow(multiplier, speed)));
+        this.maxProgress = Math.max(1, (int) Math.round(baseTicks * Math.pow(multiplier, speed) / speedBonus()));
         this.currentEnergyPerTick = Math.max(1, (int) Math.round(baseEnergyPerTick() * Math.pow(multiplier, energy)));
         energyStorage.updateLimits(newCapacity, newMaxReceive);
         this.currentEnergyPerOperation = this.currentEnergyPerTick * this.maxProgress;

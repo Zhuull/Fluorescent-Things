@@ -1,0 +1,19 @@
+{
+  "values": {
+    "fluorescentthings:agrellite_dust": {
+      "multiplier": 5
+    },
+    "fluorescentthings:autunite_dust": {
+      "multiplier": 2
+    },
+    "fluorescentthings:fluonetherite_dust": {
+      "multiplier": 6
+    },
+    "fluorescentthings:scheelite_dust": {
+      "multiplier": 4
+    },
+    "fluorescentthings:wernerite_dust": {
+      "multiplier": 3
+    }
+  }
+}

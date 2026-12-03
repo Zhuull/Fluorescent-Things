@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "fluorescentthings:autunite_gem",
+    "B": "minecraft:blast_furnace",
+    "i": "minecraft:iron_ingot",
+    "s": "minecraft:smooth_stone",
+    "w": "fluorescentthings:wernerite_gem"
+  },
+  "pattern": [
+    "iAi",
+    "wBw",
+    "sss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:fluorite_smelter"
+  }
+}

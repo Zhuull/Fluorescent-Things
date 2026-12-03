@@ -273,6 +273,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('A', ModItems.AUTUNITE_GEM.get())
                 .unlockedBy("has_wernerite_gem", has(ModItems.WERNERITE_GEM)).save(output);
 
+        //fluorite smelter
+        shaped(RecipeCategory.MISC, ModBlocks.FLUORITE_SMELTER.get())
+                .pattern("iAi")
+                .pattern("wBw")
+                .pattern("sss")
+                .define('i', Items.IRON_INGOT)
+                .define('A', ModItems.AUTUNITE_GEM.get())
+                .define('w', ModItems.WERNERITE_GEM.get())
+                .define('B', Items.BLAST_FURNACE)
+                .define('s', Items.SMOOTH_STONE)
+                .unlockedBy("has_wernerite_gem", has(ModItems.WERNERITE_GEM)).save(output);
+
         //glass
         createGlassRecipes(ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModItems.AUTUNITE_DUST.get());
         createGlassRecipes(ModBlocks.SCHEELITE_FLUORESCENT_GLASS_PANE.get(), ModBlocks.SCHEELITE_FLUORESCENT_GLASS.get(), ModItems.SCHEELITE_DUST.get());

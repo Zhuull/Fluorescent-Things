@@ -1,5 +1,7 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
+import com.zhuul.fluorescentthings.datamap.ModDataMaps;
+import com.zhuul.fluorescentthings.datamap.SmelterFlux;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -36,5 +38,12 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.FLUORESCENT_WHEAT.getId(), new Compostable(0.6f),false)
                 .add(ModItems.FLUORESCENT_WHEAT_SEEDS.getId(), new Compostable(0.4f),false)
                 .add(ModItems.FLUORESCENT_BERRY.getId(), new Compostable(0.3f),false);
+
+        this.builder(ModDataMaps.SMELTER_FLUX)
+                .add(ModItems.AUTUNITE_DUST.getId(), new SmelterFlux(2, 1), false)
+                .add(ModItems.WERNERITE_DUST.getId(), new SmelterFlux(3, 1), false)
+                .add(ModItems.SCHEELITE_DUST.getId(), new SmelterFlux(4, 1), false)
+                .add(ModItems.AGRELLITE_DUST.getId(), new SmelterFlux(5, 1), false)
+                .add(ModItems.FLUONETHERITE_DUST.getId(), new SmelterFlux(6, 1), false);
     }
 }

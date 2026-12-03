@@ -1,6 +1,7 @@
 package com.zhuul.fluorescentthings.events;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.datamap.ModDataMaps;
 import com.zhuul.fluorescentthings.entity.client.quoll.QuollModel;
 import com.zhuul.fluorescentthings.entity.client.knife.KnifeProjectileModel;
 import com.zhuul.fluorescentthings.entity.custom.QuollEntity;
@@ -13,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @EventBusSubscriber(modid = FluorescentThings.MOD_ID)
 public class ModEventBusEvents {
@@ -34,6 +36,10 @@ public class ModEventBusEvents {
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(ModEntities.QUOLL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
 
+    @SubscribeEvent
+    public static void registerDataMapTypes(RegisterDataMapTypesEvent event) {
+        event.register(ModDataMaps.SMELTER_FLUX);
     }
 }

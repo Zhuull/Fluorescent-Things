@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fluorescentthings:fluorite_smelter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wernerite_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fluorescentthings:wernerite_gem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wernerite_gem"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fluorescentthings:fluorite_smelter"
+    ]
+  }
+}

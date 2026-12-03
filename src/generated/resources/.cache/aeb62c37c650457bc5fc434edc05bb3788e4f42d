@@ -1,4 +1,4 @@
-// 1.21.4	2026-12-02T23:38:41.1071083	Tags for minecraft:item mod id fluorescentthings
+// 1.21.4	2026-12-03T01:30:55.9882294	Tags for minecraft:item mod id fluorescentthings
 eb56bf26bdff7a9517c5c3c00f675ad437518d2f data/c/tags/item/crops.json
 30bf0df88fdfd72d39f8db4a2b980b1922e49bc5 data/c/tags/item/dyed.json
 1b749673b8e792b29ef934d3653a4d06fa591706 data/c/tags/item/enchantables.json
@@ -34,7 +34,7 @@ abd0a00b2789d8083ffb5a0cc13c0308cf08ed3b data/fluorescentthings/tags/item/fluore
 c209c47aee58fae1993695201c80e863ffe5a056 data/fluorescentthings/tags/item/fluorescent_logs.json
 73cedf09d642cd8357d1d114517868f51c96b099 data/fluorescentthings/tags/item/hammers.json
 e1d20b55915b470f80bba6e1353f48311de9b123 data/fluorescentthings/tags/item/lens.json
-4bc3e69b00f758c725bc29e3dddde34598a913bc data/fluorescentthings/tags/item/machines.json
+db9b0f787758a7e86b21dca312864154e0462c3a data/fluorescentthings/tags/item/machines.json
 a1404d18ef8868e7278979c533189953699bbc69 data/fluorescentthings/tags/item/mineral_block.json
 09ed333afa931b041af85e690ba8e43499a3817b data/fluorescentthings/tags/item/mineral_dust.json
 5dee7d37d5fc7f3326ab2e0cfb54da286758f3ef data/fluorescentthings/tags/item/mineral_gem.json
@@ -48,6 +48,7 @@ ac308b03897af39ef3328215dd235ccbedb1ee53 data/fluorescentthings/tags/item/quoll_
 26ac438445957cf4c16efc4608f825d327afcf35 data/fluorescentthings/tags/item/scheelite_tool_materials.json
 40e59339040a7d722027e73f6baf4c42849c524e data/fluorescentthings/tags/item/shaxes.json
 d19cc08202950f7fc4ccffd1dfba027da946eb95 data/fluorescentthings/tags/item/skillful_enchantable.json
+44fe3dc6aabd08e6c7b33840a23c88b1d1ed768f data/fluorescentthings/tags/item/smelter_multipliable.json
 be5d53feeb97f56436dfe0e84cc661aa9457df49 data/fluorescentthings/tags/item/transformable_items.json
 b7d489e0f90743a1260072a738c4e0a202dfba72 data/fluorescentthings/tags/item/upgrade.json
 d19cc08202950f7fc4ccffd1dfba027da946eb95 data/fluorescentthings/tags/item/velocity_enchantable.json

@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -34,10 +33,6 @@ public class PulverizerBlockEntity extends AbstractCraftingMachineBlockEntity<Pu
     public static final int CAPACITY_UPGRADE_SLOT = 5;
     public static final int REDSTONE_UPGRADE_SLOT = 6;
     public static final int MAX_REDSTONE_UPGRADE = 1;
-    private static final int DEFAULT_STACK_SIZE = 64;
-
-    // The pulverizer has no machine specific ContainerData
-    public static final int DATA_SLOTS = DATA_CRAFTING_END;
 
     public PulverizerBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), pos, blockState, CraftingFeatures.DEFAULT, upgradeSlots());
@@ -81,16 +76,13 @@ public class PulverizerBlockEntity extends AbstractCraftingMachineBlockEntity<Pu
 
     @Override
     protected boolean hasRoomForOutput(PulverizerRecipe recipe) {
-        ItemStack output = recipe.output();
-        return canInsertAmountIntoOutputSlot(output.getCount()) && canInsertItemIntoOutputSlot(output);
+        return canFitInOutput(OUTPUT_SLOT, recipe.output());
     }
 
     @Override
     protected void craft(PulverizerRecipe recipe) {
-        ItemStack output = recipe.output();
-
         inventory.extractItem(INPUT_SLOT, recipe.inputItem().count(), false);
-        inventory.setStackInSlot(OUTPUT_SLOT, new ItemStack(output.getItem(), inventory.getStackInSlot(OUTPUT_SLOT).getCount() + output.getCount()));
+        insertIntoOutput(OUTPUT_SLOT, recipe.output());
     }
 
     @Override
@@ -106,19 +98,5 @@ public class PulverizerBlockEntity extends AbstractCraftingMachineBlockEntity<Pu
     @Override
     protected int baseEnergyPerTick() {
         return Config.PULVERIZER_BASE_ENERGY_PER_TICK.get();
-    }
-
-    // ==================== internal methods ====================
-
-    private boolean canInsertItemIntoOutputSlot(ItemStack output) {
-        ItemStack outputSlot = inventory.getStackInSlot(OUTPUT_SLOT);
-        return outputSlot.isEmpty() || outputSlot.getItem() == output.getItem();
-    }
-
-    private boolean canInsertAmountIntoOutputSlot(int count) {
-        ItemStack outputSlot = inventory.getStackInSlot(OUTPUT_SLOT);
-        int maxCount = outputSlot.isEmpty() ? DEFAULT_STACK_SIZE : outputSlot.getMaxStackSize();
-        int currentCount = outputSlot.getCount();
-        return currentCount + count <= maxCount;
     }
 }

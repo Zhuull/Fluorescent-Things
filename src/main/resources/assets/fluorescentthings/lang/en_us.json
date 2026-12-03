@@ -89,6 +89,7 @@
   "block.fluorescentthings.auto_advanced_photonfarm_lens": "Advanced Photonfarm Lens (auto)",
   "block.fluorescentthings.pedestal": "Pedestal",
   "block.fluorescentthings.pulverizer": "Pulverizer",
+  "block.fluorescentthings.fluorite_smelter": "fluorite smelter",
 
   "item.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
   "item.fluorescentthings.fluorescent_stairs": "Fluorescent Stairs",
@@ -278,6 +279,7 @@
 
   "item.fluorescentthings.pedestal": "Pedestal",
   "item.fluorescentthings.pulverizer": "Pulverizer",
+  "item.fluorescentthings.fluorite_smelter": "Fluorite Smelter",
 
   "item.fluorescentthings.speed_upgrade": "Speed upgrade",
   "item.fluorescentthings.efficiency_upgrade": "Efficiency upgrade",

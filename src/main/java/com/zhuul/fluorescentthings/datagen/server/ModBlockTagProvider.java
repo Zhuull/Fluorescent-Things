@@ -274,7 +274,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
         tag(ModTags.Blocks.MACHINES).addTag(ModTags.Blocks.LENS).add(
                 ModBlocks.PEDESTAL.get(),
-                ModBlocks.PULVERIZER.get()
+                ModBlocks.PULVERIZER.get(),
+                ModBlocks.FLUORITE_SMELTER.get()
         );
 
         tag(ModTags.Blocks.LENS).add(

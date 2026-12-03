@@ -2,6 +2,7 @@
   "values": [
     "#fluorescentthings:lens",
     "fluorescentthings:pedestal",
-    "fluorescentthings:pulverizer"
+    "fluorescentthings:pulverizer",
+    "fluorescentthings:fluorite_smelter"
   ]
 }

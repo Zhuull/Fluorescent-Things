@@ -119,6 +119,17 @@ public class Config {
             .comment("Activate the auto-output toggle in the machines")
             .define("machineAutoOutputEnabled", true);
 
+    public static final ModConfigSpec.BooleanValue SMELTER_FLUX_ENABLED = builder
+            .comment("Enable or disable the flux multiplier of the Fluorite Smelter.",
+                    "When disabled, the smelter works 1:1 like a regular furnace and never consumes flux.",
+                    "The multiplier and consumption of each flux are defined in the data map 'fluorescentthings:smelter_flux' (editable by datapack).")
+            .define("smelterFluxEnabled", true);
+
+    public static final ModConfigSpec.IntValue SMELTER_BASE_ENERGY_PER_TICK = builder
+            .comment("Base energy consumption (RF/tick) of the Fluorite Smelter when running on RF without any upgrade.",
+                    "Default: 10 (2000 RF per item for a 200 ticks recipe)")
+            .defineInRange("smelterBaseEnergyPerTick", 10, 0, Integer.MAX_VALUE);
+
 
     public static final ModConfigSpec SPEC = builder.build();
 

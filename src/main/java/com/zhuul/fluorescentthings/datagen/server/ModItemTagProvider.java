@@ -1,9 +1,9 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.init.ModItems;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -572,7 +572,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
         );
         tag(ModTags.Items.MACHINES).addTag(ModTags.Items.LENS).add(
                 ModBlocks.PEDESTAL.asItem(),
-                ModBlocks.PULVERIZER.asItem()
+                ModBlocks.PULVERIZER.asItem(),
+                ModBlocks.FLUORITE_SMELTER.asItem()
         );
         tag(ModTags.Items.LENS).add(
                 ModBlocks.PHOTONFARM_LENS.asItem(),
@@ -585,5 +586,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModItems.CAPACITY_UPGRADE.get(),
                 ModItems.REDSTONE_UPGRADE.get()
         );
+
+        tag(ModTags.Items.SMELTER_MULTIPLIABLE).addTag(Tags.Items.ORES).addTag(Tags.Items.RAW_MATERIALS);
+
     }
 }

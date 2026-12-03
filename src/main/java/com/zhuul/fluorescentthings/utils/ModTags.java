@@ -56,6 +56,8 @@ public class ModTags {
         public static final TagKey<Item> MACHINES = createTag("machines");
         public static final TagKey<Item> UPGRADE = createTag("upgrade");
 
+        public static final TagKey<Item> SMELTER_MULTIPLIABLE = createTag("smelter_multipliable");
+
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name));
         }

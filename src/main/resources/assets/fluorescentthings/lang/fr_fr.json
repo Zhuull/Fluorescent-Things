@@ -89,6 +89,7 @@
   "block.fluorescentthings.auto_advanced_photonfarm_lens": "Lentille avancée de ferme à photons (auto)",
   "block.fluorescentthings.pedestal": "Piedestal",
   "block.fluorescentthings.pulverizer": "Pulveriseur",
+  "block.fluorescentthings.fluorite_smelter": "Fonderie à fluorite",
 
   "item.fluorescentthings.fluorescent_stone": "Pierre fluorescente",
   "item.fluorescentthings.fluorescent_stairs": "Escaliers fluorescents",
@@ -279,6 +280,7 @@
 
   "item.fluorescentthings.pedestal": "Piedestal",
   "item.fluorescentthings.pulverizer": "Pulveriseur",
+  "item.fluorescentthings.fluorite_smelter": "Fonderie à fluorite",
 
   "item.fluorescentthings.speed_upgrade": "Amélioration de vitesse",
   "item.fluorescentthings.efficiency_upgrade": "Amélioration d'efficacité",
