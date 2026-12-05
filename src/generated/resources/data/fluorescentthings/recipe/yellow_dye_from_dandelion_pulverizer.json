@@ -1,0 +1,10 @@
+{
+  "type": "fluorescentthings:pulverizer",
+  "count": 1,
+  "ingredient": "minecraft:dandelion",
+  "processingTime": 40,
+  "result": {
+    "count": 2,
+    "id": "minecraft:yellow_dye"
+  }
+}

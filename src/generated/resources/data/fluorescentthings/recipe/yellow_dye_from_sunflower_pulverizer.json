@@ -1,0 +1,10 @@
+{
+  "type": "fluorescentthings:pulverizer",
+  "count": 1,
+  "ingredient": "minecraft:sunflower",
+  "processingTime": 40,
+  "result": {
+    "count": 4,
+    "id": "minecraft:yellow_dye"
+  }
+}

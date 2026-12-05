@@ -1,0 +1,10 @@
+{
+  "type": "fluorescentthings:pulverizer",
+  "count": 1,
+  "ingredient": "#c:gravels",
+  "processingTime": 40,
+  "result": {
+    "count": 1,
+    "id": "minecraft:sand"
+  }
+}

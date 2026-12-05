@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.zhuul.fluorescentthings.recipe.PulverizerRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -770,6 +771,44 @@ public class ModRecipeProvider extends RecipeProvider {
         createPulverizerRecipe(ModItems.WERNERITE_GEM.get(), 1, ModItems.WERNERITE_DUST.get(), 3, 80);
         createPulverizerRecipe(ModItems.SCHEELITE_GEM.get(), 1, ModItems.SCHEELITE_DUST.get(), 3, 90);
         createPulverizerRecipe(ModItems.AGRELLITE_GEM.get(), 1, ModItems.AGRELLITE_DUST.get(), 3, 100);
+
+        // ---- Vanilla extras
+        createPulverizerRecipe(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS, 1, Items.SAND, 3, 60);
+        createPulverizerRecipe(Tags.Items.SANDSTONE_RED_BLOCKS, 1, Items.RED_SAND, 3, 60);
+        createPulverizerRecipe(Tags.Items.GLASS_BLOCKS_COLORLESS, 1, Items.SAND, 1, 40);
+        createPulverizerRecipe(Tags.Items.GRAVELS, 1, Items.SAND, 1, 40);
+        createPulverizerRecipe(Items.GLOWSTONE, 1, Items.GLOWSTONE_DUST, 3, 40);
+        createPulverizerRecipe(Items.BLAZE_ROD, 1, Items.BLAZE_POWDER, 3, 40);
+        createPulverizerRecipe(Items.BONE, 1, Items.BONE_MEAL, 4, 40);
+        createPulverizerRecipe(Items.SUGAR_CANE, 1, Items.SUGAR, 2, 40);
+        createPulverizerRecipe(ItemTags.WOOL, 1, Items.STRING, 4, 40);
+        createPulverizerRecipe(Items.CLAY, 1, Items.CLAY_BALL, 4, 40);
+        createPulverizerRecipe(Items.AMETHYST_BLOCK, 1, Items.AMETHYST_SHARD, 3, 40);
+        createPulverizerRecipe(Items.QUARTZ_BLOCK, 1, Items.QUARTZ, 3, 40);
+
+        // Flowers: twice the vanilla amount of dye
+        createPulverizerRecipe(Items.DANDELION, 1, Items.YELLOW_DYE, 2, 40);
+        createPulverizerRecipe(Items.POPPY, 1, Items.RED_DYE, 2, 40);
+        createPulverizerRecipe(Items.BLUE_ORCHID, 1, Items.LIGHT_BLUE_DYE, 2, 40);
+        createPulverizerRecipe(Items.ALLIUM, 1, Items.MAGENTA_DYE, 2, 40);
+        createPulverizerRecipe(Items.AZURE_BLUET, 1, Items.LIGHT_GRAY_DYE, 2, 40);
+        createPulverizerRecipe(Items.RED_TULIP, 1, Items.RED_DYE, 2, 40);
+        createPulverizerRecipe(Items.ORANGE_TULIP, 1, Items.ORANGE_DYE, 2, 40);
+        createPulverizerRecipe(Items.WHITE_TULIP, 1, Items.LIGHT_GRAY_DYE, 2, 40);
+        createPulverizerRecipe(Items.PINK_TULIP, 1, Items.PINK_DYE, 2, 40);
+        createPulverizerRecipe(Items.OXEYE_DAISY, 1, Items.LIGHT_GRAY_DYE, 2, 40);
+        createPulverizerRecipe(Items.CORNFLOWER, 1, Items.BLUE_DYE, 2, 40);
+        createPulverizerRecipe(Items.LILY_OF_THE_VALLEY, 1, Items.WHITE_DYE, 2, 40);
+        createPulverizerRecipe(Items.WITHER_ROSE, 1, Items.BLACK_DYE, 2, 40);
+        createPulverizerRecipe(Items.TORCHFLOWER, 1, Items.ORANGE_DYE, 2, 40);
+        createPulverizerRecipe(Items.OPEN_EYEBLOSSOM, 1, Items.ORANGE_DYE, 2, 40);
+        createPulverizerRecipe(Items.CLOSED_EYEBLOSSOM, 1, Items.GRAY_DYE, 2, 40);
+        createPulverizerRecipe(Items.PINK_PETALS, 1, Items.PINK_DYE, 2, 40);
+        createPulverizerRecipe(Items.SUNFLOWER, 1, Items.YELLOW_DYE, 4, 40);
+        createPulverizerRecipe(Items.LILAC, 1, Items.MAGENTA_DYE, 4, 40);
+        createPulverizerRecipe(Items.ROSE_BUSH, 1, Items.RED_DYE, 4, 40);
+        createPulverizerRecipe(Items.PEONY, 1, Items.PINK_DYE, 4, 40);
+        createPulverizerRecipe(Items.PITCHER_PLANT, 1, Items.CYAN_DYE, 4, 40);
     }
 
     /* ======================== INTERNAL ======================== INTERNAL ======================== INTERNAL ========================*/
@@ -954,4 +993,14 @@ public class ModRecipeProvider extends RecipeProvider {
 
         output.accept(ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name)), recipe, null);
     }
+
+    protected void createPulverizerRecipe(TagKey<Item> ingredients, int ingredientsCount, ItemLike recipeOutput, int outputCount, int processingTime) {
+        // a tag path can contain "/" (e.g. "sandstone/uncolored_blocks"): not allowed in a recipe id
+        String name = BuiltInRegistries.ITEM.getKey(recipeOutput.asItem()).getPath() + "_from_" + ingredients.location().getPath().replace('/', '_') + "_pulverizer";
+
+        PulverizerRecipe recipe = new PulverizerRecipe(new SizedIngredient(tag(ingredients), ingredientsCount), new ItemStack(recipeOutput, outputCount), Optional.of(processingTime));
+
+        output.accept(ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, name)), recipe, null);
+    }
+
 }
