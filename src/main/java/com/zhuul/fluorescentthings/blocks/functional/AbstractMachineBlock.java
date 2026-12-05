@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -30,6 +31,8 @@ public abstract class AbstractMachineBlock<T extends AbstractEnergyBlockEntity> 
 
     protected AbstractMachineBlock(Properties properties, Supplier<BlockEntityType<T>> blockEntityType) {
         super(properties
+                .strength(3.5f)
+                .sound(SoundType.METAL)
                 .requiresCorrectToolForDrops()
         );
         this.blockEntityType = blockEntityType;

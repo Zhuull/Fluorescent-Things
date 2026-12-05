@@ -360,6 +360,7 @@
   "tooltip.fluorescentthings.machine.auto_output.off": "Auto-éject: OFF",
   "tooltip.fluorescentthings.machine.auto_output.on_short": "Eject: ON",
   "tooltip.fluorescentthings.machine.auto_output.off_short": "Eject: OFF",
+  "tooltip.fluorescentthings.fluorite_smelter.flux_slot": "Fondant : multiplie le rendement des minerais (poudres de fluorite)",
 
   "jade.fluorescentthings.lens.crop_detected": "✓ Culture détectée",
   "jade.fluorescentthings.lens.no_crop": "✗ Aucune culture détectée",
@@ -369,6 +370,9 @@
   "jade.fluorescentthings.pedestal.item_detected": "Contains an item",
   "jade.fluorescentthings.pedestal.no_item": "Does not contains any item",
   "config.jade.plugin_fluorescentthings.pedestal": "Information du bloc contenu dans le piedestal",
+
+  "jei.fluorescentthings.smelter_flux": "Fondant de la Fonderie à fluorite : multiplie le rendement des minerais par %s, en consommant %s par opération",
+  "jei.fluorescentthings.fluorite_smelter.with_flux": "Avec fondant :",
 
   "subtitles.fluorescentthings.chisel_use": "Burin utilisé",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

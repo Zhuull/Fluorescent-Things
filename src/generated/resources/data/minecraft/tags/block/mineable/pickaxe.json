@@ -41,6 +41,7 @@
     "fluorescentthings:photonfarm_lens",
     "fluorescentthings:advanced_photonfarm_lens",
     "fluorescentthings:auto_advanced_photonfarm_lens",
-    "fluorescentthings:pedestal"
+    "fluorescentthings:pedestal",
+    "#fluorescentthings:machines"
   ]
 }

@@ -3,8 +3,8 @@ package com.zhuul.fluorescentthings.events;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.logging.LogUtils;
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.blocks.functional.common.MachineLedRenderer;
 import com.zhuul.fluorescentthings.blocks.functional.pedestal.PedestalBlockEntityRenderer;
-import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockEntityRenderer;
 import com.zhuul.fluorescentthings.common.SeasonalEvents;
 import com.zhuul.fluorescentthings.common.SeasonalEvents.SeasonType;
 import com.zhuul.fluorescentthings.effect.ModEffects;
@@ -13,6 +13,7 @@ import com.zhuul.fluorescentthings.entity.client.quoll.QuollRenderer;
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.gui.screen.pedestal.PedestalScreen;
 import com.zhuul.fluorescentthings.gui.screen.pulverizer.PulverizerScreen;
+import com.zhuul.fluorescentthings.gui.screen.smelter.FluoriteSmelterScreen;
 import com.zhuul.fluorescentthings.init.*;
 import com.zhuul.fluorescentthings.particle.MineralParticles;
 import com.zhuul.fluorescentthings.particle.ModParticles;
@@ -212,12 +213,15 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL_BLOCK_ENTITY.get(), PedestalBlockEntityRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), PulverizerBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PULVERIZER_BLOCK_ENTITY.get(), MachineLedRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FLUORITE_SMELTER_BLOCK_ENTITY.get(), MachineLedRenderer::new);
     }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.PEDESTAL_MENU.get(), PedestalScreen::new);
         event.register(ModMenuTypes.PULVERIZER_MENU.get(), PulverizerScreen::new);
+        event.register(ModMenuTypes.FLUORITE_SMELTER_MENU.get(), FluoriteSmelterScreen::new);
+
     }
 }

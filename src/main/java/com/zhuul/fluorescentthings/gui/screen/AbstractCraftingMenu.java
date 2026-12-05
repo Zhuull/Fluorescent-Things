@@ -1,5 +1,6 @@
 package com.zhuul.fluorescentthings.gui.screen;
 
+import com.zhuul.fluorescentthings.FluorescentThings;
 import com.zhuul.fluorescentthings.blocks.functional.AbstractCraftingMachineBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.AbstractEnergyBlockEntity;
 import com.zhuul.fluorescentthings.blocks.functional.common.RedstoneMode;
@@ -7,6 +8,7 @@ import com.zhuul.fluorescentthings.blocks.functional.common.RelativeFace;
 import com.zhuul.fluorescentthings.blocks.functional.common.SideConfig;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
@@ -15,6 +17,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
  * Base menu of the crafting machines: progress, redstone mode, face configuration, buttons and shift-click.
@@ -33,9 +36,15 @@ public abstract class AbstractCraftingMenu<T extends AbstractCraftingMachineBloc
 
     public static final int BUTTON_FLAG_REVERSE = 0x100; // Added to a button id (with |) when the click must act in reverse (right click)
 
+    public static final ResourceLocation EMPTY_BATTERY_SLOT_SPRITE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "container/slot/battery");
+
     protected AbstractCraftingMenu(MenuType<?> menuType, int containerId, Inventory playerInventory, T blockEntity,
                                    ContainerData data, Block block, Layout layout) {
         super(menuType, containerId, playerInventory, blockEntity, data, block, layout);
+    }
+
+    protected Slot addBatterySlot(int x, int y) {
+        return this.addSlot(new SlotItemHandler(blockEntity.inventory, blockEntity.batterySlot(), x, y).setBackground(EMPTY_BATTERY_SLOT_SPRITE));
     }
 
     // ==================== Synced values ====================

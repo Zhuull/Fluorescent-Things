@@ -55,7 +55,7 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
     public static final int SIDE_PANEL_ENERGY_HEIGHT = 32;
     // Side config panel : positions relative to panel top-left
     private static final int PANEL_DRAW_WIDTH = 91;
-    private static final int PANEL_DRAW_HEIGHT = 133;
+    private static final int PANEL_DRAW_HEIGHT = 137;
     private static final int PANEL_TAB_WIDTH = 24;
     private static final int PANEL_TAB_HEIGHT = 26;
     private int panelX;

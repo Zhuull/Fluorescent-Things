@@ -1,9 +1,12 @@
-package com.zhuul.fluorescentthings.blocks.functional.pulverizer;
+package com.zhuul.fluorescentthings.blocks.functional.common;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.zhuul.fluorescentthings.FluorescentThings;
+import com.zhuul.fluorescentthings.blocks.functional.AbstractEnergyBlockEntity;
+import com.zhuul.fluorescentthings.items.functional.upgrades.UpgradeType;
+import net.minecraft.Util;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -11,49 +14,58 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
 
-public class PulverizerBlockEntityRenderer implements BlockEntityRenderer<PulverizerBlockEntity> {
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
 
-    private static final ResourceLocation LED_SPEED = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/block/pulverizer_led_speed.png");
-    private static final ResourceLocation LED_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/block/pulverizer_led_efficiency.png");
-    private static final ResourceLocation LED_CAPACITY = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/block/pulverizer_led_capacity.png");
-    private static final ResourceLocation LED_REDSTONE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "textures/block/pulverizer_led_redstone.png");
+/**
+ * Draws one LED on the front face of a machine for each type of upgrade installed.
+ * Works for any machine: the texture of an upgrade type is textures/common/machine_led_<type>.png.
+ */
+public class MachineLedRenderer<T extends AbstractEnergyBlockEntity> implements BlockEntityRenderer<T> {
+
+    private static final Map<UpgradeType, ResourceLocation> LED_TEXTURES = Util.make(new EnumMap<>(UpgradeType.class), map -> {
+        for (UpgradeType type : UpgradeType.values()) {
+            map.put(type, ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID,
+                    "textures/common/machine_led_" + type.name().toLowerCase(Locale.ROOT) + ".png"));
+        }
+    });
 
     // Small outward offset so the LED quad sits just in front of the block face (avoids z-fighting).
     private static final float Z_OFFSET = 0.001f;
 
-    public PulverizerBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
+    public MachineLedRenderer(BlockEntityRendererProvider.Context ctx) {
     }
 
     @Override
-    public void render(PulverizerBlockEntity be, float partialTick, PoseStack pose,
-                       MultiBufferSource buffers, int packedLight, int packedOverlay) {
+    public void render(T be, float partialTick, PoseStack pose, MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        BlockState state = be.getBlockState();
+        if (!state.hasProperty(HorizontalDirectionalBlock.FACING)) return;
 
-        Direction facing = be.getBlockState().getValue(PulverizerBlock.FACING);
+        boolean poseApplied = false;
+        for (UpgradeType type : UpgradeType.values()) {
+            if (be.upgradeCount(type) == 0) continue; // not installed, or not accepted by this machine
 
-        boolean speedOn = !be.inventory.getStackInSlot(PulverizerBlockEntity.SPEED_UPGRADE_SLOT).isEmpty();
-        boolean efficiencyOn = !be.inventory.getStackInSlot(PulverizerBlockEntity.EFFICIENCY_UPGRADE_SLOT).isEmpty();
-        boolean capacityOn = !be.inventory.getStackInSlot(PulverizerBlockEntity.CAPACITY_UPGRADE_SLOT).isEmpty();
-        boolean redstoneOn = !be.inventory.getStackInSlot(PulverizerBlockEntity.REDSTONE_UPGRADE_SLOT).isEmpty();
+            // Center on the block and rotate so local -Z is the front face, only once and only if a LED is drawn
+            if (!poseApplied) {
+                pose.pushPose();
+                pose.translate(0.5f, 0.5f, 0.5f);
+                pose.mulPose(Axis.YP.rotationDegrees(facingRotation(state.getValue(HorizontalDirectionalBlock.FACING))));
+                poseApplied = true;
+            }
+            // LEDs glow regardless of ambient lighting.
+            drawLedQuad(pose, buffers, LED_TEXTURES.get(type), LightTexture.FULL_BRIGHT, packedOverlay);
+        }
 
-        if (!(speedOn || efficiencyOn || capacityOn || redstoneOn)) return;
-
-        pose.pushPose();
-        // Center on the block, then rotate so local -Z aligns with the front face.
-        pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(facingRotation(facing)));
-
-        // LEDs glow regardless of ambient lighting.
-        int ledLight = LightTexture.FULL_BRIGHT;
-
-        if (speedOn) drawLedQuad(pose, buffers, LED_SPEED, ledLight, packedOverlay);
-        if (efficiencyOn) drawLedQuad(pose, buffers, LED_EFFICIENCY, ledLight, packedOverlay);
-        if (capacityOn) drawLedQuad(pose, buffers, LED_CAPACITY, ledLight, packedOverlay);
-        if (redstoneOn) drawLedQuad(pose, buffers, LED_REDSTONE, ledLight, packedOverlay);
-
-        pose.popPose();
+        if (poseApplied) {
+            pose.popPose();
+        }
     }
+
 
     private static float facingRotation(Direction facing) {
         return switch (facing) {

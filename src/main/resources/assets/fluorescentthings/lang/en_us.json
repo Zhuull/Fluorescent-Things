@@ -89,7 +89,7 @@
   "block.fluorescentthings.auto_advanced_photonfarm_lens": "Advanced Photonfarm Lens (auto)",
   "block.fluorescentthings.pedestal": "Pedestal",
   "block.fluorescentthings.pulverizer": "Pulverizer",
-  "block.fluorescentthings.fluorite_smelter": "fluorite smelter",
+  "block.fluorescentthings.fluorite_smelter": "Fluorite smelter",
 
   "item.fluorescentthings.fluorescent_stone": "Fluorescent Stone",
   "item.fluorescentthings.fluorescent_stairs": "Fluorescent Stairs",
@@ -359,6 +359,8 @@
   "tooltip.fluorescentthings.machine.auto_output.off": "Auto-output: OFF",
   "tooltip.fluorescentthings.machine.auto_output.on_short": "Eject: ON",
   "tooltip.fluorescentthings.machine.auto_output.off_short": "Eject: OFF",
+  "tooltip.fluorescentthings.fluorite_smelter.flux_slot": "Flux: multiplies the output of ores (fluorite dusts)",
+
 
   "jade.fluorescentthings.lens.crop_detected": "Crop detected",
   "jade.fluorescentthings.lens.no_crop": "✗ No crop detected",
@@ -368,6 +370,9 @@
   "jade.fluorescentthings.pedestal.item_detected": "Contains an item",
   "jade.fluorescentthings.pedestal.no_item": "Does not contains any item",
   "config.jade.plugin_fluorescentthings.pedestal": "Pedestal bloc information",
+
+  "jei.fluorescentthings.smelter_flux": "Fluorite Smelter flux: multiplies the output of ores by %s, consuming %s per operation.",
+  "jei.fluorescentthings.fluorite_smelter.with_flux": "With flux:",
 
   "subtitles.fluorescentthings.chisel_use" : "Chisel Used",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

@@ -32,6 +32,8 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     public PedestalBlock(Properties properties) {
         super(properties
+                .strength(3.5f)
+                .sound(SoundType.STONE)
                 .requiresCorrectToolForDrops()
         );
     }

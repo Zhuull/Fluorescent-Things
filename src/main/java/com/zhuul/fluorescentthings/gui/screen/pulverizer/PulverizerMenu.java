@@ -4,6 +4,7 @@ import com.zhuul.fluorescentthings.blocks.functional.pulverizer.PulverizerBlockE
 import com.zhuul.fluorescentthings.gui.ModMenuTypes;
 import com.zhuul.fluorescentthings.gui.screen.AbstractCraftingMenu;
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.items.functional.upgrades.UpgradeType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerData;
@@ -35,10 +36,10 @@ public class PulverizerMenu extends AbstractCraftingMenu<PulverizerBlockEntity> 
     protected void addContainerSlots() {
         this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.INPUT_SLOT, 54, 29));
         this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.OUTPUT_SLOT, 104, 29));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.ENERGY_SLOT, 137, 57));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.SPEED_UPGRADE_SLOT, 8, 57));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.EFFICIENCY_UPGRADE_SLOT, 26, 57));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.CAPACITY_UPGRADE_SLOT, 44, 57));
-        this.addSlot(new SlotItemHandler(blockEntity.inventory, PulverizerBlockEntity.REDSTONE_UPGRADE_SLOT, 62, 57));
+        addBatterySlot(137, 57);
+        addUpgradeSlot(UpgradeType.SPEED, 8, 57);
+        addUpgradeSlot(UpgradeType.EFFICIENCY, 26, 57);
+        addUpgradeSlot(UpgradeType.CAPACITY, 44, 57);
+        addUpgradeSlot(UpgradeType.REDSTONE, 62, 57);
     }
 }
