@@ -2,6 +2,7 @@ package com.zhuul.fluorescentthings.blocks.food;
 
 import com.zhuul.fluorescentthings.Config;
 import com.zhuul.fluorescentthings.effect.ModEffects;
+import com.zhuul.fluorescentthings.init.ModEntities;
 import com.zhuul.fluorescentthings.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -66,8 +67,8 @@ public class FluorescentBerryBushBlock extends SweetBerryBushBlock {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        // bee and fox immune
-        if (entity instanceof LivingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
+        // bee, fox and quoll immune
+        if (entity instanceof LivingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE && entity.getType() != ModEntities.QUOLL.get()) {
             // Slow the entity
             entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75F, 0.8F));
 

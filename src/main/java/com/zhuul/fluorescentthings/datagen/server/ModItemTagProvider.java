@@ -162,10 +162,6 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUORESCENT_PLANKS.asItem()
         );
         tag(ItemTags.SLABS).add(
-                ModBlocks.FLUORESCENT_SLAB.asItem(),
-                ModBlocks.FLUORESCENT_BRICK_SLAB.asItem(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.asItem(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.asItem(),
                 ModBlocks.FLUORESCENT_WOOD_SLAB.asItem()
         );
         tag(ItemTags.WOODEN_SLABS).add(
@@ -175,10 +171,6 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
         );
         tag(ItemTags.STAIRS).add(
-                ModBlocks.FLUORESCENT_STAIRS.asItem(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.asItem(),
-                ModBlocks.FLUORESCENT_BRICK_STAIRS.asItem(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.asItem(),
                 ModBlocks.FLUORESCENT_WOOD_STAIRS.asItem()
         );
         tag(ItemTags.DOORS).add(
@@ -193,12 +185,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 ModBlocks.AGRELLITE_TRAPDOOR.asItem(),
                 ModBlocks.WERNERITE_TRAPDOOR.asItem()
         );
+        tag(ItemTags.WOODEN_DOORS).add(ModBlocks.FLUORESCENT_WOOD_DOOR.asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(ModBlocks.FLUORESCENT_WOOD_TRAPDOOR.asItem());
         tag(ItemTags.BUTTONS).add(
-                ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem(),
-                ModBlocks.FLUORESCENT_STONE_BUTTON.asItem()
-        );
-        tag(ItemTags.STONE_BUTTONS).add(
-                ModBlocks.FLUORESCENT_STONE_BUTTON.asItem()
+                ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem()
         );
         tag(ItemTags.WOODEN_BUTTONS).add(
                 ModBlocks.FLUORESCENT_WOOD_BUTTON.asItem()

@@ -15,6 +15,7 @@ out
 .vscode
 .cursor
 .claude
+.eclipse
 
 # gradle
 build
@@ -26,7 +27,7 @@ run
 runs
 run-data
 
- src/generated/resources/.cache
+src/generated/resources/.cache
 
 repo
 

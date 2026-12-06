@@ -119,6 +119,10 @@ public class Config {
             .comment("Activate the auto-output toggle in the machines")
             .define("machineAutoOutputEnabled", true);
 
+    public static final ModConfigSpec.BooleanValue MACHINE_AUTO_INPUT_ENABLED = builder
+            .comment("Activate the auto-input toggle in the machines")
+            .define("machineAutoInputEnabled", true);
+
     public static final ModConfigSpec.BooleanValue SMELTER_FLUX_ENABLED = builder
             .comment("Enable or disable the flux multiplier of the Fluorite Smelter.",
                     "When disabled, the smelter works 1:1 like a regular furnace and never consumes flux.",

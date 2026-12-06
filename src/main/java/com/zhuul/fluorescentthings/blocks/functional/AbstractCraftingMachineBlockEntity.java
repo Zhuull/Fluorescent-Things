@@ -51,6 +51,7 @@ import java.util.*;
 public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, R extends Recipe<I>> extends AbstractEnergyBlockEntity {
 
     public static final int BLOCK_FACE_COUNT = 6;
+    private static final int AUTO_INPUT_INTERVAL = 8; // ticks between two auto-import attempts
 
     // ContainerData indexes are ABSOLUTE: the first DATA_COMMON_COUNT ones belong to AbstractEnergyBlockEntity.
     // Values bigger than 16 bits use two consecutive indexes (low half, high half).
@@ -61,10 +62,11 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
     public static final int DATA_REDSTONE_MODE_INDEX = DATA_COMMON_COUNT + 6;
     public static final int DATA_SIDECONFIG_START_INDEX = DATA_COMMON_COUNT + 7;       // 6 indexes
     public static final int DATA_AUTO_OUTPUT_INDEX = DATA_COMMON_COUNT + 13;
+    public static final int DATA_AUTO_INPUT_INDEX = DATA_COMMON_COUNT + 14;
     /**
      * First index available for the values specific to a machine (see getMachineData).
      */
-    public static final int DATA_CRAFTING_END = DATA_COMMON_COUNT + 14;
+    public static final int DATA_CRAFTING_END = DATA_COMMON_COUNT + 15;
 
     protected final CraftingFeatures features;
 
@@ -82,6 +84,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
 
     private final SideConfig[] sideConfigs = new SideConfig[BLOCK_FACE_COUNT];
     private boolean autoOutput = false;
+    private boolean autoInput = false;
 
     protected AbstractCraftingMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, CraftingFeatures features, List<UpgradeSlotSpec> upgradeSlots) {
         super(type, pos, blockState, features.leadingSlots(), upgradeSlots, Config.MACHINE_BASE_ENERGY_CAPACITY.get(), Config.MACHINE_BASE_ENERGY_MAX_RECEIVE.get(), 0);
@@ -161,6 +164,14 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
     protected boolean isInputItemValid(int inputIndex, ItemStack stack) {
         // all except energy and upgrade items
         return stack.getCapability(Capabilities.EnergyStorage.ITEM) == null && !stack.is(ModTags.Items.UPGRADE);
+    }
+
+    /**
+     * Optional: true if auto-import may pull this item into the input slot {@code inputIndex}.
+     * Server side only. By default: same rule as the slot itself.
+     */
+    protected boolean canAutoImport(int inputIndex, ItemStack stack) {
+        return isInputItemValid(inputIndex, stack);
     }
 
     /**
@@ -287,6 +298,9 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
 
         if (features.sideConfig() && this.autoOutput && Config.MACHINE_AUTO_OUTPUT_ENABLED.get()) {
             autoOutputItems();
+        }
+        if (features.sideConfig() && this.autoInput && Config.MACHINE_AUTO_INPUT_ENABLED.get() && level.getGameTime() % AUTO_INPUT_INTERVAL == 0) {
+            autoInputItems();
         }
 
         // A machine paused by redstone keeps its progress untouched
@@ -478,6 +492,60 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
             }
         }
     }
+
+    private void autoInputItems() {
+        Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+
+        // cycle all faces
+        for (RelativeFace face : RelativeFace.values()) {
+            // skip if the face does not allow output
+            if (!sideConfigs[face.ordinal()].allowsInput()) continue;
+
+            Direction worldDir = face.toWorld(facing);
+            IItemHandler adjacent = level.getCapability(
+                    Capabilities.ItemHandler.BLOCK,
+                    worldPosition.relative(worldDir),
+                    worldDir.getOpposite() // ex : pull to EAST = WEST side of the adjacent block
+            );
+
+            // Skip if no adjacent block with an inventory
+            if (adjacent == null) continue;
+
+            for (int i = 0; i < features.inputSlots(); i++) {
+                // One transfer per call: keeps the cost low with big inventories
+                if (pullInto(adjacent, inputSlot(i), i)) return;
+            }
+        }
+    }
+
+    /**
+     * Move the first acceptable stack of {@code source} into our input slot.
+     * @return true if something has been moved
+     */
+    private boolean pullInto(IItemHandler source, int slot, int inputIndex) {
+        ItemStack current = inventory.getStackInSlot(slot);
+        if (!current.isEmpty() && current.getCount() >= current.getMaxStackSize()) return false; // slot full
+
+        for (int s = 0; s < source.getSlots(); s++) {
+            ItemStack available = source.extractItem(s, 64, true); // Simulate what can be taken from this slot
+            if (available.isEmpty() || !canAutoImport(inputIndex, available)) continue;
+
+            ItemStack notInserted = inventory.insertItem(slot, available, true); // Simulate how much fits in the machine slot
+            int toMove = available.getCount() - notInserted.getCount();
+            if (toMove <= 0) continue;
+
+            //pull for real now
+            ItemStack extracted = source.extractItem(s, toMove, false);
+            ItemStack leftover = inventory.insertItem(slot, extracted, false);
+            if (!leftover.isEmpty()) {
+                // In therory that should not happen but give items back instead of destroy them
+                ItemHandlerHelper.insertItemStacked(source, leftover, false);
+            }
+            return true;
+        }
+        return false;
+    }
+
     // ==================== Config (buttons of the menu) ====================
 
     public void cycleRedstoneMode() {
@@ -508,6 +576,11 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
 
     public void toggleAutoOutput() {
         autoOutput = !autoOutput;
+        setChanged();
+    }
+
+    public void toggleAutoInput() {
+        autoInput = !autoInput;
         setChanged();
     }
 
@@ -545,6 +618,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
             case DATA_ENERGY_PER_OPERATION_INDEX + 1 -> hi(currentEnergyPerOperation);
             case DATA_REDSTONE_MODE_INDEX -> redstoneMode.ordinal();
             case DATA_AUTO_OUTPUT_INDEX -> autoOutput ? 1 : 0;
+            case DATA_AUTO_INPUT_INDEX -> autoInput ? 1 : 0;
             default -> getMachineData(index);
         };
     }
@@ -561,6 +635,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
         }
         tag.putInt("redstone_mode", redstoneMode.ordinal());
         tag.putBoolean("auto_output", autoOutput);
+        tag.putBoolean("auto_input", autoInput);
         for (RelativeFace face : RelativeFace.values()) {
             tag.putInt("side_config." + face.name(), sideConfigs[face.ordinal()].ordinal());
         }
@@ -584,6 +659,7 @@ public abstract class AbstractCraftingMachineBlockEntity<I extends RecipeInput, 
         this.redstoneMode = (idx >= 0 && idx < RedstoneMode.values().length) ? RedstoneMode.values()[idx] : RedstoneMode.DISABLED;
 
         autoOutput = tag.getBoolean("auto_output");
+        autoInput = tag.getBoolean("auto_input");
 
         for (RelativeFace face : RelativeFace.values()) {
             int i = tag.getInt("side_config." + face.name());

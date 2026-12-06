@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "fluorescentthings:fluorescent_smooth_stone",
-  "result": {
-    "count": 1,
-    "id": "fluorescentthings:fluorescent_smooth_stone_stairs"
-  }
-}

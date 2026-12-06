@@ -35,34 +35,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(FluorescentThings.MOD_ID);
 
-    // STONE
-    public static final DeferredBlock<Block> FLUORESCENT_STONE = register("fluorescent_stone", FluorescentStoneBlock::new);
-    public static final DeferredBlock<StairBlock> FLUORESCENT_STAIRS = register("fluorescent_stairs", FluorescentStairsBlock::new);
-    public static final DeferredBlock<SlabBlock> FLUORESCENT_SLAB = register("fluorescent_slab", FluorescentSlabBlock::new);
-    public static final DeferredBlock<PressurePlateBlock> FLUORESCENT_STONE_PRESSURE_PLATE = register("fluorescent_stone_pressure_plate", FluorescentStonePressurePlateBlock::new);
-    public static final DeferredBlock<ButtonBlock> FLUORESCENT_STONE_BUTTON = register("fluorescent_stone_button", FluorescentStoneButtonBlock::new);
-
-    // COBBLESTONE
-    public static final DeferredBlock<Block> FLUORESCENT_COBBLESTONE = register("fluorescent_cobblestone", FluorescentCobblestoneBlock::new);
-    public static final DeferredBlock<StairBlock> FLUORESCENT_COBBLESTONE_STAIRS = register("fluorescent_cobblestone_stairs", FluorescentCobblestoneStairsBlock::new);
-    public static final DeferredBlock<SlabBlock> FLUORESCENT_COBBLESTONE_SLAB = register("fluorescent_cobblestone_slab", FluorescentCobblestoneSlabBlock::new);
-    public static final DeferredBlock<WallBlock> FLUORESCENT_COBBLESTONE_WALL = register("fluorescent_cobblestone_wall", FluorescentCobblestoneWallBlock::new);
-
-    // SMOOTH STONE
-    public static final DeferredBlock<Block> FLUORESCENT_SMOOTH_STONE = register("fluorescent_smooth_stone", FluorescentSmoothStoneBlock::new);
-    public static final DeferredBlock<StairBlock> FLUORESCENT_SMOOTH_STONE_STAIRS = register("fluorescent_smooth_stone_stairs", FluorescentSmoothStoneStairsBlock::new);
-    public static final DeferredBlock<SlabBlock> FLUORESCENT_SMOOTH_STONE_SLAB = register("fluorescent_smooth_stone_slab", FluorescentSmoothStoneSlabBlock::new);
-    public static final DeferredBlock<WallBlock> FLUORESCENT_SMOOTH_STONE_WALL = register("fluorescent_smooth_stone_wall", FluorescentSmoothStoneWallBlock::new);
-
-    // CHISELED BRICKS
-    public static final DeferredBlock<Block> FLUORESCENT_CHISELED_BRICKS = register("fluorescent_chiseled_bricks", FluorescentChiseledBricksBlock::new);
-
-    // BRICKS
-    public static final DeferredBlock<Block> FLUORESCENT_BRICKS = register("fluorescent_bricks", FluorescentBricksBlock::new);
-    public static final DeferredBlock<StairBlock> FLUORESCENT_BRICK_STAIRS = register("fluorescent_brick_stairs", FluorescentBrickStairsBlock::new);
-    public static final DeferredBlock<SlabBlock> FLUORESCENT_BRICK_SLAB = register("fluorescent_brick_slab", FluorescentBrickSlabBlock::new);
-    public static final DeferredBlock<WallBlock> FLUORESCENT_BRICK_WALL = register("fluorescent_brick_wall", FluorescentBrickWallBlock::new);
-
     // WOOD
     public static final DeferredBlock<Block> FLUORESCENT_WOOD = register("fluorescent_wood", FlammableRotatedPillarBlock::new);
     public static final DeferredBlock<Block> FLUORESCENT_LOG = register("fluorescent_log", FlammableRotatedPillarBlock::new);
@@ -78,9 +50,10 @@ public class ModBlocks {
     public static final DeferredBlock<FenceGateBlock> FLUORESCENT_WOODEN_FENCE_GATE = register("fluorescent_wooden_fence_gate", FluorescentWoodenFenceGateBlock::new);
     public static final DeferredBlock<StairBlock> FLUORESCENT_WOOD_STAIRS = register("fluorescent_wood_stairs", FluorescentWoodStairsBlock::new);
     public static final DeferredBlock<SlabBlock> FLUORESCENT_WOOD_SLAB = register("fluorescent_wood_slab", FluorescentWoodSlabBlock::new);
+    public static final DeferredBlock<DoorBlock> FLUORESCENT_WOOD_DOOR = register("fluorescent_wood_door", FluorescentWoodDoorBlock::new);
+    public static final DeferredBlock<TrapDoorBlock> FLUORESCENT_WOOD_TRAPDOOR = register("fluorescent_wood_trapdoor", FluorescentWoodTrapDoorBlock::new);
 
-    // OTHERS
-    public static final DeferredBlock<Block> FLUORESCENT_LAMP = register("fluorescent_lamp", FluorescentLampBlock::new);
+
     // FLUIDS
     public static final DeferredBlock<LiquidBlock> FLUORESCENT_WATER = BLOCKS.registerBlock("fluorescent_water_block", FluorescentWaterSource::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
 

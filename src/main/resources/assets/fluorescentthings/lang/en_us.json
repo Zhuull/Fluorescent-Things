@@ -32,6 +32,8 @@
   "block.fluorescentthings.fluorescent_wooden_fence_gate": "Fluorescent Fence gate",
   "block.fluorescentthings.fluorescent_wood_pressure_plate": "Fluorescent Wood Pressure Plate",
   "block.fluorescentthings.fluorescent_wood_button": "Fluorescent Wood Button",
+  "block.fluorescentthings.fluorescent_wood_door": "Fluorescent Wood door",
+  "block.fluorescentthings.fluorescent_wood_trapdoor": "Fluorescent Wood trapdoor",
 
   "block.fluorescentthings.fluorescent_melon": "Fluorescent Melon",
   "block.fluorescentthings.fluorescent_attached_melon_stem": "Fluorescent Attached Melon Stem",
@@ -357,8 +359,8 @@
   "tooltip.fluorescentthings.machine.sideconfig.both": "Input/Output",
   "tooltip.fluorescentthings.machine.auto_output.on": "Auto-output: ON",
   "tooltip.fluorescentthings.machine.auto_output.off": "Auto-output: OFF",
-  "tooltip.fluorescentthings.machine.auto_output.on_short": "Eject: ON",
-  "tooltip.fluorescentthings.machine.auto_output.off_short": "Eject: OFF",
+  "tooltip.fluorescentthings.machine.auto_input.on": "Auto-input: ON",
+  "tooltip.fluorescentthings.machine.auto_input.off": "Auto-input: OFF",
   "tooltip.fluorescentthings.fluorite_smelter.flux_slot": "Flux: multiplies the output of ores (fluorite dusts)",
 
 
@@ -373,6 +375,8 @@
 
   "jei.fluorescentthings.smelter_flux": "Fluorite Smelter flux: multiplies the output of ores by %s, consuming %s per operation.",
   "jei.fluorescentthings.fluorite_smelter.with_flux": "With flux:",
+  "jei.fluorescentthings.drop_category": "Throw in fluid",
+  "jei.fluorescentthings.right_click_category": "Apply on bloc",
 
   "subtitles.fluorescentthings.chisel_use" : "Chisel Used",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

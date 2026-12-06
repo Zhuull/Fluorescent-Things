@@ -1,7 +1,6 @@
 package com.zhuul.fluorescentthings.items.tools;
 
 import com.zhuul.fluorescentthings.component.ModDataComponents;
-import com.zhuul.fluorescentthings.init.ModBlocks;
 import com.zhuul.fluorescentthings.sound.ModSounds;
 import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.ChatFormatting;
@@ -35,9 +34,9 @@ public class ChiselItem extends Item {
 
     private static Map<Block, Block> getChiselMap() {
         return Map.of(
-                ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
-                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_BRICKS.get()
+//                ModBlocks.FLUORESCENT_BRICKS.get(), ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
+//                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(), ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
+//                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(), ModBlocks.FLUORESCENT_BRICKS.get()
         );
     }
 

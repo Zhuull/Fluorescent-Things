@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "fluorescentthings:block/fluorescent_stone",
-    "side": "fluorescentthings:block/fluorescent_stone",
-    "top": "fluorescentthings:block/fluorescent_stone"
-  }
-}

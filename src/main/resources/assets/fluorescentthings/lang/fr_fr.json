@@ -32,6 +32,8 @@
   "block.fluorescentthings.fluorescent_wooden_fence_gate": "Portique en bois fluorescent",
   "block.fluorescentthings.fluorescent_wood_pressure_plate": "Plaque de pression en bois fluorescent",
   "block.fluorescentthings.fluorescent_wood_button": "Bouton en bois fluorescent",
+  "block.fluorescentthings.fluorescent_wood_door": "Porte en bois fluorescent",
+  "block.fluorescentthings.fluorescent_wood_trapdoor": "Trappe en bois fluorescent",
 
   "block.fluorescentthings.fluorescent_melon": "Pastèque fluorescente",
   "block.fluorescentthings.fluorescent_attached_melon_stem": "Tige de pastèque fluorescente attachée",
@@ -357,9 +359,9 @@
   "tooltip.fluorescentthings.machine.sideconfig.output": "Sortie",
   "tooltip.fluorescentthings.machine.sideconfig.both": "Entrée/sortie",
   "tooltip.fluorescentthings.machine.auto_output.on": "Auto-éject : ON",
-  "tooltip.fluorescentthings.machine.auto_output.off": "Auto-éject: OFF",
-  "tooltip.fluorescentthings.machine.auto_output.on_short": "Eject: ON",
-  "tooltip.fluorescentthings.machine.auto_output.off_short": "Eject: OFF",
+  "tooltip.fluorescentthings.machine.auto_output.off": "Auto-éject : OFF",
+  "tooltip.fluorescentthings.machine.auto_input.on": "Auto-import : ON",
+  "tooltip.fluorescentthings.machine.auto_input.off": "Auto-import : OFF",
   "tooltip.fluorescentthings.fluorite_smelter.flux_slot": "Fondant : multiplie le rendement des minerais (poudres de fluorite)",
 
   "jade.fluorescentthings.lens.crop_detected": "✓ Culture détectée",
@@ -373,6 +375,8 @@
 
   "jei.fluorescentthings.smelter_flux": "Fondant de la Fonderie à fluorite : multiplie le rendement des minerais par %s, en consommant %s par opération",
   "jei.fluorescentthings.fluorite_smelter.with_flux": "Avec fondant :",
+  "jei.fluorescentthings.drop_category": "Jeter dans un fluide",
+  "jei.fluorescentthings.right_click_category": "Appliquer à un bloc",
 
   "subtitles.fluorescentthings.chisel_use": "Burin utilisé",
   "subtitles.fluorescentthings.fluorescent_block_hit": "",

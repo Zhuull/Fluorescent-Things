@@ -1,8 +1,8 @@
 package com.zhuul.fluorescentthings.datagen.server;
 
 import com.zhuul.fluorescentthings.FluorescentThings;
-import com.zhuul.fluorescentthings.utils.ModTags;
 import com.zhuul.fluorescentthings.init.ModBlocks;
+import com.zhuul.fluorescentthings.utils.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -20,24 +20,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                ModBlocks.FLUORESCENT_STONE.get(),
-                ModBlocks.FLUORESCENT_STAIRS.get(),
-                ModBlocks.FLUORESCENT_SLAB.get(),
-                ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get(),
-                ModBlocks.FLUORESCENT_STONE_BUTTON.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get(),
-                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
-                ModBlocks.FLUORESCENT_BRICKS.get(),
-                ModBlocks.FLUORESCENT_BRICK_STAIRS.get(),
-                ModBlocks.FLUORESCENT_BRICK_SLAB.get(),
-                ModBlocks.FLUORESCENT_BRICK_WALL.get(),
                 ModBlocks.AUTUNITE_DOOR.get(),
                 ModBlocks.SCHEELITE_DOOR.get(),
                 ModBlocks.AGRELLITE_DOOR.get(),
@@ -73,8 +55,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_WOOD_SLAB.get(),
                 ModBlocks.FLUORESCENT_WOOD_BUTTON.get(),
                 ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get(),
-                ModBlocks.FLUORESCENT_MELON.get()
+                ModBlocks.FLUORESCENT_MELON.get(),
+                ModBlocks.FLUORESCENT_WOOD_DOOR.get(),
+                ModBlocks.FLUORESCENT_WOOD_TRAPDOOR.get()
         );
+
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 ModBlocks.FLUORESCENT_FARMLAND.get(),
                 ModBlocks.AGRELLITE_FARMLAND.get(),
@@ -86,24 +71,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.FLUORESCENT_LEAVES.get()
         );
         tag(BlockTags.NEEDS_STONE_TOOL).add(
-                ModBlocks.FLUORESCENT_STONE.get(),
-                ModBlocks.FLUORESCENT_STAIRS.get(),
-                ModBlocks.FLUORESCENT_SLAB.get(),
-                ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get(),
-                ModBlocks.FLUORESCENT_STONE_BUTTON.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get(),
-                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
-                ModBlocks.FLUORESCENT_BRICKS.get(),
-                ModBlocks.FLUORESCENT_BRICK_STAIRS.get(),
-                ModBlocks.FLUORESCENT_BRICK_SLAB.get(),
-                ModBlocks.FLUORESCENT_BRICK_WALL.get(),
                 ModBlocks.PEDESTAL.get()
         );
         tag(BlockTags.NEEDS_IRON_TOOL).add(
@@ -166,6 +133,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.FENCE_GATES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.get());
         tag(BlockTags.FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
         tag(BlockTags.WOODEN_FENCES).add(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
+        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.FLUORESCENT_WOOD_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.FLUORESCENT_WOOD_TRAPDOOR.get());
         tag(BlockTags.PLANKS).add(ModBlocks.FLUORESCENT_PLANKS.get());
         tag(BlockTags.LOGS).add(ModBlocks.FLUORESCENT_WOOD.get(), ModBlocks.FLUORESCENT_LOG.get());
         tag(Tags.Blocks.STRIPPED_LOGS).add(
@@ -240,16 +209,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 ModBlocks.SCHEELITE_FARMLAND.get(),
                 ModBlocks.AUTUNITE_FARMLAND.get()
         );
-        tag(BlockTags.WALLS).add(
-                ModBlocks.FLUORESCENT_BRICK_WALL.get(),
-                ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get(),
-                ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get()
-        );
-        tag(ModTags.Blocks.TRANSFORMABLE_BLOCKS).add(
-                ModBlocks.FLUORESCENT_SMOOTH_STONE.get(),
-                ModBlocks.FLUORESCENT_CHISELED_BRICKS.get(),
-                ModBlocks.FLUORESCENT_BRICKS.get()
-        );
         tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_IRON_TIER).addTag(BlockTags.NEEDS_IRON_TOOL);
         tag(ModTags.Blocks.INCORRECT_FOR_FLUORESCENT_TOOL_IRON_TIER).addTag(BlockTags.INCORRECT_FOR_IRON_TOOL).remove(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_IRON_TIER);
         tag(ModTags.Blocks.NEEDS_FLUORESCENT_TOOL_DIAMOND_TIER).addTag(BlockTags.NEEDS_DIAMOND_TOOL);
@@ -288,5 +247,10 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.FEATURES_CANNOT_REPLACE).addTag(ModTags.Blocks.MACHINES);
         tag(BlockTags.DRAGON_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
         tag(BlockTags.WITHER_IMMUNE).addTag(ModTags.Blocks.PEDESTALS);
+
+        tag(BlockTags.WALL_POST_OVERRIDE).add(ModBlocks.FLUORESCENT_TORCH.get(), ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
+        tag(BlockTags.PRESSURE_PLATES).add(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
+
     }
 }

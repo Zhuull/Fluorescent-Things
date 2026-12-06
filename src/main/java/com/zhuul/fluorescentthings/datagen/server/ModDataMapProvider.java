@@ -29,7 +29,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModBlocks.FLUORESCENT_WOODEN_FENCE.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE.getId(), new FurnaceFuel(400), false)
                 .add(ModBlocks.FLUORESCENT_WOOD_STAIRS.getId(), new FurnaceFuel(400), false)
-                .add(ModBlocks.FLUORESCENT_WOOD_SLAB.getId(), new FurnaceFuel(400), false);
+                .add(ModBlocks.FLUORESCENT_WOOD_SLAB.getId(), new FurnaceFuel(200), false);
 
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(ModItems.FLUORESCENT_MELON_SEEDS.getId(), new Compostable(0.4f),false)
@@ -37,7 +37,9 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModBlocks.FLUORESCENT_MELON.getId(), new Compostable(0.7f),false)
                 .add(ModItems.FLUORESCENT_WHEAT.getId(), new Compostable(0.6f),false)
                 .add(ModItems.FLUORESCENT_WHEAT_SEEDS.getId(), new Compostable(0.4f),false)
-                .add(ModItems.FLUORESCENT_BERRY.getId(), new Compostable(0.3f),false);
+                .add(ModItems.FLUORESCENT_BERRY.getId(), new Compostable(0.3f),false)
+                .add(ModBlocks.FLUORESCENT_LEAVES.getId(), new Compostable(0.3f), false)
+                .add(ModBlocks.FLUORESCENT_SAPLING.getId(), new Compostable(0.3f), false);
 
         this.builder(ModDataMaps.SMELTER_FLUX)
                 .add(ModItems.AUTUNITE_DUST.getId(), new SmelterFlux(2, 1), false)

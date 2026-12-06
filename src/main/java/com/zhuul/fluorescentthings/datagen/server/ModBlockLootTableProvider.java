@@ -4,10 +4,7 @@ import java.util.Set;
 
 import com.zhuul.fluorescentthings.blocks.food.FluorescentBerryBushBlock;
 import com.zhuul.fluorescentthings.blocks.food.FluorescentWheatBlock;
-import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -15,7 +12,6 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import org.jetbrains.annotations.NotNull;
 
 import com.zhuul.fluorescentthings.init.ModBlocks;
@@ -45,11 +41,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.FLUORESCENT_LAMP.get());
-        dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE.get());
-        dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE.get());
-        dropSelf(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
-        dropSelf(ModBlocks.FLUORESCENT_BRICKS.get());
         dropSelf(ModBlocks.AUTUNITE_BLOCK.get());
         dropSelf(ModBlocks.SCHEELITE_BLOCK.get());
         dropSelf(ModBlocks.AGRELLITE_BLOCK.get());
@@ -68,15 +59,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         dropSelf(ModBlocks.FLUORESCENT_TORCH.get());
 
-        dropSelf(ModBlocks.FLUORESCENT_STAIRS.get());
-        dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get());
-        dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get());
-        dropSelf(ModBlocks.FLUORESCENT_BRICK_STAIRS.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD_STAIRS.get());
 
-        dropSelf(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
-        dropSelf(ModBlocks.FLUORESCENT_STONE_BUTTON.get());
         dropSelf(ModBlocks.FLUORESCENT_WOOD_BUTTON.get());
 
         dropSelf(ModBlocks.FLUORESCENT_WOODEN_FENCE.get());
@@ -98,14 +83,11 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PULVERIZER.get());
         dropSelf(ModBlocks.FLUORITE_SMELTER.get());
 
-        dropSelf(ModBlocks.FLUORESCENT_BRICK_WALL.get());
-        dropSelf(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
-        dropSelf(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
-
         dropSelf(ModBlocks.AUTUNITE_TRAPDOOR.get());
         dropSelf(ModBlocks.SCHEELITE_TRAPDOOR.get());
         dropSelf(ModBlocks.AGRELLITE_TRAPDOOR.get());
         dropSelf(ModBlocks.WERNERITE_TRAPDOOR.get());
+        dropSelf(ModBlocks.FLUORESCENT_WOOD_TRAPDOOR.get());
 
         add(ModBlocks.FLUORESCENT_MELON.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.FLUORESCENT_MELON_SLICE.get(), ConstantValue.exactly(7)));
         add(ModBlocks.FLUORESCENT_MELON_STEM.get(), block -> createStemDrops(block, ModItems.FLUORESCENT_MELON_SEEDS.get()));
@@ -120,7 +102,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         add(ModBlocks.FLUORESCENT_WALL_TORCH.get(), block -> createOreDrop(block, ModBlocks.FLUORESCENT_TORCH.asItem()));
 
-        add(ModBlocks.FLUORESCENT_STONE.get(), block -> createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(ModBlocks.FLUORESCENT_COBBLESTONE.get()))));
 
         add(ModBlocks.AUTUNITE_ORE.get(), block -> createOreDrop(block, ModItems.AUTUNITE_GEM.get()));
         add(ModBlocks.SCHEELITE_ORE.get(), block -> createOreDrop(block, ModItems.SCHEELITE_GEM.get()));
@@ -133,11 +114,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.SCHEELITE_DOOR.get(), this::createDoorTable);
         add(ModBlocks.AGRELLITE_DOOR.get(), this::createDoorTable);
         add(ModBlocks.WERNERITE_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.FLUORESCENT_WOOD_DOOR.get(), this::createDoorTable);
 
-        add(ModBlocks.FLUORESCENT_SLAB.get(), this::createSlabItemTable);
-        add(ModBlocks.FLUORESCENT_BRICK_SLAB.get(), this::createSlabItemTable);
-        add(ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get(), this::createSlabItemTable);
-        add(ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get(), this::createSlabItemTable);
         add(ModBlocks.FLUORESCENT_WOOD_SLAB.get(), this::createSlabItemTable);
     }
 

@@ -45,7 +45,7 @@ public class MineralDustItem extends Item {
         return mineralColor;
     }
 
-    private Block getFarmlandBlock() {
+    public Block getFarmlandBlock() {
         return switch (getMineralColor()) {
             case AUTUNITE -> ModBlocks.AUTUNITE_FARMLAND.get();
             case WERNERITE -> ModBlocks.WERNERITE_FARMLAND.get();

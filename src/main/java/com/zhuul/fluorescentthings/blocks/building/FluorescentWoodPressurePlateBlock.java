@@ -4,15 +4,12 @@ import com.zhuul.fluorescentthings.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
 
 public class FluorescentWoodPressurePlateBlock extends PressurePlateBlock {
     public FluorescentWoodPressurePlateBlock(Properties properties) {
-        super(BlockSetType.OAK, properties
-                .sound(SoundType.CHERRY_WOOD)
+        super(ModWoodTypes.FLUORESCENT.setType(), properties
                 .strength(1.5f, 6.0f)
                 .mapColor(MapColor.COLOR_GREEN)
         );

@@ -1,9 +1,5 @@
 {
   "values": [
-    "fluorescentthings:fluorescent_slab",
-    "fluorescentthings:fluorescent_brick_slab",
-    "fluorescentthings:fluorescent_cobblestone_slab",
-    "fluorescentthings:fluorescent_smooth_stone_slab",
     "fluorescentthings:fluorescent_wood_slab"
   ]
 }

@@ -8,6 +8,8 @@
     "fluorescentthings:fluorescent_wood_slab",
     "fluorescentthings:fluorescent_wood_button",
     "fluorescentthings:fluorescent_wood_pressure_plate",
-    "fluorescentthings:fluorescent_melon"
+    "fluorescentthings:fluorescent_melon",
+    "fluorescentthings:fluorescent_wood_door",
+    "fluorescentthings:fluorescent_wood_trapdoor"
   ]
 }

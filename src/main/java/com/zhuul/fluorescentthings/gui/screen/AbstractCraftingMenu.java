@@ -7,7 +7,6 @@ import com.zhuul.fluorescentthings.blocks.functional.common.RedstoneMode;
 import com.zhuul.fluorescentthings.blocks.functional.common.RelativeFace;
 import com.zhuul.fluorescentthings.blocks.functional.common.SideConfig;
 import com.zhuul.fluorescentthings.utils.ModTags;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -32,9 +31,12 @@ public abstract class AbstractCraftingMenu<T extends AbstractCraftingMachineBloc
     public static final int BUTTON_ID_SIDE_TOP = 5;
     public static final int BUTTON_ID_SIDE_BOTTOM = 6;
     public static final int BUTTON_ID_AUTO_OUTPUT = 7;
+    public static final int BUTTON_ID_AUTO_INPUT = 8;
     public static final int BUTTON_ID_CUSTOM_START = 16; // First button id available for the buttons specific to a machine
 
     public static final int BUTTON_FLAG_REVERSE = 0x100; // Added to a button id (with |) when the click must act in reverse (right click)
+    public static final int BUTTON_FLAG_RESET = 0x200;  // Added to a button id (with |) when the click must reset (shift click)
+    public static final int BUTTON_ID_MASK = 0xFF;      // Removes the flags to get the real button id
 
     public static final ResourceLocation EMPTY_BATTERY_SLOT_SPRITE = ResourceLocation.fromNamespaceAndPath(FluorescentThings.MOD_ID, "container/slot/battery");
 
@@ -82,27 +84,37 @@ public abstract class AbstractCraftingMenu<T extends AbstractCraftingMachineBloc
         return this.data.get(AbstractCraftingMachineBlockEntity.DATA_AUTO_OUTPUT_INDEX) == 1;
     }
 
+    public boolean isAutoInput() {
+        return this.data.get(AbstractCraftingMachineBlockEntity.DATA_AUTO_INPUT_INDEX) == 1;
+    }
+
     // ==================== Buttons ====================
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        int button = id & BUTTON_ID_MASK;
+        boolean reverse = (id & BUTTON_FLAG_REVERSE) != 0;
+        boolean reset = (id & BUTTON_FLAG_RESET) != 0;
 
         if (id == BUTTON_ID_REDSTONE) {
             blockEntity.cycleRedstoneMode();
             return true;
         }
-        if (id >= BUTTON_ID_SIDE_FRONT && id <= BUTTON_ID_SIDE_BOTTOM) {
-            if (Screen.hasShiftDown()) {
-                blockEntity.resetSideConfig(RelativeFace.values()[id - BUTTON_ID_SIDE_FRONT]);
+        if (button >= BUTTON_ID_SIDE_FRONT && button <= BUTTON_ID_SIDE_BOTTOM) {
+            RelativeFace face = RelativeFace.values()[button - BUTTON_ID_SIDE_FRONT];
+            if (reset) {
+                blockEntity.resetSideConfig(face);
             } else {
-                boolean reverse = (id & BUTTON_FLAG_REVERSE) != 0;
-                int button = id & ~BUTTON_FLAG_REVERSE;
-                blockEntity.cycleSideConfig(RelativeFace.values()[button - BUTTON_ID_SIDE_FRONT], reverse);
+                blockEntity.cycleSideConfig(face, reverse);
             }
             return true;
         }
-        if (id == BUTTON_ID_AUTO_OUTPUT) {
+        if (button == BUTTON_ID_AUTO_OUTPUT) {
             blockEntity.toggleAutoOutput();
+            return true;
+        }
+        if (button == BUTTON_ID_AUTO_INPUT) {
+            blockEntity.toggleAutoInput();
             return true;
         }
         return false;

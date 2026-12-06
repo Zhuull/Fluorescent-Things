@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "fluorescentthings:block/fluorescent_smooth_stone",
-    "side": "fluorescentthings:block/fluorescent_smooth_stone",
-    "top": "fluorescentthings:block/fluorescent_smooth_stone"
-  }
-}

@@ -33,25 +33,14 @@ public class ModTabs {
     );
 
     private static final List<ItemLike> buildingBlocks = List.of(
-            ModBlocks.FLUORESCENT_LAMP,
-            ModBlocks.FLUORESCENT_STONE,
-            ModBlocks.FLUORESCENT_COBBLESTONE,
-            ModBlocks.FLUORESCENT_SMOOTH_STONE,
-            ModBlocks.FLUORESCENT_BRICKS,
-            ModBlocks.FLUORESCENT_CHISELED_BRICKS,
             ModBlocks.AUTUNITE_BLOCK,
             ModBlocks.SCHEELITE_BLOCK,
             ModBlocks.AGRELLITE_BLOCK,
             ModBlocks.WERNERITE_BLOCK,
             ModBlocks.RAINBOW_FLUORITE_BLOCK,
             ModBlocks.FLUONETHERITE_BLOCK,
-            ModBlocks.FLUORESCENT_STAIRS,
-            ModBlocks.FLUORESCENT_BRICK_SLAB,
-            ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE,
-            ModBlocks.FLUORESCENT_STONE_BUTTON,
             ModBlocks.FLUORESCENT_WOODEN_FENCE,
             ModBlocks.FLUORESCENT_WOODEN_FENCE_GATE,
-            ModBlocks.FLUORESCENT_BRICK_WALL,
             ModBlocks.AUTUNITE_DOOR,
             ModBlocks.SCHEELITE_DOOR,
             ModBlocks.AGRELLITE_DOOR,
@@ -60,14 +49,6 @@ public class ModTabs {
             ModBlocks.SCHEELITE_TRAPDOOR,
             ModBlocks.AGRELLITE_TRAPDOOR,
             ModBlocks.WERNERITE_TRAPDOOR,
-            ModBlocks.FLUORESCENT_SLAB,
-            ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS,
-            ModBlocks.FLUORESCENT_COBBLESTONE_SLAB,
-            ModBlocks.FLUORESCENT_COBBLESTONE_WALL,
-            ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS,
-            ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB,
-            ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL,
-            ModBlocks.FLUORESCENT_BRICK_STAIRS,
             ModBlocks.FLUORESCENT_SAPLING,
             ModBlocks.FLUORESCENT_LEAVES,
             ModBlocks.FLUORESCENT_LOG,
@@ -79,6 +60,8 @@ public class ModTabs {
             ModBlocks.FLUORESCENT_WOOD_BUTTON,
             ModBlocks.FLUORESCENT_WOOD_STAIRS,
             ModBlocks.FLUORESCENT_WOOD_SLAB,
+            ModBlocks.FLUORESCENT_WOOD_DOOR,
+            ModBlocks.FLUORESCENT_WOOD_TRAPDOOR,
             ModBlocks.AUTUNITE_FLUORESCENT_GLASS,
             ModBlocks.AGRELLITE_FLUORESCENT_GLASS,
             ModBlocks.SCHEELITE_FLUORESCENT_GLASS,
@@ -254,7 +237,7 @@ public class ModTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = REGISTRY.register("fluorescentthings_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fluorescentthings")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> new ItemStack(ModBlocks.FLUORESCENT_BRICKS))
+            .icon(() -> new ItemStack(ModItems.AUTUNITE_GEM.get()))
             .displayItems((parameters, output) -> {
                 // automatically get all blocks and items of the mod and ignore excluded ones
                 ModBlocks.BLOCKS.getEntries().forEach(b -> {

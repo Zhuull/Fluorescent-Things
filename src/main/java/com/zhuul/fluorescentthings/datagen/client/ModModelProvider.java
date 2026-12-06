@@ -205,8 +205,6 @@ public class ModModelProvider extends ModelProvider {
     }
 
     private void registerBlocksModels(@NotNull BlockModelGenerators blockModels) {
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_LAMP.get());
-        blockModels.createTrivialCube(ModBlocks.FLUORESCENT_CHISELED_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.FLUONETHERITE_BLOCK.get());
 
         blockModels.createGlassBlocks(ModBlocks.AUTUNITE_FLUORESCENT_GLASS.get(), ModBlocks.AUTUNITE_FLUORESCENT_GLASS_PANE.get());
@@ -239,23 +237,6 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createCropBlock(ModBlocks.FLUORESCENT_WHEAT.get(), FluorescentWheatBlock.AGE, 0, 1, 2, 3, 4, 5, 6, 7);
         createCrossCropBlock(ModBlocks.FLUORESCENT_BERRY_BUSH.get(), FluorescentBerryBushBlock.AGE, blockModels);
 
-        blockModels.family(ModBlocks.FLUORESCENT_SMOOTH_STONE.get())
-                .stairs(ModBlocks.FLUORESCENT_SMOOTH_STONE_STAIRS.get())
-                .slab(ModBlocks.FLUORESCENT_SMOOTH_STONE_SLAB.get())
-                .wall(ModBlocks.FLUORESCENT_SMOOTH_STONE_WALL.get());
-        blockModels.family(ModBlocks.FLUORESCENT_COBBLESTONE.get())
-                .stairs(ModBlocks.FLUORESCENT_COBBLESTONE_STAIRS.get())
-                .slab(ModBlocks.FLUORESCENT_COBBLESTONE_SLAB.get())
-                .wall(ModBlocks.FLUORESCENT_COBBLESTONE_WALL.get());
-        blockModels.family(ModBlocks.FLUORESCENT_STONE.get())
-                .stairs(ModBlocks.FLUORESCENT_STAIRS.get())
-                .slab(ModBlocks.FLUORESCENT_SLAB.get())
-                .button(ModBlocks.FLUORESCENT_STONE_BUTTON.get())
-                .pressurePlate(ModBlocks.FLUORESCENT_STONE_PRESSURE_PLATE.get());
-        blockModels.family(ModBlocks.FLUORESCENT_BRICKS.get())
-                .stairs(ModBlocks.FLUORESCENT_BRICK_STAIRS.get())
-                .slab(ModBlocks.FLUORESCENT_BRICK_SLAB.get())
-                .wall(ModBlocks.FLUORESCENT_BRICK_WALL.get());
         blockModels.family(ModBlocks.AUTUNITE_BLOCK.get())
                 .door(ModBlocks.AUTUNITE_DOOR.get())
                 .trapdoor(ModBlocks.AUTUNITE_TRAPDOOR.get());
@@ -281,6 +262,8 @@ public class ModModelProvider extends ModelProvider {
                 .slab(ModBlocks.FLUORESCENT_WOOD_SLAB.get())
                 .button(ModBlocks.FLUORESCENT_WOOD_BUTTON.get())
                 .pressurePlate(ModBlocks.FLUORESCENT_WOOD_PRESSURE_PLATE.get());
+        blockModels.createDoor(ModBlocks.FLUORESCENT_WOOD_DOOR.get());
+        blockModels.createOrientableTrapdoor(ModBlocks.FLUORESCENT_WOOD_TRAPDOOR.get());
     }
 
     @Override

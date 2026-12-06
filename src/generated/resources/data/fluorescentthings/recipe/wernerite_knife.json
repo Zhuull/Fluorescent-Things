@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "fluorescentthings:wernerite_gem",
+    "s": "minecraft:string",
+    "w": "minecraft:stick"
+  },
+  "pattern": [
+    "  g",
+    " s ",
+    "w  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "fluorescentthings:wernerite_knife"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "fluorescentthings:fluorescent_stone",
-  "result": {
-    "count": 1,
-    "id": "fluorescentthings:fluorescent_chiseled_bricks"
-  }
-}

@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -71,12 +72,15 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
     private static final int FACE_BOTTOM_X = 32;
     private static final int FACE_ROW3_Y = 77;
     private static final int FACE_BACK_X = 57;
-    private static final int AUTO_OUTPUT_X = 7;
-    private static final int AUTO_OUTPUT_Y = 107;
+    private static final int AUTO_OUTPUT_X = 15;
+    private static final int AUTO_OUTPUT_Y = 108;
+    private static final int AUTO_INPUT_X = 53;
+    private static final int AUTO_INPUT_Y = 108;
 
     private final Layout layout;
     private RedstoneModeButton redstoneButton;
     private Button autoOutputButton;
+    private Button autoInputButton;
     private final List<SideConfigButton> sideConfigButtons = new ArrayList<>();
     private boolean sideConfigPanelOpen = false;
 
@@ -115,6 +119,8 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
 
         sideConfigButtons.clear();
         autoOutputButton = null;
+        autoInputButton = null;
+
         if (hasSideConfig()) {
             // Side config face buttons
             addFaceButton(panelX + FACE_TOP_X, panelY + FACE_TOP_Y, RelativeFace.TOP, AbstractCraftingMenu.BUTTON_ID_SIDE_TOP);
@@ -124,11 +130,15 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
             addFaceButton(panelX + FACE_BOTTOM_X, panelY + FACE_ROW3_Y, RelativeFace.BOTTOM, AbstractCraftingMenu.BUTTON_ID_SIDE_BOTTOM);
             addFaceButton(panelX + FACE_BACK_X, panelY + FACE_ROW3_Y, RelativeFace.BACK, AbstractCraftingMenu.BUTTON_ID_SIDE_BACK);
 
-            // Auto-output toggle
-            this.autoOutputButton = new AutoOutputButton(panelX + AUTO_OUTPUT_X, panelY + AUTO_OUTPUT_Y, menu::isAutoOutput, b -> {
+            this.autoOutputButton = new AutoOutputButton(panelX + AUTO_OUTPUT_X, panelY + AUTO_OUTPUT_Y, AutoOutputButton.AUTO_OUTPUT_ICONS, menu::isAutoOutput, b -> {
                 assert minecraft != null && minecraft.gameMode != null;
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, AbstractCraftingMenu.BUTTON_ID_AUTO_OUTPUT);
             });
+            this.autoInputButton = new AutoOutputButton(panelX + AUTO_INPUT_X, panelY + AUTO_INPUT_Y, AutoOutputButton.AUTO_INPUT_ICONS, menu::isAutoInput, b -> {
+                assert minecraft != null && minecraft.gameMode != null;
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, AbstractCraftingMenu.BUTTON_ID_AUTO_INPUT);
+            });
+            this.addRenderableWidget(autoInputButton);
             this.addRenderableWidget(autoOutputButton);
         }
 
@@ -176,10 +186,6 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
         super.renderLabels(guiGraphics, mouseX, mouseY);
         if (sideConfigPanelOpen) {
             guiGraphics.drawString(font, Component.translatable("tooltip.fluorescentthings.machine.config.title"), imageWidth - PANEL_TAB_WIDTH + 22, 12, ChatFormatting.DARK_GRAY.getColor(), false);
-
-            String autoOutputKey = menu.isAutoOutput() ? "tooltip.fluorescentthings.machine.auto_output.on_short" : "tooltip.fluorescentthings.machine.auto_output.off_short";
-            Integer autoOutputColor = menu.isAutoOutput() ? ChatFormatting.DARK_BLUE.getColor() : ChatFormatting.DARK_GRAY.getColor();
-            guiGraphics.drawString(font, Component.translatable(autoOutputKey), imageWidth - PANEL_TAB_WIDTH + 32, 115, autoOutputColor, false);
         }
     }
 
@@ -277,8 +283,10 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
                 () -> getNeighborIcon(face),
                 b -> {
                     assert minecraft != null && minecraft.gameMode != null;
-                    boolean reverse = ((SideConfigButton) b).consumeReverseClick();
-                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, reverse ? buttonId | AbstractCraftingMenu.BUTTON_FLAG_REVERSE : buttonId);
+                    int id = buttonId;
+                    if (((SideConfigButton) b).consumeReverseClick()) id |= AbstractCraftingMenu.BUTTON_FLAG_REVERSE;
+                    if (Screen.hasShiftDown()) id |= AbstractCraftingMenu.BUTTON_FLAG_RESET;
+                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
                 });
         sideConfigButtons.add(btn);
         this.addRenderableWidget(btn);
@@ -292,6 +300,10 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
         if (autoOutputButton != null) {
             autoOutputButton.visible = sideConfigPanelOpen;
             autoOutputButton.active = sideConfigPanelOpen;
+        }
+        if (autoInputButton != null) {
+            autoInputButton.visible = sideConfigPanelOpen;
+            autoInputButton.active = sideConfigPanelOpen;
         }
     }
 
@@ -321,5 +333,9 @@ public abstract class AbstractCraftingScreen<M extends AbstractCraftingMenu<?>> 
                 ? "tooltip.fluorescentthings.machine.auto_output.on"
                 : "tooltip.fluorescentthings.machine.auto_output.off";
         autoOutputButton.setTooltip(Tooltip.create(Component.translatable(autoKey)));
+        String autoInputKey = menu.isAutoInput()
+                ? "tooltip.fluorescentthings.machine.auto_input.on"
+                : "tooltip.fluorescentthings.machine.auto_input.off";
+        autoInputButton.setTooltip(Tooltip.create(Component.translatable(autoInputKey)));
     }
 }

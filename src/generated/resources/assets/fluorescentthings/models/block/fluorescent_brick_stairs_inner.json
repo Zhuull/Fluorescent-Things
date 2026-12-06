@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "fluorescentthings:block/fluorescent_bricks",
-    "side": "fluorescentthings:block/fluorescent_bricks",
-    "top": "fluorescentthings:block/fluorescent_bricks"
-  }
-}

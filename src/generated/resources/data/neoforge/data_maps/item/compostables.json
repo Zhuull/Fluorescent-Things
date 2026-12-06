@@ -3,6 +3,9 @@
     "fluorescentthings:fluorescent_berry": {
       "chance": 0.3
     },
+    "fluorescentthings:fluorescent_leaves": {
+      "chance": 0.3
+    },
     "fluorescentthings:fluorescent_melon": {
       "chance": 0.7
     },
@@ -11,6 +14,9 @@
     },
     "fluorescentthings:fluorescent_melon_slice": {
       "chance": 0.6
+    },
+    "fluorescentthings:fluorescent_sapling": {
+      "chance": 0.3
     },
     "fluorescentthings:fluorescent_wheat": {
       "chance": 0.6
